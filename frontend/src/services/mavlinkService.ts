@@ -1269,6 +1269,8 @@ class MAVLinkService {
       clearInterval(this.simInterval);
       this.simInterval = null;
     }
+    await transportManager.disconnectAll();
+    this.connectionState.isUsbConnected = false;
     this.connectionState.connectionType = 'CLOUD_RELAY';
     this.connectionState.portOrAddress = 'PythonAnywhere Cloud (teamskycon.pythonanywhere.com)';
     this.connectionState.phase = 'CONNECTING';
@@ -4201,8 +4203,14 @@ class MAVLinkService {
 
     this.clearMissionUploadTimers();
 
-    // If connected via Cloud Relay / Companion computer, route upload through companion API
-    if (!this.isDirectByteTransportOpen() && this.connectionState.connectionType === 'CLOUD_RELAY') {
+    // If connected via Cloud Relay / Companion computer, ensure any stale local WebSerial/USB
+    // transport is disconnected so uploads route through /api/mission/upload-to-pixhawk.
+    if (this.connectionState.connectionType === 'CLOUD_RELAY') {
+      if (this.isDirectByteTransportOpen()) {
+        this.logDiagnostic('TRANSPORT', '[MISSION] Disconnecting local WebSerial/USB transport to route upload via Raspberry Pi 4 Cloud Relay...', 'info');
+        await transportManager.disconnectAll();
+        this.connectionState.isUsbConnected = false;
+      }
       try {
         onProgress?.('Forwarding mission to companion computer for Pixhawk upload...', 0, items.length);
         const res = await fetchWithFallback('/api/mission/upload-to-pixhawk', {
@@ -4409,8 +4417,26 @@ class MAVLinkService {
               ? this.buildMavlink2Frame(44 /* MISSION_COUNT */, payload)
               : this.buildMavlink1Frame(44 /* MISSION_COUNT */, payload);
 
-            await usbHostService.sendBytes(packet);
-            this.connectionState.bytesSent += packet.length;
+            const sentOk = await usbHostService.sendBytes(packet);
+            if (!sentOk) {
+              this.logDiagnostic(
+                'MAVLINK',
+                `[MAVLINK] TX MISSION_COUNT failed: active transport write returned false (Attempt ${countAttempts}/${maxCountAttempts})`,
+                'warn'
+              );
+              if (!this.isDirectByteTransportOpen() && this.missionUploadResolver) {
+                const res = this.missionUploadResolver;
+                this.missionUploadResolver = null;
+                this.clearMissionUploadTimers();
+                res({
+                  success: false,
+                  message: 'Transport is not open for direct MAVLink TX. Connect USB/WebSerial or switch to Cloud Relay.'
+                });
+                return;
+              }
+            } else {
+              this.connectionState.bytesSent += packet.length;
+            }
 
             const missionLabel = missionType === 1 ? 'FENCE' : 'MISSION';
             this.logDiagnostic(
