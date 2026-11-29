@@ -40,6 +40,14 @@ export const ROLE_CREDENTIALS = {
     passkey: 'manual2026',
     stationId: 'STA_MANUAL_OPS',
     badge: 'MANUAL OVERRIDE'
+  },
+  ERROR_MONITOR: {
+    role: 'ERROR_MONITOR' as AppRole,
+    title: 'Live Error & Issue Monitor',
+    defaultCallsign: 'DIAG_MONITOR_01',
+    passkey: 'error2026',
+    stationId: 'STA_ERROR_MONITOR',
+    badge: 'LIVE DIAGNOSTICS'
   }
 };
 

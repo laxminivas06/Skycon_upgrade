@@ -20,6 +20,8 @@ import { MultiRoleSimBench } from './components/Testbench/MultiRoleSimBench';
 import { MissionHistoryModal } from './components/History/MissionHistoryModal';
 import { QrAlertHUD } from './components/common/QrAlertHUD';
 import { GlobalErrorHUD } from './components/common/GlobalErrorHUD';
+import { ErrorMonitorPanel } from './components/ErrorMonitor/ErrorMonitorPanel';
+import './services/errorMonitorService';
 
 export const App: React.FC = () => {
   const [session, setSession] = useState<UserSession | null>(authService.getSession());
@@ -207,6 +209,11 @@ export const App: React.FC = () => {
         </main>
       </div>
     );
+  }
+
+  // Dedicated Error & Issue Monitor Experience
+  if (currentRole === 'ERROR_MONITOR') {
+    return <ErrorMonitorPanel onLogout={handleLogout} />;
   }
 
   // Dedicated Drone Core Experience (Unified Optical Recon & Streaming Cockpit)

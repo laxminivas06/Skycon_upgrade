@@ -1579,17 +1579,17 @@ class MAVLinkService {
       case 0: {
         if (payload.length < 9) break;
         const type = view.getUint8(4);
-        // Strict Filter: Never let a GCS (type 6) heartbeat masquerade as the vehicle
-        if (type === 6) break;
+        // Strict Filter: Never let a GCS (type 6), Onboard Controller (type 18), or non-autopilot component masquerade as the Pixhawk autopilot
+        if (type === 6 || type === 18 || (this.connectionState.componentId === 1 && compId !== 1)) break;
 
         this.clearHeartbeatWaitTimer();
         this.connectionState.lastHeartbeat = now;
         this.heartbeatTimestamps.push(now);
         this.connectionState.diagnostics.heartbeatsCount++;
         this.connectionState.systemId = sysId;
-        this.connectionState.componentId = compId;
+        this.connectionState.componentId = compId || 1;
         this.connectionState.diagnostics.systemId = sysId;
-        this.connectionState.diagnostics.componentId = compId;
+        this.connectionState.diagnostics.componentId = compId || 1;
         this.connectionState.mavlinkVersion = mavVersion;
 
         const wasNotConnected = !this.connectionState.isConnected;
