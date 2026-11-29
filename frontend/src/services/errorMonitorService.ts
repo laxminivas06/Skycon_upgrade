@@ -65,8 +65,8 @@ class ErrorMonitorService {
         if (this.seenSourceIds.has(key)) continue;
         this.seenSourceIds.add(key);
 
-        const severity: ErrorSeverity =
-          a.severity === 'NOTICE' ? 'INFO' : (a.severity as ErrorSeverity);
+        if (a.severity === 'NOTICE') continue;
+        const severity: ErrorSeverity = a.severity as ErrorSeverity;
 
         this.pushEntry({
           title: a.title,

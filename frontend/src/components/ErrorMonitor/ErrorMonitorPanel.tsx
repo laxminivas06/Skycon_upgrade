@@ -249,14 +249,13 @@ export const ErrorMonitorPanel: React.FC<ErrorMonitorPanelProps> = ({ onLogout }
       </header>
 
       {/* Summary KPI Bar */}
-      <div className="px-3 sm:px-5 py-2.5 bg-[#090d16] border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-5 gap-2 shrink-0">
+      <div className="px-3 sm:px-5 py-2.5 bg-[#090d16] border-b border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
         {(
           [
             { key: 'ALL', label: 'TOTAL / UNRESOLVED', val: `${entries.length} / ${counts.UNRESOLVED}`, cls: 'border-slate-700 text-slate-200' },
             { key: 'CRITICAL', label: 'CRITICAL', val: counts.CRITICAL, cls: 'border-rose-500/50 text-rose-300 bg-rose-950/25' },
             { key: 'ERROR', label: 'ERRORS', val: counts.ERROR, cls: 'border-red-500/40 text-red-300 bg-red-950/20' },
-            { key: 'WARNING', label: 'WARNINGS', val: counts.WARNING, cls: 'border-amber-500/40 text-amber-300 bg-amber-950/20' },
-            { key: 'INFO', label: 'INFO', val: counts.INFO, cls: 'border-sky-500/40 text-sky-300 bg-sky-950/20' }
+            { key: 'WARNING', label: 'WARNINGS', val: counts.WARNING, cls: 'border-amber-500/40 text-amber-300 bg-amber-950/20' }
           ] as const
         ).map((card) => {
           const active = severityFilter === card.key;
