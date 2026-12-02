@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Commands Return-to-Launch (Backward compatible helper).](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1491) (0 connections)
+- [Audits MultiLink V1.0 2.4 GHz RC receiver input and override state.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L277) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [backend\hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py)
 
 ## Audit Trail
 

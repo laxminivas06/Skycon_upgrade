@@ -408,6 +408,74 @@ def command_emergency_rtl():
     return {"success": True, "mode": "RTL", "message": "Emergency RTL activated on companion"}
 
 
+@app.post("/api/command/orbit")
+@app.post("/api/drone/orbit")
+async def command_orbit(req: Request):
+    body = await req.json() if await req.body() else {}
+    ok = mavlink_mux.send_orbit(
+        radius_m=float(body.get("radius", 5.0)),
+        velocity_mps=float(body.get("speed", 2.0)),
+        lat=float(body.get("lat", 0.0)),
+        lon=float(body.get("lon", 0.0)),
+        alt_m=float(body.get("alt", 5.0))
+    )
+    return {"success": ok}
+
+
+@app.post("/api/command/reposition")
+@app.post("/api/drone/reposition")
+async def command_reposition(req: Request):
+    body = await req.json() if await req.body() else {}
+    ok = mavlink_mux.reposition(
+        lat=float(body.get("lat", 0.0)),
+        lon=float(body.get("lon", 0.0)),
+        alt_m=float(body.get("alt", 5.0)),
+        speed_mps=float(body.get("speed", 2.0))
+    )
+    return {"success": ok}
+
+
+@app.post("/api/command/altitude")
+@app.post("/api/drone/altitude")
+async def command_altitude(req: Request):
+    body = await req.json() if await req.body() else {}
+    ok = mavlink_mux.change_altitude(float(body.get("altitude", body.get("alt", 10.0))))
+    return {"success": ok}
+
+
+@app.post("/api/command/yaw")
+@app.post("/api/drone/yaw")
+async def command_yaw(req: Request):
+    body = await req.json() if await req.body() else {}
+    ok = mavlink_mux.set_yaw(
+        angle_deg=float(body.get("angle", 0.0)),
+        rate_dps=float(body.get("rate", 25.0)),
+        direction=int(body.get("direction", 1)),
+        is_relative=int(body.get("relative", 0))
+    )
+    return {"success": ok}
+
+
+@app.post("/api/mission/clear")
+def clear_mission_pixhawk():
+    ok = mavlink_mux.clear_mission()
+    return {"success": ok}
+
+
+@app.post("/api/mission/set-current")
+async def set_current_mission_pixhawk(req: Request):
+    body = await req.json() if await req.body() else {}
+    seq = int(body.get("seq", 1))
+    ok = mavlink_mux.set_current_mission_item(seq)
+    return {"success": ok, "seq": seq}
+
+
+@app.post("/api/mission/start-px")
+def start_mission_pixhawk():
+    ok = mavlink_mux.start_mission()
+    return {"success": ok}
+
+
 @app.post("/api/command")
 async def generic_command(req: Request):
     body = await req.json() if await req.body() else {}

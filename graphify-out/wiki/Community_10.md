@@ -1,121 +1,70 @@
 # Community 10
 
-> 131 nodes · cohesion 0.03
+> 148 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- [VisionService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L29) (39 connections)
-- [CameraVisionHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/CameraVisionHUD.tsx#L1) (21 connections)
-- [SearchEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L49) (21 connections)
-- [SAE India Autonomous Drone Mission & Telemetry System — Project Rules & Context](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/GEMINI.md#L1) (14 connections)
-- [.notify()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L487) (13 connections)
-- [.captureAndAnalyzePhoto()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L593) (11 connections)
-- [.getCameraState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L131) (11 connections)
-- [.scanLiveFrameEdgeToEdge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L407) (11 connections)
-- [calculateGroundCoverage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L28) (10 connections)
-- [BoxDetectionService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts#L10) (10 connections)
-- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts#L15) (10 connections)
-- [.reportDecodedQR()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L750) (10 connections)
-- [.triggerSimulatedDetection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L688) (10 connections)
-- [BaseSearchAlgorithm.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L1) (9 connections)
-- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/PerimeterSearch.ts#L15) (9 connections)
-- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/TangentialSearch.ts#L21) (9 connections)
-- [.generatePath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L183) (8 connections)
-- [.notifyCameraState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L881) (8 connections)
-- [.playQrDetected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/audioService.ts#L49) (7 connections)
-- [getDistanceMeters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L88) (7 connections)
-- [.startCamera()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L217) (7 connections)
-- [metersToLatLng()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L69) (6 connections)
-- [.analyzeFrameForBox()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts#L44) (6 connections)
-- [.handleInspectionQRNotFound()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L448) (6 connections)
-- [.updateConfig()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L148) (6 connections)
-- *... and 106 more nodes in this community*
+- [CameraFeed.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/CameraFeed.tsx#L1) (56 connections)
+- [UnifiedDroneCoreView.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L1) (47 connections)
+- [PhoneCameraNode.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneCameraNode.tsx#L1) (27 connections)
+- [PhoneDeviceService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L40) (17 connections)
+- [.setTorch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L206) (9 connections)
+- [showNotification()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/CameraFeed.tsx#L122) (5 connections)
+- [handleArm()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L432) (5 connections)
+- [showNotice()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L103) (5 connections)
+- [handleCaptureSnapshot()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/CameraFeed.tsx#L304) (4 connections)
+- [handleRetryDecode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/CameraFeed.tsx#L292) (4 connections)
+- [startCamera()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneCameraNode.tsx#L105) (4 connections)
+- [.notifyFlash()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L353) (4 connections)
+- [.updateLuminanceForAutoTorch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L257) (4 connections)
+- [handleDisarm()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L448) (4 connections)
+- [startCamera()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L130) (4 connections)
+- [handleToggleTorch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/CameraFeed.tsx#L345) (3 connections)
+- [.notifyCaps()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L345) (3 connections)
+- [.registerVideoTrack()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L115) (3 connections)
+- [.setAutoFlashlightEnabled()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L238) (3 connections)
+- [.setAirGapped()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/reconDetectionService.ts#L87) (3 connections)
+- [toggleTorch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L193) (3 connections)
+- [loop()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneCameraNode.tsx#L171) (2 connections)
+- [toggleTorch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneCameraNode.tsx#L198) (2 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L70) (2 connections)
+- [.initOrientationDetection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts#L74) (2 connections)
+- *... and 123 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class BoxDetectionService {
-        +boxDetectionService.ts()
+    class PhoneDeviceService {
+        +phoneDeviceService.ts()
         +.constructor()
-        +.subscribeBox()
-        +.getLatestBox()
-        +.analyzeFrameForBox()
-        +.smoothDetection()
-        +.computeBoxMetrics()
-        +.triggerSimulatedBox()
-        +.getEmptyDetection()
-        +.notify()
-    }
-    class GridSearch {
-        +GridSearch.ts()
-        +.generateSearchPath()
-        +.generateCrossGridSearchPath()
-        +.generateMultiDirectionalSearchPath()
-        +.getFallbackEmptyPath()
-    }
-    class PerimeterSearch {
-        +PerimeterSearch.ts()
-        +.generateSearchPath()
-        +.getFallbackEmptyPath()
-    }
-    class SearchEngine {
-        +SearchEngine.ts()
-        +.constructor()
-        +.subscribe()
-        +.getStatus()
-        +.getConfig()
-        +.updateConfig()
-        +.getAlgorithm()
-        +.generatePath()
-        +.getActivePath()
-        +.startSearch()
-    }
-    class SpiralSearch {
-        +SpiralSearch.ts()
-        +.generateSearchPath()
-    }
-    class TangentialSearch {
-        +TangentialSearch.ts()
-        +.generateSearchPath()
-    }
-    class VisionService {
-        +visionService.ts()
-        +.constructor()
-        +.checkInitialPermissionState()
-        +.isPermissionRemembered()
-        +.subscribeQR()
-        +.subscribePhotoEvents()
-        +.subscribeCameraState()
-        +.getCameraState()
-        +.getStream()
-        +.getVideoElement()
+        +.initOrientationDetection()
+        +.subscribeCapabilities()
+        +.subscribeOrientation()
+        +.subscribeFlashlight()
+        +.registerVideoTrack()
+        +.setOrientation()
+        +.setTorch()
+        +.getTorchStatus()
     }
 ```
 
 ## Relationships
 
-- [[Community 35]] (20 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [GEMINI.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/GEMINI.md)
-- [frontend\src\components\Drone\CameraVisionHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/CameraVisionHUD.tsx)
-- [frontend\src\components\Mission\MissionMapDrawer.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx)
-- [frontend\src\services\audioService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/audioService.ts)
-- [frontend\src\services\boxDetectionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts)
-- [frontend\src\services\searchEngine\BaseSearchAlgorithm.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts)
-- [frontend\src\services\searchEngine\GridSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts)
-- [frontend\src\services\searchEngine\PerimeterSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/PerimeterSearch.ts)
-- [frontend\src\services\searchEngine\SearchEngine.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts)
-- [frontend\src\services\searchEngine\SpiralSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SpiralSearch.ts)
-- [frontend\src\services\searchEngine\TangentialSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/TangentialSearch.ts)
-- [frontend\src\services\visionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\features\dashboard\CameraFeed.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/CameraFeed.tsx)
+- [frontend\src\components\Drone\UnifiedDroneCoreView.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx)
+- [frontend\src\components\PhoneMission\PhoneCameraNode.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneCameraNode.tsx)
+- [frontend\src\services\phoneDeviceService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDeviceService.ts)
+- [frontend\src\services\reconDetectionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/reconDetectionService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 366 (69%)
-- INFERRED: 166 (31%)
+- EXTRACTED: 323 (92%)
+- INFERRED: 28 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

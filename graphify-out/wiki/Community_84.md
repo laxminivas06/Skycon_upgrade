@@ -1,26 +1,24 @@
 # Community 84
 
-> 5 nodes · cohesion 0.40
+> 3 nodes · cohesion 0.67
 
 ## Key Concepts
 
-- [Raspberry Pi 4 Production Deployment Guide](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L1) (4 connections)
-- [1. Prerequisites](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L6) (1 connections)
-- [2. Quick Installation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L15) (1 connections)
-- [3. Service Management](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L38) (1 connections)
-- [4. Operational Invariants](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L55) (1 connections)
+- [ReturnBehaviorCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L1) (2 connections)
+- [isSelected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L90) (1 connections)
+- [options](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L32) (1 connections)
 
 ## Relationships
 
-- [[Community 87]] (8 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [deployment\raspberry-pi\README.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md)
+- [frontend\src\components\GroundStation\ReturnBehaviorCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

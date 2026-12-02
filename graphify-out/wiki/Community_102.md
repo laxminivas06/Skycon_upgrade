@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Projects metric North-East offsets into geodetic latitude/longitude.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L266) (0 connections)
+- [Backward compatibility property.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L121) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py)
+- [backend\spatial_grid.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py)
 
 ## Audit Trail
 

@@ -1,23 +1,22 @@
 # Community 46
 
-> 14 nodes · cohesion 0.14
+> 13 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- [AutonomousMissionStatusBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L1) (13 connections)
-- [handleQuickAltitudeChange()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L70) (2 connections)
-- [[altError, setAltError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L49) (1 connections)
-- [config](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L47) (1 connections)
-- [[isAdvancedExpanded, setIsAdvancedExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L51) (1 connections)
-- [isGpsLocked](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L68) (1 connections)
-- [isHeartbeatHealthy](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L63) (1 connections)
-- [isMavlinkConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L60) (1 connections)
-- [isQrActive](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L83) (1 connections)
-- [[isQuickAltOpen, setIsQuickAltOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L48) (1 connections)
-- [isSearching](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L81) (1 connections)
-- [isTargetDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L82) (1 connections)
-- [[searchStatus, setSearchStatus]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L50) (1 connections)
-- [unsubscribe](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L54) (1 connections)
+- [ComprehensiveDiagnosticDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L1) (12 connections)
+- [handleRunDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L70) (2 connections)
+- [checks](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L293) (1 connections)
+- [existing](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L62) (1 connections)
+- [[expandedSections, setExpandedSections]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L44) (1 connections)
+- [getSectionIcon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L115) (1 connections)
+- [getStatusBadge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L86) (1 connections)
+- [isExpanded](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L294) (1 connections)
+- [[isRunning, setIsRunning]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L42) (1 connections)
+- [isYes](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L261) (1 connections)
+- [[report, setReport]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L41) (1 connections)
+- [[selectedSection, setSelectedSection]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L43) (1 connections)
+- [toggleSection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L82) (1 connections)
 
 ## Relationships
 
@@ -25,11 +24,11 @@
 
 ## Source Files
 
-- [frontend\src\components\Mission\AutonomousMissionStatusBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx)
+- [frontend\src\components\Drone\ComprehensiveDiagnosticDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
+- EXTRACTED: 24 (96%)
 - INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 

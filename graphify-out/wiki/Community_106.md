@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Orders 4 points into clockwise [top-left, top-right, bottom-right, bottom-left].](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L445) (0 connections)
+- [Computes distance in meters between two coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py#L696) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\qr_detector.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py)
+- [backend\vision_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py)
 
 ## Audit Trail
 

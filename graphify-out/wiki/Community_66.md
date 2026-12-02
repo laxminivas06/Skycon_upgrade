@@ -1,16 +1,15 @@
 # Community 66
 
-> 7 nodes · cohesion 0.29
+> 6 nodes · cohesion 0.33
 
 ## Key Concepts
 
-- [Header.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L1) (5 connections)
-- [.setMuted()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/audioService.ts#L19) (2 connections)
-- [toggleMute()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L57) (2 connections)
-- [getRoleBadgeColor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L78) (1 connections)
-- [getRoleLabel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L63) (1 connections)
-- [[muted, setMuted]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L54) (1 connections)
-- [[showTeamInfo, setShowTeamInfo]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L55) (1 connections)
+- [MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L1) (5 connections)
+- [formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L35) (1 connections)
+- [getPhaseLabel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L42) (1 connections)
+- [isQrDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L80) (1 connections)
+- [isTargetDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L79) (1 connections)
+- [[liveProgress, setLiveProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L25) (1 connections)
 
 ## Relationships
 
@@ -18,13 +17,12 @@
 
 ## Source Files
 
-- [frontend\src\components\common\Header.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx)
-- [frontend\src\services\audioService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/audioService.ts)
+- [frontend\src\components\GroundStation\MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 10 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

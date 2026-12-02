@@ -1,13 +1,12 @@
 # Community 86
 
-> 4 nodes · cohesion 0.50
+> 3 nodes · cohesion 0.67
 
 ## Key Concepts
 
-- [CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L1) (3 connections)
-- [CanvasArtificialHorizonHUD()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L66) (1 connections)
-- [K_PITCH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L63) (1 connections)
-- [WATCHDOG_TIMEOUT_MS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L64) (1 connections)
+- [NumberField.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx#L1) (2 connections)
+- [NumberField](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx#L16) (1 connections)
+- [v](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx#L52) (1 connections)
 
 ## Relationships
 
@@ -15,11 +14,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx)
+- [frontend\src\ui\NumberField.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

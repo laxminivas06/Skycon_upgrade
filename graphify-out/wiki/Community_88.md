@@ -1,12 +1,11 @@
 # Community 88
 
-> 3 nodes · cohesion 0.67
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [DisarmSafetyConfirmModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L1) (2 connections)
-- [altitudeDisplay](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L29) (1 connections)
-- [[overrideAcknowledged, setOverrideAcknowledged]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L25) (1 connections)
+- [SimpleConnectionIndicators.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/SimpleConnectionIndicators.tsx#L1) (1 connections)
+- [SimpleConnectionIndicators()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/SimpleConnectionIndicators.tsx#L21) (1 connections)
 
 ## Relationships
 
@@ -14,11 +13,11 @@
 
 ## Source Files
 
-- [frontend\src\components\common\DisarmSafetyConfirmModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx)
+- [frontend\src\components\common\SimpleConnectionIndicators.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/SimpleConnectionIndicators.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

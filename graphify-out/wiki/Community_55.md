@@ -1,35 +1,33 @@
 # Community 55
 
-> 12 nodes · cohesion 0.17
+> 11 nodes · cohesion 0.18
 
 ## Key Concepts
 
-- [SKYCON Phase 4 Test Plan](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L1) (12 connections)
-- [1. Test Strategy Overview](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L10) (1 connections)
-- [2. Test Suite Categories](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L29) (1 connections)
-- [3. Test Execution Target](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L97) (1 connections)
-- [A. Camera Pipeline & Freshest-Frame Ingestion Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L31) (1 connections)
-- [B. QR Detection & Strict Two-Digit Validation Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L40) (1 connections)
-- [C. Camera-to-Pixhawk Time Synchronization Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L54) (1 connections)
-- [D. Camera Calibration & 3D Georeferencing Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L61) (1 connections)
-- [E. Three-Layer Mapping & Heatmap Engine Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L71) (1 connections)
-- [F. Mission FSM & Safety Interlock Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L85) (1 connections)
-- [G. Full Regression Suite](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L92) (1 connections)
-- [Testing Honesty Tiers](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L14) (1 connections)
+- [SKYCON — HARDWARE-IN-THE-LOOP (HIL) TEST PLAN & ARCHITECTURAL ASSESSMENT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L1) (10 connections)
+- [1. EXECUTIVE ASSESSMENT & STATUS DETERMINATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L7) (1 connections)
+- [2. HIL SYSTEM ARCHITECTURE (THEORETICAL DESIGN)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L19) (1 connections)
+- [3.1 Hardware Components](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L62) (1 connections)
+- [3.2 Firmware & Protocol Specifications](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L69) (1 connections)
+- [3. PHYSICAL INTERFACE & RIG REQUIREMENTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L58) (1 connections)
+- [4. HIL TEST MATRIX & VERIFICATION PROTOCOL (LABORATORY RIG)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L80) (1 connections)
+- [5. RISK MITIGATION IN THE ABSENCE OF PHYSICAL HIL RIG](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L95) (1 connections)
+- [6. CONCLUSION & READINESS RECOMMENDATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L106) (1 connections)
+- [Environmental Assessment, Physical Interface Requirements & ](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L3) (1 connections)
+- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L2) (1 connections)
 
 ## Relationships
 
-- [[Community 57]] (22 shared connections)
-- [[Community 1]] (1 shared connections)
+- [[Community 60]] (20 shared connections)
 
 ## Source Files
 
-- [docs\reports\PHASE_4_TEST_PLAN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md)
+- [docs\testing\HIL_TEST_PLAN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md)
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

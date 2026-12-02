@@ -1,13 +1,11 @@
 # Community 87
 
-> 4 nodes · cohesion 0.50
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [GroundStationOperationsBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L1) (3 connections)
-- [formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L31) (1 connections)
-- [getStatusBadge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L38) (1 connections)
-- [statusBadge](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L74) (1 connections)
+- [QrAlertHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx#L1) (1 connections)
+- [QrAlertHUD](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx#L49) (1 connections)
 
 ## Relationships
 
@@ -15,11 +13,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\GroundStationOperationsBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\components\common\QrAlertHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

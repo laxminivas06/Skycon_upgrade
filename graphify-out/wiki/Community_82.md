@@ -1,14 +1,13 @@
 # Community 82
 
-> 5 nodes · cohesion 0.40
+> 4 nodes · cohesion 0.50
 
 ## Key Concepts
 
-- [apiClient.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/apiClient.ts#L1) (5 connections)
-- [CLOUD_PROD_API_BASE](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/apiClient.ts#L13) (1 connections)
-- [directCloudUntil](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/apiClient.ts#L15) (1 connections)
-- [isWokenUp](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/apiClient.ts#L60) (1 connections)
-- [wakeUpBackend()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/apiClient.ts#L61) (1 connections)
+- [TelemetryPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L1) (3 connections)
+- [getHeadingCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L33) (1 connections)
+- [isTelemActive()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L617) (1 connections)
+- [TelemetryPanel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L45) (1 connections)
 
 ## Relationships
 
@@ -16,11 +15,11 @@
 
 ## Source Files
 
-- [frontend\src\services\apiClient.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/apiClient.ts)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\features\dashboard\TelemetryPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

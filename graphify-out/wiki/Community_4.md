@@ -1,35 +1,35 @@
 # Community 4
 
-> 256 nodes · cohesion 0.02
+> 269 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [CoveragePlanner](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L100) (107 connections)
-- [QRCandidateState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L42) (81 connections)
-- [CoordinateQualityState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L41) (78 connections)
-- [ValidatedCoordinate](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L58) (78 connections)
-- [NetworkState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L41) (77 connections)
-- [CoordinatePackage](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py#L34) (72 connections)
+- [CoveragePlanner](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L100) (196 connections)
+- [QRCandidateState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L42) (157 connections)
+- [CoordinateQualityState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L41) (109 connections)
+- [ValidatedCoordinate](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L58) (109 connections)
+- [NetworkState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L41) (108 connections)
+- [CoordinatePackage](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py#L34) (103 connections)
 - [ValidationDecision](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L50) (38 connections)
 - [TestHybridConnectivityAndAutonomy](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_hybrid_connectivity.py#L64) (31 connections)
 - [HotspotProfile](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L50) (28 connections)
 - [GridCell](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_tracker.py#L29) (26 connections)
-- [Resets local cell coverage tracker for a new sortie.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py#L1123) (23 connections)
+- [Resets local cell coverage tracker for a new sortie.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py#L1123) (22 connections)
+- [.validate_plan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L118) (21 connections)
 - [TestPhase5MissionNavigation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase5_mission_navigation.py#L57) (21 connections)
-- [CoverageTracker](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_tracker.py#L44) (20 connections)
-- [.validate_plan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L118) (19 connections)
-- [CoveragePlanResult](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L76) (18 connections)
 - [RouteValidator](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L92) (18 connections)
 - [.validate_coordinate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L121) (17 connections)
 - [.plan_circular_coverage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L129) (16 connections)
 - [.plan_polygon_coverage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L201) (16 connections)
-- [ObservationManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/observation_manager.py#L45) (16 connections)
-- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase5_mission_navigation.py#L1) (14 connections)
+- [.validate_search_boundary()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L329) (16 connections)
+- [TestGeofenceFirstWorkflow](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_geofence_first_workflow.py#L34) (13 connections)
 - [haversine_distance()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L23) (11 connections)
 - [Verifies Flask endpoints (PythonAnywhere WSGI compatibility) respond cleanly.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_hybrid_connectivity.py#L419) (11 connections)
 - [lower](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ControlModePanel.tsx#L211) (10 connections)
 - [CoordinatePackageManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py#L66) (10 connections)
-- *... and 231 more nodes in this community*
+- [.receive_and_validate_package()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py#L103) (10 connections)
+- [route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L1) (9 connections)
+- *... and 244 more nodes in this community*
 
 ## Class Diagram
 
@@ -75,23 +75,6 @@ classDiagram
         +._shrink_polygon_metric()
         +._build_full_flight_plan()
     }
-    class CoveragePlanResult {
-        +coverage_planner.py()
-        +.to_dict()
-    }
-    class ReconWaypoint {
-        +coverage_planner.py()
-        +.to_dict()
-        +.to_mavlink_item()
-    }
-    class CoverageTracker {
-        +coverage_tracker.py()
-        +.__init__()
-        +.initialize_grid()
-        +.update_coverage()
-        +.get_status()
-        +.reset()
-    }
     class GridCell {
         +coverage_tracker.py()
         +.to_dict()
@@ -102,18 +85,6 @@ classDiagram
     }
     class NetworkState {
         +network_manager.py()
-    }
-    class ObservationManager {
-        +observation_manager.py()
-        +.__init__()
-        +.configure_mission()
-        +.start_stage_a()
-        +.process_flight_telemetry()
-        +.process_visual_observation()
-        +.complete_stage_a_and_prepare_stage_b()
-        +.start_stage_b()
-        +.get_recon_status_summary()
-        +._is_within_approved_boundary()
     }
     class QRCandidateState {
         +qr_detector.py()
@@ -141,6 +112,18 @@ classDiagram
         +.test_04_circle_search_pattern_generation_validates_coordinates()
         +.test_05_mission_engine_configure_and_start()
         +.test_06_mavlink_mux_simulated_mission_upload()
+    }
+    class TestGeofenceFirstWorkflow {
+        +test_geofence_first_workflow.py()
+        +.setUp()
+        +.test_01_polygon_boundary_inside_geofence()
+        +.test_01b_polygon_boundary_exceeding_geofence_rejected()
+        +.test_02_circular_boundary_inside_geofence()
+        +.test_02b_circular_boundary_exceeding_geofence_rejected()
+        +.test_03_area_calculation_accuracy()
+        +.test_04_automatic_pattern_selection_logic()
+        +.test_05_reject_self_intersecting_polygons()
+        +.test_05b_valid_simple_convex_polygon_passes()
     }
     class TestHybridConnectivityAndAutonomy {
         +test_hybrid_connectivity.py()
@@ -193,20 +176,13 @@ classDiagram
     ValidationDecision --> CoordinatePackageManager
     ValidationDecision --> RouteValidator
     ValidationDecision --> TestHybridConnectivityAndAutonomy
-    CoveragePlanner --> ObservationManager
+    CoveragePlanner --> TestGeofenceFirstWorkflow
     CoveragePlanner --> TestCircleSearchMission
     CoveragePlanner --> TestPhase5MissionNavigation
     CoveragePlanner --> TestMissionExecutionValidation
-    CoveragePlanResult --> ObservationManager
-    CoveragePlanResult --> TestPhase5MissionNavigation
-    ReconWaypoint --> TestPhase5MissionNavigation
-    CoverageTracker --> ObservationManager
     GridCell --> TestHybridConnectivityAndAutonomy
     HotspotProfile --> TestHybridConnectivityAndAutonomy
     NetworkState --> TestHybridConnectivityAndAutonomy
-    ObservationManager --> CoveragePlanResult
-    ObservationManager --> CoveragePlanner
-    ObservationManager --> CoverageTracker
     RouteValidationResult --> TestPhase5MissionNavigation
     RouteValidator --> CoordinateQualityState
     RouteValidator --> ValidationDecision
@@ -214,6 +190,7 @@ classDiagram
     RouteValidator --> CoordinateValidator
     RouteValidator --> TestPhase5MissionNavigation
     TestCircleSearchMission --> CoveragePlanner
+    TestGeofenceFirstWorkflow --> CoveragePlanner
     TestHybridConnectivityAndAutonomy --> CoordinatePackage
     TestHybridConnectivityAndAutonomy --> CoordinateQualityState
     TestHybridConnectivityAndAutonomy --> ValidationDecision
@@ -222,8 +199,6 @@ classDiagram
     TestHybridConnectivityAndAutonomy --> NetworkState
     TestHybridConnectivityAndAutonomy --> HotspotProfile
     TestMissionExecutionValidation --> CoveragePlanner
-    TestPhase5MissionNavigation --> ReconWaypoint
-    TestPhase5MissionNavigation --> CoveragePlanResult
     TestPhase5MissionNavigation --> CoveragePlanner
     TestPhase5MissionNavigation --> RouteValidationResult
     TestPhase5MissionNavigation --> RouteValidator
@@ -231,24 +206,22 @@ classDiagram
 
 ## Relationships
 
-- [[Community 1]] (61 shared connections)
-- [[Community 2]] (45 shared connections)
-- [[Community 10]] (10 shared connections)
-- [[Community 11]] (2 shared connections)
-- [[Community 5]] (1 shared connections)
-- [[Community 17]] (1 shared connections)
+- [[Community 3]] (105 shared connections)
+- [[Community 2]] (30 shared connections)
+- [[Community 1]] (10 shared connections)
+- [[Community 7]] (1 shared connections)
+- [[Community 11]] (1 shared connections)
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 - [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\tests\test_geofence_first_workflow.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_geofence_first_workflow.py)
 - [backend\coordinate_package.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py)
 - [backend\coordinate_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py)
 - [backend\coverage_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py)
 - [backend\coverage_tracker.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_tracker.py)
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 - [backend\network_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py)
-- [backend\observation_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/observation_manager.py)
 - [backend\qr_detector.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py)
 - [backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
 - [backend\server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py)
@@ -260,8 +233,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 550 (30%)
-- INFERRED: 1308 (70%)
+- EXTRACTED: 511 (23%)
+- INFERRED: 1694 (77%)
 - AMBIGUOUS: 0 (0%)
 
 ---

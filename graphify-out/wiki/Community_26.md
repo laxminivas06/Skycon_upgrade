@@ -1,48 +1,68 @@
 # Community 26
 
-> 36 nodes · cohesion 0.06
+> 53 nodes · cohesion 0.04
 
 ## Key Concepts
 
-- [PreflightValidationModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L1) (35 connections)
-- [handleLaunch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L336) (2 connections)
-- [allCriticalPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L334) (1 connections)
-- [backendCvPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L154) (1 connections)
-- [batteryPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L142) (1 connections)
-- [boundaryPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L137) (1 connections)
-- [[bypassPrearm, setBypassPrearm]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L59) (1 connections)
-- [cameraPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L147) (1 connections)
-- [checks](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L195) (1 connections)
-- [companionCommPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L161) (1 connections)
-- [[connState, setConnState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L57) (1 connections)
-- [criticalFailed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L333) (1 connections)
-- [currentMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L69) (1 connections)
-- [fcSafetyPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L187) (1 connections)
-- [gpsPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L97) (1 connections)
-- [hasCoordinates](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L92) (1 connections)
-- [hasValidGpsForFence](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L173) (1 connections)
-- [hdop](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L96) (1 connections)
-- [home](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L70) (1 connections)
-- [homePassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L106) (1 connections)
-- [isBatteryCritical](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L143) (1 connections)
-- [isBatteryUnmonitored](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L140) (1 connections)
-- [isGenuineLowBattery](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L141) (1 connections)
-- [isInsideBoundary](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L114) (1 connections)
-- [[isLaunching, setIsLaunching]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L58) (1 connections)
-- *... and 11 more nodes in this community*
+- [App.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L1) (28 connections)
+- [AuthService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L48) (11 connections)
+- [LoginScreen.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Auth/LoginScreen.tsx#L1) (11 connections)
+- [.login()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L78) (5 connections)
+- [.logout()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L136) (4 connections)
+- [.notify()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L152) (4 connections)
+- [.saveSession()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L144) (4 connections)
+- [.switchRole()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L123) (3 connections)
+- [authService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L1) (3 connections)
+- [handleEmergencyRTL()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L114) (2 connections)
+- [handleLogout()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L129) (2 connections)
+- [handleResetMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L118) (2 connections)
+- [handleStartMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L110) (2 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L52) (2 connections)
+- [.quickLogin()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L112) (2 connections)
+- [.restoreSession()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L56) (2 connections)
+- [handleLoginSubmit()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Auth/LoginScreen.tsx#L46) (2 connections)
+- [[decodedQR, setDecodedQR]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L37) (1 connections)
+- [[droneViewMode, setDroneViewMode]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L27) (1 connections)
+- [[elapsedSeconds, setElapsedSeconds]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L36) (1 connections)
+- [handleQRDetected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L124) (1 connections)
+- [[historyOpen, setHistoryOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L26) (1 connections)
+- [[homePoint, setHomePoint]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L31) (1 connections)
+- [isFixtureMode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L134) (1 connections)
+- [[missionState, setMissionState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L34) (1 connections)
+- *... and 28 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class AuthService {
+        +authService.ts()
+        +.constructor()
+        +.restoreSession()
+        +.subscribeSession()
+        +.getSession()
+        +.login()
+        +.quickLogin()
+        +.switchRole()
+        +.logout()
+        +.saveSession()
+    }
+```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 2]] (1 shared connections)
 
 ## Source Files
 
-- [frontend\src\features\dashboard\PreflightValidationModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx)
+- [frontend\src\App.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx)
+- [frontend\src\components\Auth\LoginScreen.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Auth/LoginScreen.tsx)
+- [frontend\src\services\authService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 70 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 114 (91%)
+- INFERRED: 11 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

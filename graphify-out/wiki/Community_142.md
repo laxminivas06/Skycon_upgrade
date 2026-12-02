@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Immediate air-gapped Emergency RTL (Backward compatible helper).](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1501) (0 connections)
+- [Detects mobile hotspot Wi-Fi, cellular interface, and internet reachability.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L349) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [backend\hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py)
 
 ## Audit Trail
 

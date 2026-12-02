@@ -1,24 +1,23 @@
 # Community 92
 
-> 3 nodes · cohesion 0.67
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [NumberField.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx#L1) (2 connections)
-- [NumberField](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx#L16) (1 connections)
-- [v](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx#L52) (1 connections)
+- [ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L1) (1 connections)
+- [Qű=3nܫYcǣϧDOfYA9ǒǉ+|](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L3633) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 101]] (2 shared connections)
 
 ## Source Files
 
-- [frontend\src\ui\NumberField.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/NumberField.tsx)
+- [docs\addc-rules\ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

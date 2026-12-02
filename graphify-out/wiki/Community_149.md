@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Validates waypoints with route_validator and uploads via MAVLink mission transfe](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L539) (0 connections)
+- [Subscribes to raw MAVLink packet bytes.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L340) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 
 ## Audit Trail
 

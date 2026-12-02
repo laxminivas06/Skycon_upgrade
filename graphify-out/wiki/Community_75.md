@@ -4,11 +4,11 @@
 
 ## Key Concepts
 
-- [FlightModeSelector.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L1) (4 connections)
-- [ALL_FLIGHT_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L28) (1 connections)
-- [FlightModeSelector()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L118) (1 connections)
-- [isActive](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L309) (1 connections)
-- [isPending](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L310) (1 connections)
+- [LoiterTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L1) (4 connections)
+- [isExecuting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L33) (1 connections)
+- [[isModalOpen, setIsModalOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L20) (1 connections)
+- [[testState, setTestState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L21) (1 connections)
+- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L27) (1 connections)
 
 ## Relationships
 
@@ -16,7 +16,7 @@
 
 ## Source Files
 
-- [frontend\src\components\common\FlightModeSelector.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx)
+- [frontend\src\components\Mission\LoiterTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx)
 
 ## Audit Trail
 

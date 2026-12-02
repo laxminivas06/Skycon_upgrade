@@ -1,35 +1,53 @@
 # Community 23
 
-> 46 nodes · cohesion 0.04
+> 75 nodes · cohesion 0.05
 
 ## Key Concepts
 
-- [AutonomousMissionControlCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L1) (49 connections)
-- [handleConfigureFlightController()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L351) (2 connections)
-- [[activeDeckTab, setActiveDeckTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L82) (1 connections)
-- [[altitude, setAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L115) (1 connections)
-- [boundaryArea](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L188) (1 connections)
-- [[boundaryConfirmedNotice, setBoundaryConfirmedNotice]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L102) (1 connections)
-- [boundaryPerimeter](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L194) (1 connections)
-- [[boundaryType, setBoundaryType]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L87) (1 connections)
-- [[boundaryValidationError, setBoundaryValidationError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L240) (1 connections)
-- [[circleRadius, setCircleRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L96) (1 connections)
-- [[currentMission, setCurrentMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L168) (1 connections)
-- [currentStep](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L552) (1 connections)
-- [[fcConfigNotice, setFcConfigNotice]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L126) (1 connections)
-- [formatSeconds()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L554) (1 connections)
-- [getMissionStep()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L506) (1 connections)
-- [isBatteryOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L548) (1 connections)
-- [[isBoundaryConfirmed, setIsBoundaryConfirmed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L99) (1 connections)
-- [isCompassOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L546) (1 connections)
-- [isDroneInsideBoundary](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L216) (1 connections)
-- [isEkfOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L547) (1 connections)
-- [[isFcConfigured, setIsFcConfigured]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L123) (1 connections)
-- [[isFcConfiguring, setIsFcConfiguring]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L122) (1 connections)
-- [isFcConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L549) (1 connections)
-- [isGpsFixOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L541) (1 connections)
-- [isMissionActive](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L427) (1 connections)
-- *... and 21 more nodes in this community*
+- [GeofenceService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L326) (30 connections)
+- [GeofenceControlModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GeofenceControlModal.tsx#L1) (19 connections)
+- [geofenceService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L1) (18 connections)
+- [.canArmVehicle()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L843) (14 connections)
+- [GeofencePanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/GeofencePanel.tsx#L1) (11 connections)
+- [computeHaversine()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L299) (10 connections)
+- [.notify()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L1068) (10 connections)
+- [.getBoundaryVertices()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L405) (9 connections)
+- [.isPointInsideGeofence()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L900) (8 connections)
+- [.setEnabled()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L712) (8 connections)
+- [.validateSearchBoundary()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L935) (8 connections)
+- [.computeHorizontalDistance()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L444) (7 connections)
+- [.getEffectiveAnchor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L384) (7 connections)
+- [.persistConfig()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L371) (7 connections)
+- [.setCustomPolygon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L730) (7 connections)
+- [calculateBoundaryMetrics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L1205) (6 connections)
+- [.resetToADDCDefaults()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L759) (6 connections)
+- [getPolygonCentroid()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L134) (6 connections)
+- [showNotification()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GeofenceControlModal.tsx#L57) (5 connections)
+- [.isInsideGeofence()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts#L816) (5 connections)
+- [handleApplyADDCDefaults()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GeofenceControlModal.tsx#L70) (4 connections)
+- [handleClearGeofence()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GeofenceControlModal.tsx#L100) (4 connections)
+- [handleSaveConfig()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GeofenceControlModal.tsx#L83) (4 connections)
+- [handleToggleEnabled()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GeofenceControlModal.tsx#L62) (4 connections)
+- [handleToggleGeofence()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/GeofencePanel.tsx#L51) (4 connections)
+- *... and 50 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class GeofenceService {
+        +geofenceService.ts()
+        +.constructor()
+        +.restoreConfig()
+        +.persistConfig()
+        +.initTelemetry()
+        +.getEffectiveAnchor()
+        +.getBoundaryVertices()
+        +.computeHorizontalDistance()
+        +.evaluateBreach()
+        +.executeBreachAction()
+    }
+```
 
 ## Relationships
 
@@ -37,12 +55,14 @@
 
 ## Source Files
 
-- [frontend\src\features\dashboard\AutonomousMissionControlCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\geofenceService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/geofenceService.ts)
+- [frontend\src\components\GroundStation\GeofenceControlModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GeofenceControlModal.tsx)
+- [frontend\src\features\dashboard\GeofencePanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/GeofencePanel.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 94 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 276 (88%)
+- INFERRED: 38 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

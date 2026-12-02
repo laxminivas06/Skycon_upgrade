@@ -1,35 +1,77 @@
 # Community 15
 
-> 92 nodes · cohesion 0.02
+> 105 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [GoogleMapGroundStation.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L1) (97 connections)
-- [handleRecenterHome()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L887) (3 connections)
-- [handleSetHomeToDrone()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L869) (3 connections)
-- [handleCenterHome()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L903) (2 connections)
-- [handleCircleRadiusWheel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L131) (2 connections)
-- [handleFitMissionBounds()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L914) (2 connections)
-- [handleRecenterDrone()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L855) (2 connections)
-- [handleSearchPlaces()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L793) (2 connections)
-- [handleStartFromDroneLocation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L954) (2 connections)
-- [handleUndoPoint()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L946) (2 connections)
-- [handleUploadMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L978) (2 connections)
-- [map](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L219) (2 connections)
-- [[activeMissionType, setActiveMissionType]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L100) (1 connections)
-- [activeTileLayerRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L89) (1 connections)
-- [[activeTool, setActiveTool]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L99) (1 connections)
-- [[altitude, setAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L103) (1 connections)
-- [bgColor](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L740) (1 connections)
-- [breadcrumbHistoryRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L95) (1 connections)
-- [breadcrumbs](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L275) (1 connections)
-- [breadcrumbsLayerRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L94) (1 connections)
-- [centerMarker](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L592) (1 connections)
-- [[circleCenter, setCircleCenter]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L140) (1 connections)
-- [[circleDirection, setCircleDirection]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L107) (1 connections)
-- [[circleRadius, setCircleRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L106) (1 connections)
-- [circleVisual](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L601) (1 connections)
-- *... and 67 more nodes in this community*
+- [PixhawkConnectionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx#L1) (37 connections)
+- [TransportManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L11) (22 connections)
+- [UsbHostService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L7) (20 connections)
+- [AndroidUsbTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L41) (16 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L56) (8 connections)
+- [.connectHardware()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L1268) (7 connections)
+- [PixhawkMonitor.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkMonitor.tsx#L1) (6 connections)
+- [.bindActiveTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L73) (6 connections)
+- [.autoConnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L103) (5 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L142) (4 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L235) (4 connections)
+- [.connectPi()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L175) (4 connections)
+- [.setTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L98) (4 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L185) (3 connections)
+- [.initPluginListeners()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L60) (3 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L197) (3 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L201) (3 connections)
+- [.requestUsbPermission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L123) (3 connections)
+- [.scanDevices()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L112) (3 connections)
+- [handleScan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx#L129) (3 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L23) (3 connections)
+- [.getConnectedTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L117) (3 connections)
+- [.scanUsbDevices()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L157) (3 connections)
+- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L145) (3 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L13) (3 connections)
+- *... and 80 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class AndroidUsbTransport {
+        +AndroidUsbTransport.ts()
+        +.constructor()
+        +.isAvailable()
+        +.initPluginListeners()
+        +.scanDevices()
+        +.requestUsbPermission()
+        +.connect()
+        +.disconnect()
+        +.isConnected()
+        +.isReady()
+    }
+    class TransportManager {
+        +TransportManager.ts()
+        +.constructor()
+        +.getPiTransport()
+        +.bindActiveTransport()
+        +.getActiveTransport()
+        +.getAvailableTransports()
+        +.getAllTransports()
+        +.setTransport()
+        +.connect()
+        +.disconnect()
+    }
+    class UsbHostService {
+        +usbHostService.ts()
+        +.constructor()
+        +.mapPhase()
+        +.mapDriverType()
+        +.subscribeData()
+        +.subscribeState()
+        +.connect()
+        +.autoConnect()
+        +.connectPi()
+        +.connectEsp32()
+    }
+```
 
 ## Relationships
 
@@ -37,12 +79,18 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\GoogleMapGroundStation.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts)
+- [frontend\src\components\Drone\PixhawkConnectionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx)
+- [frontend\src\components\Drone\PixhawkMonitor.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkMonitor.tsx)
+- [frontend\src\services\transports\AndroidUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts)
+- [frontend\src\services\transports\TransportManager.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts)
+- [frontend\src\services\transports\WebUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts)
+- [frontend\src\services\usbHostService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 192 (96%)
-- INFERRED: 9 (4%)
+- EXTRACTED: 264 (92%)
+- INFERRED: 23 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,49 +1,71 @@
 # Community 33
 
-> 25 nodes · cohesion 0.09
+> 24 nodes · cohesion 0.10
 
 ## Key Concepts
 
-- [LawnmowerGridUploader.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L1) (11 connections)
-- [DiagnosticTranslator.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L1) (8 connections)
-- [lawnmowerGridService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L1) (6 connections)
-- [generateLawnmowerGrid()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L99) (6 connections)
-- [handleGenerateGrid()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L53) (3 connections)
-- [translateArduPilotStatus()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L106) (2 connections)
-- [getLineIntersectionX()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L81) (2 connections)
-- [getLineIntersectionY()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L69) (2 connections)
-- [localNedToLatLon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L59) (2 connections)
-- [activeRaw](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L157) (1 connections)
-- [ARDUPILOT_DIAGNOSTIC_RULES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L33) (1 connections)
-- [[feedback, setFeedback]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L154) (1 connections)
-- [[isArmingInFlight, setIsArmingInFlight]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L152) (1 connections)
-- [[showConfirmModal, setShowConfirmModal]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L153) (1 connections)
-- [translation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L158) (1 connections)
-- [latLonToLocalNed()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L47) (1 connections)
-- [WGS84_A](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L41) (1 connections)
-- [[altitudeMeters, setAltitudeMeters]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L43) (1 connections)
-- [[gridResult, setGridResult]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L44) (1 connections)
-- [[isUploading, setIsUploading]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L46) (1 connections)
-- [[missionArmed, setMissionArmed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L49) (1 connections)
-- [[spacingMeters, setSpacingMeters]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L42) (1 connections)
-- [[statusMessage, setStatusMessage]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L50) (1 connections)
-- [[uploadProgress, setUploadProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L47) (1 connections)
-- [[uploadSuccess, setUploadSuccess]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L48) (1 connections)
+- [AuthService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L17) (9 connections)
+- [TestSystemStartupValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L28) (7 connections)
+- [.authenticate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L55) (5 connections)
+- [._initialize_users()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L44) (5 connections)
+- [._hash_password()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L34) (4 connections)
+- [.validate_token()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L76) (4 connections)
+- [.test_03_authentication_and_token_validation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L62) (4 connections)
+- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L28) (2 connections)
+- [.logout()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L93) (2 connections)
+- [auth_service.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L1) (2 connections)
+- [.test_01_environment_configuration_loading()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L35) (2 connections)
+- [test_system_startup.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L1) (2 connections)
+- [SKYCON System — Authentication & Access Control Service PBKDF2/SHA-256 Salted P](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L1) (1 connections)
+- [Manages secure authentication, token generation, and role-based permissions.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L18) (1 connections)
+- [Derives a secure 256-bit key using PBKDF2 with 100,000 SHA-256 iterations.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L35) (1 connections)
+- [Initializes default hashed user credentials in memory.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L45) (1 connections)
+- [Verifies credentials and returns user profile if valid.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L56) (1 connections)
+- [Validates an active session token and checks expiration.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L77) (1 connections)
+- [Invalidates an active session token.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L94) (1 connections)
+- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L1) (1 connections)
+- [Validates cold startup, configuration parameters, and health monitoring.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L29) (1 connections)
+- [Verify settings load required base paths, ports, and safety defaults.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L36) (1 connections)
+- [Verify authentication service issues and validates session tokens.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L63) (1 connections)
+- [.setUp()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L31) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class AuthService {
+        +auth_service.py()
+        +.__init__()
+        +._hash_password()
+        +._initialize_users()
+        +.authenticate()
+        +.validate_token()
+        +.logout()
+        +.list_roles()
+    }
+    class TestSystemStartupValidation {
+        +test_system_startup.py()
+        +.setUp()
+        +.test_01_environment_configuration_loading()
+        +.test_02_storage_integrity_and_checksum()
+        +.test_03_authentication_and_token_validation()
+        +.test_04_health_endpoints_and_probes()
+    }
+```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 11]] (11 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\Mission\LawnmowerGridUploader.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx)
-- [frontend\src\components\common\DiagnosticTranslator.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx)
-- [frontend\src\services\lawnmowerGridService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts)
+- [backend\auth_service.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py)
+- [tests\validation\test_system_startup.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py)
 
 ## Audit Trail
 
-- EXTRACTED: 53 (91%)
-- INFERRED: 5 (9%)
+- EXTRACTED: 53 (88%)
+- INFERRED: 7 (12%)
 - AMBIGUOUS: 0 (0%)
 
 ---

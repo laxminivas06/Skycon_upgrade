@@ -1,19 +1,19 @@
-# Architectural Compass - C:\Antigravityyyyy\pydrone\Skycon_upgrade (2026-11-23)
+# Architectural Compass - C:\Antigravityyyyy\pydrone\Skycon_upgrade (2026-12-02)
 
 > [!NOTE]
 > This is a token-optimized summary. For deep logic, see GRAPH_REPORT.md.
 
 ## Core Abstractions (God Nodes)
-1. `Graph Report - .  (2026-10-26)` (146 edges)
-2. `now` (137 edges)
-3. `MAVLinkService` (108 edges)
-4. `CoveragePlanner` (107 edges)
-5. `api_response()` (89 edges)
-6. `Georeferencer` (83 edges)
-7. `CameraIntrinsics3D` (82 edges)
-8. `QRCandidateState` (81 edges)
-9. `CoordinateQualityState` (78 edges)
-10. `ValidatedCoordinate` (78 edges)
+1. `CoveragePlanner` (196 edges)
+2. `QRCandidateState` (157 edges)
+3. `Graph Report - .  (2026-10-26)` (145 edges)
+4. `now` (137 edges)
+5. `Georeferencer` (128 edges)
+6. `CameraIntrinsics3D` (127 edges)
+7. `CoordinateQualityState` (109 edges)
+8. `ValidatedCoordinate` (109 edges)
+9. `MAVLinkService` (109 edges)
+10. `NetworkState` (108 edges)
 
 ## System Layers
 - **L0: Global/Entry**: 

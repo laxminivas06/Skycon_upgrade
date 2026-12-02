@@ -188,7 +188,8 @@ class RouteValidator:
             cmd_val = wp.get("command", 16)
             act_val = str(wp.get("action", "")).upper()
             is_zero_allowed = cmd_val in (20, 21) or act_val in ("RTL", "LAND")
-            if not is_zero_allowed and (math.isnan(lat) or math.isnan(lon) or (abs(lat) < 0.001 and abs(lon) < 0.001)):
+            is_zero_coord = abs(lat) < 0.001 and abs(lon) < 0.001
+            if not is_zero_allowed and (math.isnan(lat) or math.isnan(lon) or is_zero_coord):
                 issues.append(ValidationIssue(
                     severity="ERROR",
                     waypoint_index=idx,
@@ -196,7 +197,8 @@ class RouteValidator:
                     message=f"Waypoint #{idx} has invalid or null coordinates ({lat}, {lon})"
                 ))
 
-            # 2. Altitude Envelope Checks
+            # 2. Altitude Envelope Checks (Seq 0 Home and cmd 19/20/21/RTL/LAND may have alt == 0)
+            is_zero_alt_allowed = idx == 0 or cmd_val in (19, 20, 21) or act_val in ("RTL", "LAND", "LOITER")
             if alt > self.max_altitude_m:
                 issues.append(ValidationIssue(
                     severity="ERROR",
@@ -204,7 +206,7 @@ class RouteValidator:
                     rule="ALTITUDE_CEILING_EXCEEDED",
                     message=f"Waypoint #{idx} altitude {alt:.1f}m exceeds ceiling {self.max_altitude_m:.1f}m"
                 ))
-            elif alt < self.min_altitude_m:
+            elif alt < self.min_altitude_m and not is_zero_alt_allowed:
                 issues.append(ValidationIssue(
                     severity="WARNING",
                     waypoint_index=idx,
@@ -212,11 +214,21 @@ class RouteValidator:
                     message=f"Waypoint #{idx} altitude {alt:.1f}m is below recommended min {self.min_altitude_m:.1f}m"
                 ))
 
+            # Effective coordinate for fence & kinematics when RTL/LAND uses (0,0) sentinel
+            eff_lat, eff_lon = lat, lon
+            if is_zero_allowed and is_zero_coord:
+                if cmd_val == 20 or act_val == "RTL":
+                    eff_lat = (home_location or {}).get("lat", prev_lat if prev_lat is not None else lat)
+                    eff_lon = (home_location or {}).get("lon", prev_lon if prev_lon is not None else lon)
+                else:
+                    eff_lat = prev_lat if prev_lat is not None else (home_location or {}).get("lat", lat)
+                    eff_lon = prev_lon if prev_lon is not None else (home_location or {}).get("lon", lon)
+
             # 3. Geofence Boundary Containment Checks
-            if gf_enabled:
+            if gf_enabled and not (is_zero_allowed and is_zero_coord):
                 if gf_type == "CIRCLE":
                     if "lat" in gf_center and "lon" in gf_center:
-                        dist_c = haversine_distance(lat, lon, gf_center["lat"], gf_center["lon"])
+                        dist_c = haversine_distance(eff_lat, eff_lon, gf_center["lat"], gf_center["lon"])
                         if dist_c > effective_radius:
                             issues.append(ValidationIssue(
                                 severity="ERROR",
@@ -225,17 +237,17 @@ class RouteValidator:
                                 message=f"Waypoint #{idx} at {dist_c:.1f}m breaches effective radius {effective_radius:.1f}m (outer: {gf_radius}m)"
                             ))
                 elif gf_type == "POLYGON":
-                    if gf_poly and not point_in_polygon(lat, lon, gf_poly):
+                    if gf_poly and not point_in_polygon(eff_lat, eff_lon, gf_poly):
                         issues.append(ValidationIssue(
                             severity="ERROR",
                             waypoint_index=idx,
                             rule="GEOFENCE_BREACH_POLYGON",
-                            message=f"Waypoint #{idx} ({lat:.6f}, {lon:.6f}) lies outside approved polygon boundary"
+                            message=f"Waypoint #{idx} ({eff_lat:.6f}, {eff_lon:.6f}) lies outside approved polygon boundary"
                         ))
 
             # 4. Leg Kinematics and Turn Penalties
-            if prev_lat is not None and prev_lon is not None:
-                leg_dist = haversine_distance(prev_lat, prev_lon, lat, lon)
+            if prev_lat is not None and prev_lon is not None and not (is_zero_coord and not is_zero_allowed):
+                leg_dist = haversine_distance(prev_lat, prev_lon, eff_lat, eff_lon)
                 total_dist_m += leg_dist
 
                 # Transit time for leg
@@ -251,8 +263,8 @@ class RouteValidator:
 
                 # Heading change turn penalty
                 current_heading = math.atan2(
-                    (lon - prev_lon) * math.cos(math.radians(prev_lat)),
-                    lat - prev_lat
+                    (eff_lon - prev_lon) * math.cos(math.radians(prev_lat)),
+                    eff_lat - prev_lat
                 )
                 if prev_heading is not None:
                     heading_change_deg = math.degrees(abs(current_heading - prev_heading))
@@ -263,7 +275,7 @@ class RouteValidator:
 
                 prev_heading = current_heading
 
-            prev_lat, prev_lon, prev_alt = lat, lon, alt
+            prev_lat, prev_lon, prev_alt = eff_lat, eff_lon, alt
 
         # 5. Competition Duration Budget (ADDC 300s limit)
         if total_flight_time_s > self.max_duration_s:

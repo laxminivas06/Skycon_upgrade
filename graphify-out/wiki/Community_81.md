@@ -1,14 +1,13 @@
 # Community 81
 
-> 5 nodes · cohesion 0.40
+> 4 nodes · cohesion 0.50
 
 ## Key Concepts
 
-- [MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L1) (4 connections)
-- [[activeTab, setActiveTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L61) (1 connections)
-- [Icon](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L147) (1 connections)
-- [isSel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L148) (1 connections)
-- [scenarioSteps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L63) (1 connections)
+- [GroundStationOperationsBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L1) (3 connections)
+- [formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L31) (1 connections)
+- [getStatusBadge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L38) (1 connections)
+- [statusBadge](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L74) (1 connections)
 
 ## Relationships
 
@@ -16,11 +15,11 @@
 
 ## Source Files
 
-- [frontend\src\components\Testbench\MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx)
+- [frontend\src\components\GroundStation\GroundStationOperationsBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

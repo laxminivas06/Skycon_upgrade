@@ -1,23 +1,22 @@
 # Community 98
 
-> 2 nodes · cohesion 1.00
+> 1 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L1) (1 connections)
-- [Qű=3nܫYcǣϧDOfYA9ǒǉ+|](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L3633) (1 connections)
+- [Validates and unpacks a binary buffer into a SkyconPacket.         Returns (pac](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L183) (0 connections)
 
 ## Relationships
 
-- [[Community 101]] (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\addc-rules\ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf)
+- [backend\packet_protocol.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py)
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 0 (0%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

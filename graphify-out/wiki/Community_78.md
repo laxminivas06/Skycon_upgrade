@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- [HomePointSetter.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L1) (4 connections)
-- [canSetHome](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L21) (1 connections)
-- [fixLabel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L20) (1 connections)
-- [fixType](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L18) (1 connections)
-- [isGpsReady](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L19) (1 connections)
+- [Raspberry Pi 4 Production Deployment Guide](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L1) (4 connections)
+- [1. Prerequisites](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L6) (1 connections)
+- [2. Quick Installation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L15) (1 connections)
+- [3. Service Management](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L38) (1 connections)
+- [4. Operational Invariants](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L55) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 87]] (8 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\HomePointSetter.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx)
+- [deployment\raspberry-pi\README.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md)
 
 ## Audit Trail
 

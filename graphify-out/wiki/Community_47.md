@@ -4,32 +4,32 @@
 
 ## Key Concepts
 
-- [ComprehensiveDiagnosticDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L1) (12 connections)
-- [handleRunDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L70) (2 connections)
-- [checks](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L293) (1 connections)
-- [existing](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L62) (1 connections)
-- [[expandedSections, setExpandedSections]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L44) (1 connections)
-- [getSectionIcon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L115) (1 connections)
-- [getStatusBadge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L86) (1 connections)
-- [isExpanded](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L294) (1 connections)
-- [[isRunning, setIsRunning]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L42) (1 connections)
-- [isYes](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L261) (1 connections)
-- [[report, setReport]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L41) (1 connections)
-- [[selectedSection, setSelectedSection]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L43) (1 connections)
-- [toggleSection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L82) (1 connections)
+- [SKYCON — COMPETITION OPERATOR RUNBOOK](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L1) (12 connections)
+- [1.1 Team Operational Roles](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L9) (1 connections)
+- [1.2 Mission Timeline Summary](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L14) (1 connections)
+- [1. COMPETITION TIMELINE & ROLES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L7) (1 connections)
+- [2. PRE-FLIGHT CHECKLIST (T-30 TO T-0 MINUTES)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L22) (1 connections)
+- [3. IN-FLIGHT MISSION EXECUTION (12-STAGE ADDC WORKFLOW)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L56) (1 connections)
+- [4. FIELD RUNNER (GROUND OPERATIVE) PROTOCOL](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L75) (1 connections)
+- [5. POST-FLIGHT PROTOCOL & LOG ARCHIVAL](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L86) (1 connections)
+- [Field Operations, Pre-Flight Checklists, Mission Execution &](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L3) (1 connections)
+- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L2) (1 connections)
+- [T-15 Minutes: Electronics & Diagnostics Boot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L32) (1 connections)
+- [T-30 Minutes: Physical Inspection & Assembly](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L24) (1 connections)
+- [T-5 Minutes: Arena Geofence & Mission Validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L46) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 49]] (24 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\Drone\ComprehensiveDiagnosticDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx)
+- [docs\deployment\OPERATOR_RUNBOOK.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md)
 
 ## Audit Trail
 
-- EXTRACTED: 24 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 24 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

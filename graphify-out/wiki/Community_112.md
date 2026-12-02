@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Computes distance in meters between two coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py#L696) (0 connections)
+- [Alias for get_status() to maintain full compatibility across API routes.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L343) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\vision_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
 
 ## Audit Trail
 

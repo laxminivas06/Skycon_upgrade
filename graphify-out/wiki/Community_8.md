@@ -1,185 +1,122 @@
 # Community 8
 
-> 158 nodes · cohesion 0.02
+> 163 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- [CloudSyncService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py#L35) (59 connections)
-- [NetworkManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L65) (39 connections)
-- [HardwareVerificationService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L48) (37 connections)
-- [SubsystemHealth](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L40) (28 connections)
-- [.probe_network()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L347) (15 connections)
-- [TestMobileHotspotAndReconnection](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_wifi_hotspot_reconnect.py#L23) (15 connections)
-- [.generate_full_audit()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L403) (12 connections)
-- [TestPhase6HardwareVerification](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase6_system_integration.py#L36) (12 connections)
-- [TestPhase6RestEndpoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase6_system_integration.py#L165) (11 connections)
-- [.configure_hotspot_profile()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L653) (10 connections)
-- [TestPhase6CloudSynchronization](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase6_system_integration.py#L114) (10 connections)
-- [._check_wifi_interface()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L506) (8 connections)
-- [._save_profiles()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L186) (8 connections)
-- [._trigger_multi_hotspot_failover()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L424) (8 connections)
-- [.export_report_to_disk()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L446) (7 connections)
-- [.get_active_profile()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L231) (7 connections)
-- [TestCloudRecoveryValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_cloud_recovery.py#L21) (7 connections)
-- [Execute full ADDC 2026 12-stage mission cycle.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase6_system_integration.py#L240) (7 connections)
-- [TestPhase6EndToEndMissionFlow](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase6_system_integration.py#L233) (7 connections)
-- [Verify hotspot configuration sanitizes input, never exposes password, and sets c](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_wifi_hotspot_reconnect.py#L221) (7 connections)
-- [.audit_pixhawk_connection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L219) (6 connections)
-- [._evaluate_hysteresis_switch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L456) (6 connections)
-- [._load_profiles()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L141) (6 connections)
-- [Removes a configured hotspot profile.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L734) (6 connections)
-- [hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L1) (5 connections)
-- *... and 133 more nodes in this community*
+- [map](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TacticalLeafletMap.tsx#L252) (35 connections)
+- [MissionHistoryModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L1) (30 connections)
+- [MissionMapDrawer.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L1) (28 connections)
+- [VisionHeatmapService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L49) (14 connections)
+- [LawnmowerGridUploader.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L1) (11 connections)
+- [calculateGroundCoverage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L28) (10 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts#L15) (10 connections)
+- [BaseSearchAlgorithm.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L1) (9 connections)
+- [spiralPlanner.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L1) (9 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/PerimeterSearch.ts#L15) (9 connections)
+- [StorageService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L6) (9 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/TangentialSearch.ts#L21) (9 connections)
+- [getDistanceMeters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L88) (7 connections)
+- [AIChatPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L1) (7 connections)
+- [planArchimedeanSpiral()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L187) (7 connections)
+- [metersToLatLng()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L69) (6 connections)
+- [DiagnosticService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/diagnosticService.ts#L86) (6 connections)
+- [lawnmowerGridService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L1) (6 connections)
+- [generateLawnmowerGrid()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L99) (6 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SpiralSearch.ts#L15) (6 connections)
+- [.getMissionLogs()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L7) (6 connections)
+- [clampWaypointsToPolygon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L141) (5 connections)
+- [GridSearch](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts#L10) (5 connections)
+- [render()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L172) (5 connections)
+- [.refreshData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L125) (5 connections)
+- *... and 138 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class CloudSyncService {
-        +cloud_sync.py()
-        +.__init__()
-        +.start()
-        +.stop()
-        +.get_status()
-        +._sync_loop()
-        +.trigger_sync_now()
-        +._perform_sync_cycle()
-        +._execute_cloud_commands()
-        +._build_sync_payload()
+    class DiagnosticService {
+        +diagnosticService.ts()
+        +.getLastReport()
+        +.isDiagnosticRunning()
+        +.runCompleteDiagnostics()
+        +.exportReportJSON()
+        +.exportReportCSV()
     }
-    class HardwareVerificationService {
-        +hardware_verification.py()
-        +.__init__()
-        +.audit_power_and_thermals()
-        +.audit_platform()
-        +.audit_pixhawk_connection()
-        +.audit_multilink_rc()
-        +.audit_camera_pipeline()
-        +.audit_cellular_and_network()
-        +.generate_full_audit()
-        +.export_report_to_disk()
+    class GridSearch {
+        +GridSearch.ts()
+        +.generateSearchPath()
+        +.generateCrossGridSearchPath()
+        +.generateMultiDirectionalSearchPath()
+        +.getFallbackEmptyPath()
     }
-    class SubsystemHealth {
-        +hardware_verification.py()
+    class PerimeterSearch {
+        +PerimeterSearch.ts()
+        +.generateSearchPath()
+        +.getFallbackEmptyPath()
     }
-    class NetworkManager {
-        +network_manager.py()
-        +.__init__()
-        +._load_profiles()
-        +._save_profiles()
-        +._save_secret()
-        +._get_secret()
-        +.get_active_profile()
-        +.start()
-        +.stop()
-        +.get_status()
+    class SpiralSearch {
+        +SpiralSearch.ts()
+        +.generateSearchPath()
     }
-    class TestCloudRecoveryValidation {
-        +test_cloud_recovery.py()
-        +.setUp()
-        +.test_01_offline_spooling_on_network_loss()
-        +.test_02_exponential_backoff_rate_limiting()
-        +.test_03_air_gapped_flight_safety_verification()
+    class StorageService {
+        +storageService.ts()
+        +.getMissionLogs()
+        +.saveMissionLog()
+        +.deleteMissionLog()
+        +.clearLogs()
+        +.getNextMissionNumber()
+        +.exportLogsAsJSON()
+        +.exportLogsAsCSV()
+        +.downloadFile()
     }
-    class TestPhase6CloudSynchronization {
-        +test_phase6_system_integration.py()
-        +.setUp()
-        +.test_07_cloud_sync_status()
-        +.test_08_payload_generation()
-        +.test_09_offline_spooling_and_deduplication()
-        +.test_10_airgap_flight_safety_invariant()
+    class TangentialSearch {
+        +TangentialSearch.ts()
+        +.generateSearchPath()
     }
-    class TestPhase6EndToEndMissionFlow {
-        +test_phase6_system_integration.py()
-        +.setUp()
-        +.test_16_complete_12_stage_addc_workflow()
+    class VisionHeatmapService {
+        +visionHeatmapService.ts()
+        +.constructor()
+        +.initSocketListener()
+        +.startPolling()
+        +.refreshData()
+        +.handleHeatmapUpdate()
+        +.handleObjectsUpdate()
+        +.getLatestHeatmap()
+        +.getObjects()
+        +.getObjectQueue()
     }
-    class TestPhase6HardwareVerification {
-        +test_phase6_system_integration.py()
-        +.setUp()
-        +.test_01_platform_audit()
-        +.test_02_vcgencmd_bitmask_parsing()
-        +.test_03_pixhawk_connection_audit()
-        +.test_04_multilink_rc_audit()
-        +.test_05_camera_pipeline_audit()
-        +.test_06_diagnostic_export_to_disk()
-    }
-    class TestPhase6RestEndpoints {
-        +test_phase6_system_integration.py()
-        +.setUp()
-        +.test_11_fastapi_diagnostics_hardware()
-        +.test_12_fastapi_diagnostics_export()
-        +.test_13_fastapi_cloud_sync_status()
-        +.test_14_fastapi_cloud_receiver_endpoints()
-        +.test_15_flask_diagnostics_endpoints()
-    }
-    class TestMobileHotspotAndReconnection {
-        +test_wifi_hotspot_reconnect.py()
-        +.setUp()
-        +.tearDown()
-        +.test_01_and_02_pi_connects_to_hotspot_and_obtains_internet()
-        +.test_03_and_04_cloud_heartbeat_and_gcs_online_status()
-        +.test_05_and_06_hotspot_off_and_gcs_disconnection_display()
-        +.test_07_pi_continues_local_services_during_outage()
-        +.test_08_and_09_hotspot_on_and_automatic_reconnection()
-        +.test_10_and_11_cloud_heartbeat_resumes_and_spool_drains()
-        +.test_12_laptop_accesses_gcs_from_different_network()
-    }
-    CloudSyncService --> TestPhase6HardwareVerification
-    CloudSyncService --> TestPhase6CloudSynchronization
-    CloudSyncService --> TestPhase6RestEndpoints
-    CloudSyncService --> TestPhase6EndToEndMissionFlow
-    CloudSyncService --> TestMobileHotspotAndReconnection
-    CloudSyncService --> TestCloudRecoveryValidation
-    HardwareVerificationService --> TestPhase6HardwareVerification
-    HardwareVerificationService --> TestPhase6CloudSynchronization
-    HardwareVerificationService --> TestPhase6RestEndpoints
-    HardwareVerificationService --> TestPhase6EndToEndMissionFlow
-    SubsystemHealth --> TestPhase6HardwareVerification
-    SubsystemHealth --> TestPhase6CloudSynchronization
-    SubsystemHealth --> TestPhase6RestEndpoints
-    SubsystemHealth --> TestPhase6EndToEndMissionFlow
-    NetworkManager --> TestMobileHotspotAndReconnection
-    TestCloudRecoveryValidation --> CloudSyncService
-    TestPhase6CloudSynchronization --> CloudSyncService
-    TestPhase6CloudSynchronization --> SubsystemHealth
-    TestPhase6CloudSynchronization --> HardwareVerificationService
-    TestPhase6EndToEndMissionFlow --> CloudSyncService
-    TestPhase6EndToEndMissionFlow --> SubsystemHealth
-    TestPhase6EndToEndMissionFlow --> HardwareVerificationService
-    TestPhase6HardwareVerification --> CloudSyncService
-    TestPhase6HardwareVerification --> SubsystemHealth
-    TestPhase6HardwareVerification --> HardwareVerificationService
-    TestPhase6RestEndpoints --> CloudSyncService
-    TestPhase6RestEndpoints --> SubsystemHealth
-    TestPhase6RestEndpoints --> HardwareVerificationService
-    TestMobileHotspotAndReconnection --> CloudSyncService
-    TestMobileHotspotAndReconnection --> NetworkManager
 ```
 
 ## Relationships
 
-- [[Community 10]] (156 shared connections)
-- [[Community 2]] (12 shared connections)
-- [[Community 3]] (1 shared connections)
-- [[Community 11]] (1 shared connections)
-- [[Community 4]] (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [backend\cloud_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py)
-- [backend\hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py)
-- [backend\network_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py)
-- [backend\server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py)
-- [tests\test_hybrid_connectivity.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_hybrid_connectivity.py)
-- [tests\test_phase6_system_integration.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase6_system_integration.py)
-- [tests\test_wifi_hotspot_reconnect.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_wifi_hotspot_reconnect.py)
-- [tests\validation\test_cloud_recovery.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_cloud_recovery.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\diagnosticService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/diagnosticService.ts)
+- [frontend\src\components\History\MissionHistoryModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx)
+- [frontend\src\components\Mission\LawnmowerGridUploader.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx)
+- [frontend\src\components\Mission\MissionMapDrawer.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx)
+- [frontend\src\components\ModeSelector.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/ModeSelector.tsx)
+- [frontend\src\components\common\ModeSelectorBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ModeSelectorBar.tsx)
+- [frontend\src\features\dashboard\AIChatPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx)
+- [frontend\src\features\dashboard\Sidebar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/Sidebar.tsx)
+- [frontend\src\features\dashboard\TacticalLeafletMap.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TacticalLeafletMap.tsx)
+- [frontend\src\services\lawnmowerGridService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts)
+- [frontend\src\services\searchEngine\BaseSearchAlgorithm.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts)
+- [frontend\src\services\searchEngine\GridSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts)
+- [frontend\src\services\searchEngine\PerimeterSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/PerimeterSearch.ts)
+- [frontend\src\services\searchEngine\SpiralSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SpiralSearch.ts)
+- [frontend\src\services\searchEngine\TangentialSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/TangentialSearch.ts)
+- [frontend\src\services\spiralPlanner.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts)
+- [frontend\src\services\storageService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts)
+- [frontend\src\services\visionHeatmapService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 393 (56%)
-- INFERRED: 310 (44%)
+- EXTRACTED: 351 (72%)
+- INFERRED: 134 (28%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,19 +1,17 @@
 # Community 60
 
-> 10 nodes · cohesion 0.31
+> 8 nodes · cohesion 0.25
 
 ## Key Concepts
 
-- [spiralPlanner.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L1) (9 connections)
-- [planArchimedeanSpiral()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L187) (7 connections)
-- [uploadArchimedeanSpiralMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L478) (3 connections)
-- [calculateFootprintHeight()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L132) (2 connections)
-- [calculateFootprintWidth()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L123) (2 connections)
-- [calculateSpiralPitchConstant()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L141) (2 connections)
-- [localOffsetToWgs84()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L149) (2 connections)
-- [encodeMissionItemIntPayload()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L448) (1 connections)
-- [WGS84_A](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L117) (1 connections)
-- [wgs84ToLocalOffset()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L168) (1 connections)
+- [StatRow.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L1) (3 connections)
+- [getCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L18) (3 connections)
+- [CockpitInstrumentsPanel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx#L14) (2 connections)
+- [MissionProfileElevationDock()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx#L14) (2 connections)
+- [CockpitInstrumentsPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx#L1) (1 connections)
+- [MissionProfileElevationDock.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx#L1) (1 connections)
+- [isArmed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L31) (1 connections)
+- [modeColor](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L33) (1 connections)
 
 ## Relationships
 
@@ -21,12 +19,14 @@
 
 ## Source Files
 
-- [frontend\src\services\spiralPlanner.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\features\dashboard\StatRow.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx)
+- [frontend\src\components\GroundStation\CockpitInstrumentsPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx)
+- [frontend\src\components\GroundStation\MissionProfileElevationDock.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 28 (93%)
-- INFERRED: 2 (7%)
+- EXTRACTED: 10 (71%)
+- INFERRED: 4 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

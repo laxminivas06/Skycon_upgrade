@@ -4,11 +4,11 @@
 
 ## Key Concepts
 
-- [CollapsibleEventLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L1) (4 connections)
-- [[events, setEvents]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L13) (1 connections)
-- [[isExpanded, setIsExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L12) (1 connections)
-- [latestEvent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L22) (1 connections)
-- [unsub](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L16) (1 connections)
+- [MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L1) (4 connections)
+- [[activeTab, setActiveTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L61) (1 connections)
+- [Icon](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L147) (1 connections)
+- [isSel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L148) (1 connections)
+- [scenarioSteps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L63) (1 connections)
 
 ## Relationships
 
@@ -16,7 +16,7 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\CollapsibleEventLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx)
+- [frontend\src\components\Testbench\MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx)
 
 ## Audit Trail
 

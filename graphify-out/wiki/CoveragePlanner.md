@@ -1,6 +1,6 @@
 # CoveragePlanner
 
-> God node · 107 connections · [backend\coverage_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L100)
+> God node · 196 connections · [backend\coverage_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L100)
 
 ## Call Trace Diagram
 
@@ -8,160 +8,209 @@
 sequenceDiagram
     participant P0 as CoveragePlanner
     participant P1 as Dedicated mobile-first Drone Core entry point.
-    participant P2 as Georeferencer
-    participant P3 as CompanionVisionNode
-    participant P4 as TestPhase4VisionPerception
-    participant P5 as Verifies canonical REST endpoints for camera, QR, timesync, and mapping.
-    participant P6 as ================================================================================
-    participant P7 as Verifies camera states and bounded drop-oldest buffer behavior.
-    participant P8 as Verifies brightness, contrast, and Laplacian blur detection.
-    participant P9 as Verifies corrupted or non-image payloads are safely rejected without crashing.
-    participant P10 as Verifies strict validation of exactly two decimal digits (^\\d{2}$).
-    participant P11 as Verifies temporal multi-frame confirmation requiring 3 frames.
-    participant P12 as Verifies candidate expires if observations stall before confirmation.
-    participant P13 as Verifies multi-clock mapping between phone capture, companion mono, and Pixhawk
-    participant P14 as Verifies 3D ground projection, attitude compensation, and honest quality tiers.
-    participant P15 as Verifies explicit separation of Layer A (Coverage), Layer B (Obstacles), and Lay
-    participant P16 as Verifies candidate QR or disqualified payload does NOT trigger RTL.
-    participant P17 as TestMilestone2EdgeVisionAndGeoreferencing
-    participant P18 as SKYCON Compatibility Shim: drone_core Redirects all legacy imports to the unifi
-    participant P19 as Verifies full CompanionVisionNode processing loop with synthetic video and mock
-    participant P20 as Gracefully halts all child threads, capture devices, and communication ports.
-    participant P21 as _MockMavlinkConsts
-    participant P22 as _MockMavutil
-    participant P23 as Production Onboard Vision & Georeferencing Service (companion_vision_node.py) M
-    participant P24 as Unified onboard companion computer service orchestrating edge vision,     dynam
-    participant P25 as Starts MAVLink listener, video ingest pipeline, and processing loops.
-    participant P26 as Connects to Pixhawk TELEM1 via pymavlink and starts background telemetry thread.
-    participant P27 as Dispatches MAV_CMD_SET_MESSAGE_INTERVAL to request high-rate streaming.
-    participant P28 as Continuously reads incoming MAVLink packets and feeds the sync buffer.
-    participant P29 as Pushes baseline flight telemetry states into sync buffer for bench test executio
-    participant P30 as Switches reconnaissance lifecycle stage (STAGE_A vs STAGE_B).
-    participant P31 as Enables or disables automatic braking on detection.
-    participant P32 as Returns comprehensive companion node health and status metrics.
-    participant P33 as Processes a single video frame:         1. Time-synchronized telemetry lookup a
-    participant P34 as Posts detection JSON to GCS backend REST endpoint with non-blocking timeout.
-    participant P35 as Continuous production processing loop.
-    participant P36 as Comprehensive Automated Verification Test Suite for Milestone 2 Edge Vision, Ge
-    participant P37 as Vector 1: Target at exact optical center with nadir attitude gives zero displace
-    participant P38 as Vector 2: Target at (829.77, 218.69) with yaw=0° gives dN=1.00m, dE=1.00m.
-    participant P39 as Vector 3: Pitch=-10° with yaw=90° compensates for forward tilt.
-    participant P40 as Verifies circular heading interpolation across North.
-    participant P41 as Verifies atomic .tmp serialization and SHA-256 validation.
-    participant P42 as AdversarialGeoreferencingTests
-    participant P43 as .__init__()
-    participant P44 as Verifies numerical stability when radial/tangential distortion coefficients are
-    participant P45 as SKYCON System — Production Flask WSGI Application & Canonical REST API Hub Stan
-    participant P46 as Standardized response envelope across all API endpoints.
-    participant P47 as Queues operator commands on cloud backend for retrieval by companion agent.
-    participant P48 as Returns local MAVLink telemetry, or falls back to cloud-synced companion data.
-    participant P49 as Streams MJPEG feed from mounted smartphone or synthetic test generator.
-    participant P50 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
-    participant P51 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
-    participant P52 as Exports timestamped hardware diagnostic report to disk.
-    participant P53 as Returns the current status of outbound 4G/Cloud synchronization.
-    participant P54 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
-    participant P55 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.
-    participant P56 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
-    participant P57 as Returns network link health, active hotspot, and failover status.
-    participant P58 as Lists configured mobile hotspot profiles with priorities (zero secrets).
-    participant P59 as Configures or updates a mobile hotspot profile with priority.
-    participant P60 as Deletes a configured hotspot profile.
-    participant P61 as Triggers an immediate network probe and OS reconnection attempt.
-    participant P62 as Validates an individual coordinate against geofence and safety invariants.
-    participant P63 as Ingests versioned coordinate package, validates all coordinates independently on
-    participant P64 as Returns the latest validated coordinate package.
-    participant P65 as Returns real-time local cell coverage matrix and scan metrics.
-    participant P66 as Resets local cell coverage tracker for a new sortie.
-    participant P67 as Directly serve bundled JS/CSS Vite assets.
-    participant P68 as geomapping_project()
-    participant P69 as .test_optical_distortion_undistortion_stability()
-    participant P70 as .test_08_attitude_compensated_georeferencing()
-    participant P71 as Adversarial Stress Test Suite: 3D Georeferencing Projection Math (georeferencing
-    participant P72 as Mathematical oracle: assert absolutely no NaN or Inf in any scalar or tuple fiel
-    participant P73 as Stress tests roll +/-22 deg (ANGLE_MAX), pitch +/-22 deg, compound 30 deg, altit
-    participant P74 as Tests continuity when yaw transitions across True North (359.9 -> 0.1 deg) and n
-    participant P75 as Verifies georeferencing behavior at equator, southern hemisphere, polar bounds,
-    participant P76 as Verifies mathematical linearity of ground offsets with altitude and bilateral ro
-    participant P77 as .setUp()
-    participant P78 as .setUp()
-    participant P79 as CameraIntrinsics3D
-    participant P80 as QRCandidateState
-    participant P81 as CameraState
-    participant P82 as GeorefHonestyLevel
-    participant P83 as TimeSyncStatus
-    participant P84 as Resets local cell coverage tracker for a new sortie.
-    participant P85 as TestPhase5MissionNavigation
-    participant P86 as ObservationManager
-    participant P87 as ================================================================================
-    participant P88 as TestCircleSearchMission
-    participant P89 as ReconStage
-    participant P90 as SKYCON System — Unified Master Backend & Raspberry Pi 4 Companion Server Replac
-    participant P91 as Thread-safe callback from MAVLinkMultiplexer when a valid MAVLink frame arrives.
-    participant P92 as Broadcasts raw binary MAVLink frames to connected WebSockets.
-    participant P93 as Broadcasts telemetry frames to connected WebSockets at 10 Hz.
-    participant P94 as Health check endpoint for Render / Local watchdog.
-    participant P95 as Returns Raspberry Pi 4 hardware metrics and telemetry status.
-    participant P96 as Returns latest telemetry snapshot.
-    participant P97 as Returns complete autopilot state and telemetry.
-    participant P98 as Returns circular telemetry history buffer.
-    participant P99 as Synchronizes geofence limits with Pixhawk MAVLink parameters.
-    participant P100 as Generates boundary-constrained reconnaissance path (boustrophedon / spiral).
-    participant P101 as Validates candidate route against boundary geofence, altitude, and competition b
-    participant P102 as Estimates flight duration and battery consumption for given waypoints or distanc
-    participant P103 as Returns official ADDC 2026 competition stages and current progression.
-    participant P104 as Returns detailed mission state, competition clock, and 4-digit code progress.
-    participant P105 as Records Flight Marshal authorization before flight.
-    participant P106 as Validates and uploads waypoint list to Pixhawk via MAVLink mission transfer prot
-    participant P107 as Submits ground operative 2-digit puzzle solution to combine with aerial QR.
-    participant P108 as Confirms physical intelligence cache unlocked by ground operative.
-    participant P109 as Confirms intelligence package secured and triggers autonomous RTL.
-    participant P110 as Operator abort triggering safe local RTL.
-    participant P111 as Ingests live camera frames pushed from the mounted smartphone Drone Core interfa
-    participant P112 as MJPEG streaming endpoint for GCS live camera preview.
-    participant P113 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
-    participant P114 as Exports timestamped hardware diagnostic report to disk.
-    participant P115 as Returns the current status of outbound 4G/Cloud synchronization.
-    participant P116 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
-    participant P117 as Cloud receiver endpoint to ingest companion event and audit records.
-    participant P118 as Returns authoritative Raspberry Pi mobile hotspot, internet, and cloud sync stat
-    participant P119 as Returns combined wireless communication and mobile hotspot network diagnostics f
-    participant P120 as Provisions mobile hotspot credentials securely onto Raspberry Pi 4.     Passphr
-    participant P121 as Triggers an immediate network probe and OS reconnection attempt.
-    participant P122 as Lists configured mobile hotspot profiles with priorities (zero secrets exposed).
-    participant P123 as Configures or updates a mobile hotspot profile with priority.
-    participant P124 as Deletes a configured hotspot profile.
-    participant P125 as Validates an individual coordinate against geofence and safety invariants.
-    participant P126 as Ingests versioned coordinate package, validates all coordinates independently on
-    participant P127 as Returns the latest validated coordinate package.
-    participant P128 as Returns real-time local cell coverage matrix and scan metrics (100% offline).
-    participant P129 as TestMissionExecutionValidation
-    participant P130 as ================================================================================
-    participant P131 as Coordinates the two-stage reconnaissance workflow between camera observation ing
-    participant P132 as Validates parameters, saves original boundary, and generates coverage plan.
-    participant P133 as Transitions into Stage A: Area Coverage.
-    participant P134 as Ingests real-time flight position. Updates footprint on spatial grid.         C
-    participant P135 as Registers visual observation into spatial grid and target manager.         IMPO
-    participant P136 as Concludes Stage A (Area Coverage) and extracts ranked target candidates
-    participant P137 as Initiates Stage B focused candidate inspection.
-    participant P138 as Provides consolidated situational awareness payload for GCS.
-    participant P139 as Ensures coordinate lies within the approved boundary.
-    participant P140 as .setUp()
-    participant P141 as Verify route validator strictly enforces the 300s ADDC competition deadline.
-    participant P142 as .__init__()
-    participant P143 as .setUp()
-    participant P144 as .setUp()
-    participant P145 as Unit Tests for Circle Search Mission, Geofence Boundary Validation & ADDC Execut
-    participant P146 as Circle strictly within 50m geofence passes validation.
-    participant P147 as Circle reaching outside geofence returns clear validation error.
-    participant P148 as Altitude > 25m is rejected with clear error.
-    participant P149 as CoveragePlanner creates valid WGS84 coordinates compatible with FC.
-    participant P150 as Mission engine configures and starts mission in GUIDED mode.
-    participant P151 as Simulated Pixhawk handles MAVLink mission upload handshake.
-    participant P152 as ================================================================================
-    participant P153 as Validates autonomous scan path planning, circular sweeps, and 300s competition l
-    participant P154 as Verify lawnmower sweep generation inside polygon boundaries.
-    participant P155 as Verify multi-tier concentric circular scan rings for target inspection.
+    participant P2 as QRCandidateState
+    participant P3 as TestPhase4VisionPerception
+    participant P4 as Verifies canonical REST endpoints for camera, QR, timesync, and mapping.
+    participant P5 as ================================================================================
+    participant P6 as Verifies camera states and bounded drop-oldest buffer behavior.
+    participant P7 as Verifies brightness, contrast, and Laplacian blur detection.
+    participant P8 as Verifies corrupted or non-image payloads are safely rejected without crashing.
+    participant P9 as Verifies strict validation of exactly two decimal digits (^\\d{2}$).
+    participant P10 as Verifies temporal multi-frame confirmation requiring 3 frames.
+    participant P11 as Verifies candidate expires if observations stall before confirmation.
+    participant P12 as Verifies multi-clock mapping between phone capture, companion mono, and Pixhawk
+    participant P13 as Verifies 3D ground projection, attitude compensation, and honest quality tiers.
+    participant P14 as Verifies explicit separation of Layer A (Coverage), Layer B (Obstacles), and Lay
+    participant P15 as Verifies candidate QR or disqualified payload does NOT trigger RTL.
+    participant P16 as Resets local cell coverage tracker for a new sortie.
+    participant P17 as SKYCON System — Production Flask WSGI Application & Canonical REST API Hub Stan
+    participant P18 as Standardized response envelope across all API endpoints.
+    participant P19 as Queues operator commands on cloud backend for retrieval by companion agent.
+    participant P20 as Returns local MAVLink telemetry, or falls back to cloud-synced companion data.
+    participant P21 as Streams MJPEG feed from mounted smartphone or synthetic test generator.
+    participant P22 as Returns real-time Pixhawk upload status reported back by Raspberry Pi 4.
+    participant P23 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
+    participant P24 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P25 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P26 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
+    participant P27 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.
+    participant P28 as Cloud receiver endpoint for RPi 4 companion to report Pixhawk mission upload con
+    participant P29 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
+    participant P30 as Returns network link health, active hotspot, and failover status.
+    participant P31 as Lists configured mobile hotspot profiles with priorities (zero secrets).
+    participant P32 as Configures or updates a mobile hotspot profile with priority.
+    participant P33 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P34 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P35 as Validates an individual coordinate against geofence and safety invariants.
+    participant P36 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P37 as Returns real-time local cell coverage matrix and scan metrics.
+    participant P38 as Returns real-time local cell coverage matrix and scan metrics.
+    participant P39 as Resets local cell coverage tracker for a new sortie.
+    participant P40 as Directly serve bundled JS/CSS Vite assets.
+    participant P41 as Dedicated mobile-first Drone Core entry point.
+    participant P42 as SKYCON System — Unified Master Backend & Raspberry Pi 4 Companion Server Replac
+    participant P43 as Thread-safe callback from MAVLinkMultiplexer when a valid MAVLink frame arrives.
+    participant P44 as Broadcasts raw binary MAVLink frames to connected WebSockets.
+    participant P45 as Broadcasts telemetry frames to connected WebSockets at 10 Hz.
+    participant P46 as Health check endpoint for Render / Local watchdog.
+    participant P47 as Returns Raspberry Pi 4 hardware metrics and telemetry status.
+    participant P48 as Returns latest telemetry snapshot.
+    participant P49 as Returns complete autopilot state and telemetry.
+    participant P50 as Returns circular telemetry history buffer.
+    participant P51 as RESET ALL: Completely clears previous mission session data in the backend:
+    participant P52 as Synchronizes geofence limits with Pixhawk MAVLink parameters.
+    participant P53 as Generates boundary-constrained reconnaissance path (boustrophedon / spiral).
+    participant P54 as Validates candidate route against boundary geofence, altitude, and competition b
+    participant P55 as Estimates flight duration and battery consumption for given waypoints or distanc
+    participant P56 as Returns official ADDC 2026 competition stages and current progression.
+    participant P57 as Returns detailed mission state, competition clock, and 4-digit code progress.
+    participant P58 as Records Flight Marshal authorization before flight.
+    participant P59 as Validates and uploads waypoint list to Pixhawk via MAVLink mission transfer prot
+    participant P60 as Submits ground operative 2-digit puzzle solution to combine with aerial QR.
+    participant P61 as Confirms physical intelligence cache unlocked by ground operative.
+    participant P62 as Confirms intelligence package secured and triggers autonomous RTL.
+    participant P63 as Operator abort triggering safe local RTL.
+    participant P64 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
+    participant P65 as MJPEG streaming endpoint for GCS live camera preview.
+    participant P66 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P67 as Exports timestamped hardware diagnostic report to disk.
+    participant P68 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P69 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
+    participant P70 as Cloud receiver endpoint to ingest companion event and audit records.
+    participant P71 as Returns authoritative Raspberry Pi mobile hotspot, internet, and cloud sync stat
+    participant P72 as Returns combined wireless communication and mobile hotspot network diagnostics f
+    participant P73 as Provisions mobile hotspot credentials securely onto Raspberry Pi 4.     Passphr
+    participant P74 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P75 as Lists configured mobile hotspot profiles with priorities (zero secrets exposed).
+    participant P76 as Configures or updates a mobile hotspot profile with priority.
+    participant P77 as Deletes a configured hotspot profile.
+    participant P78 as Validates an individual coordinate against geofence and safety invariants.
+    participant P79 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P80 as Returns the latest validated coordinate package.
+    participant P81 as Returns real-time local cell coverage matrix and scan metrics (100% offline).
+    participant P82 as Resets local cell coverage tracker for a new sortie.
+    participant P83 as Standardized response envelope across all API endpoints.
+    participant P84 as Queues operator commands on cloud backend for retrieval by companion agent.
+    participant P85 as Returns local MAVLink telemetry, or falls back to cloud-synced companion data.
+    participant P86 as Streams MJPEG feed from mounted smartphone or synthetic test generator.
+    participant P87 as Returns real-time Pixhawk upload status reported back by Raspberry Pi 4.
+    participant P88 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
+    participant P89 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P90 as Exports timestamped hardware diagnostic report to disk.
+    participant P91 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P92 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
+    participant P93 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.
+    participant P94 as Cloud receiver endpoint for RPi 4 companion to report Pixhawk mission upload con
+    participant P95 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
+    participant P96 as Returns network link health, active hotspot, and failover status.
+    participant P97 as Lists configured mobile hotspot profiles with priorities (zero secrets).
+    participant P98 as Configures or updates a mobile hotspot profile with priority.
+    participant P99 as Deletes a configured hotspot profile.
+    participant P100 as Validates an individual coordinate against geofence and safety invariants.
+    participant P101 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P102 as Returns the latest validated coordinate package.
+    participant P103 as Resets local cell coverage tracker for a new sortie.
+    participant P104 as Directly serve bundled JS/CSS Vite assets.
+    participant P105 as Dedicated mobile-first Drone Core entry point.
+    participant P106 as Returns local MAVLink telemetry, or falls back to cloud-synced companion data.
+    participant P107 as Streams MJPEG feed from mounted smartphone or synthetic test generator.
+    participant P108 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
+    participant P109 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P110 as Exports timestamped hardware diagnostic report to disk.
+    participant P111 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P112 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
+    participant P113 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.
+    participant P114 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
+    participant P115 as Returns network link health, active hotspot, and failover status.
+    participant P116 as Lists configured mobile hotspot profiles with priorities (zero secrets).
+    participant P117 as Configures or updates a mobile hotspot profile with priority.
+    participant P118 as Deletes a configured hotspot profile.
+    participant P119 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P120 as Validates an individual coordinate against geofence and safety invariants.
+    participant P121 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P122 as Returns the latest validated coordinate package.
+    participant P123 as Returns real-time local cell coverage matrix and scan metrics.
+    participant P124 as Resets local cell coverage tracker for a new sortie.
+    participant P125 as Directly serve bundled JS/CSS Vite assets.
+    participant P126 as Synchronizes geofence limits with Pixhawk MAVLink parameters.
+    participant P127 as Generates boundary-constrained reconnaissance path (boustrophedon / spiral).
+    participant P128 as Validates candidate route against boundary geofence, altitude, and competition b
+    participant P129 as Estimates flight duration and battery consumption for given waypoints or distanc
+    participant P130 as Returns official ADDC 2026 competition stages and current progression.
+    participant P131 as Returns detailed mission state, competition clock, and 4-digit code progress.
+    participant P132 as Records Flight Marshal authorization before flight.
+    participant P133 as Validates and uploads waypoint list to Pixhawk via MAVLink mission transfer prot
+    participant P134 as Submits ground operative 2-digit puzzle solution to combine with aerial QR.
+    participant P135 as Confirms physical intelligence cache unlocked by ground operative.
+    participant P136 as Confirms intelligence package secured and triggers autonomous RTL.
+    participant P137 as Operator abort triggering safe local RTL.
+    participant P138 as Ingests live camera frames pushed from the mounted smartphone Drone Core interfa
+    participant P139 as MJPEG streaming endpoint for GCS live camera preview.
+    participant P140 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P141 as Exports timestamped hardware diagnostic report to disk.
+    participant P142 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P143 as Cloud receiver endpoint to ingest companion event and audit records.
+    participant P144 as Returns authoritative Raspberry Pi mobile hotspot, internet, and cloud sync stat
+    participant P145 as Returns combined wireless communication and mobile hotspot network diagnostics f
+    participant P146 as Provisions mobile hotspot credentials securely onto Raspberry Pi 4.     Passphr
+    participant P147 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P148 as Lists configured mobile hotspot profiles with priorities (zero secrets exposed).
+    participant P149 as Configures or updates a mobile hotspot profile with priority.
+    participant P150 as Deletes a configured hotspot profile.
+    participant P151 as Validates an individual coordinate against geofence and safety invariants.
+    participant P152 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P153 as Returns the latest validated coordinate package.
+    participant P154 as Returns real-time local cell coverage matrix and scan metrics (100% offline).
+    participant P155 as Georeferencer
+    participant P156 as CameraIntrinsics3D
+    participant P157 as CameraState
+    participant P158 as TimeSyncStatus
+    participant P159 as GeorefHonestyLevel
+    participant P160 as TestPhase5MissionNavigation
+    participant P161 as ObservationManager
+    participant P162 as ================================================================================
+    participant P163 as TestGeofenceFirstWorkflow
+    participant P164 as TestCircleSearchMission
+    participant P165 as ReconStage
+    participant P166 as TestMissionExecutionValidation
+    participant P167 as ================================================================================
+    participant P168 as Coordinates the two-stage reconnaissance workflow between camera observation ing
+    participant P169 as Validates parameters, saves original boundary, and generates coverage plan.
+    participant P170 as Transitions into Stage A: Area Coverage.
+    participant P171 as Ingests real-time flight position. Updates footprint on spatial grid.         C
+    participant P172 as Registers visual observation into spatial grid and target manager.         IMPO
+    participant P173 as Concludes Stage A (Area Coverage) and extracts ranked target candidates
+    participant P174 as Initiates Stage B focused candidate inspection.
+    participant P175 as Provides consolidated situational awareness payload for GCS.
+    participant P176 as Ensures coordinate lies within the approved boundary.
+    participant P177 as .setUp()
+    participant P178 as Verify route validator strictly enforces the 300s ADDC competition deadline.
+    participant P179 as .__init__()
+    participant P180 as .setUp()
+    participant P181 as .setUp()
+    participant P182 as Unit Tests for Geofence-First Autonomous Search Workflow Compliant with Section
+    participant P183 as Valid polygon strictly within circular geofence passes validation.
+    participant P184 as Polygon with a vertex outside geofence boundary is rejected with clear error.
+    participant P185 as Circular boundary within geofence passes validation without mutating radius.
+    participant P186 as Circular boundary exceeding geofence perimeter is rejected with exact excess dis
+    participant P187 as Verifies spherical surface area calculation for a known ~100m x 100m rectangle.
+    participant P188 as System automatically selects optimal algorithm based on shape analysis without u
+    participant P189 as Figure-8 or bow-tie self-intersecting polygon must be strictly rejected.
+    participant P190 as Simple convex polygon with no self-intersections passes.
+    participant P191 as Altitude must remain within 2.0m - 25.0m envelope.
+    participant P192 as Validates MAVLink MISSION_COUNT, MISSION_ITEM_INT upload handshake and readback
+    participant P193 as .setUp()
+    participant P194 as Unit Tests for Circle Search Mission, Geofence Boundary Validation & ADDC Execut
+    participant P195 as Circle strictly within 50m geofence passes validation.
+    participant P196 as Circle reaching outside geofence returns clear validation error.
+    participant P197 as Altitude > 25m is rejected with clear error.
+    participant P198 as CoveragePlanner creates valid WGS84 coordinates compatible with FC.
+    participant P199 as Mission engine configures and starts mission in GUIDED mode.
+    participant P200 as Simulated Pixhawk handles MAVLink mission upload handshake.
+    participant P201 as ================================================================================
+    participant P202 as Validates autonomous scan path planning, circular sweeps, and 300s competition l
+    participant P203 as Verify lawnmower sweep generation inside polygon boundaries.
+    participant P204 as Verify multi-tier concentric circular scan rings for target inspection.
     P0->>+ P1: uses
     P1-->>- P0: return
     P1->>+ P0: uses
@@ -194,10 +243,10 @@ sequenceDiagram
     P14-->>- P2: return
     P2->>+ P15: uses
     P15-->>- P2: return
-    P2->>+ P16: uses
-    P16-->>- P2: return
     P2->>+ P1: uses
     P1-->>- P2: return
+    P2->>+ P16: uses
+    P16-->>- P2: return
     P2->>+ P17: uses
     P17-->>- P2: return
     P2->>+ P18: uses
@@ -250,7 +299,7 @@ sequenceDiagram
     P41-->>- P2: return
     P2->>+ P42: uses
     P42-->>- P2: return
-    P2->>+ P43: calls
+    P2->>+ P43: uses
     P43-->>- P2: return
     P2->>+ P44: uses
     P44-->>- P2: return
@@ -300,11 +349,11 @@ sequenceDiagram
     P66-->>- P2: return
     P2->>+ P67: uses
     P67-->>- P2: return
-    P2->>+ P68: calls
+    P2->>+ P68: uses
     P68-->>- P2: return
-    P2->>+ P69: calls
+    P2->>+ P69: uses
     P69-->>- P2: return
-    P2->>+ P70: calls
+    P2->>+ P70: uses
     P70-->>- P2: return
     P2->>+ P71: uses
     P71-->>- P2: return
@@ -318,30 +367,242 @@ sequenceDiagram
     P75-->>- P2: return
     P2->>+ P76: uses
     P76-->>- P2: return
-    P2->>+ P77: calls
+    P2->>+ P77: uses
     P77-->>- P2: return
-    P2->>+ P78: calls
+    P2->>+ P78: uses
     P78-->>- P2: return
-    P1->>+ P79: uses
-    P79-->>- P1: return
-    P1->>+ P80: uses
-    P80-->>- P1: return
-    P1->>+ P81: uses
-    P81-->>- P1: return
-    P1->>+ P82: uses
-    P82-->>- P1: return
-    P1->>+ P83: uses
-    P83-->>- P1: return
-    P0->>+ P84: uses
-    P84-->>- P0: return
-    P0->>+ P85: uses
-    P85-->>- P0: return
-    P0->>+ P86: uses
-    P86-->>- P0: return
-    P0->>+ P87: uses
-    P87-->>- P0: return
-    P0->>+ P88: uses
-    P88-->>- P0: return
+    P2->>+ P79: uses
+    P79-->>- P2: return
+    P2->>+ P80: uses
+    P80-->>- P2: return
+    P2->>+ P81: uses
+    P81-->>- P2: return
+    P2->>+ P82: uses
+    P82-->>- P2: return
+    P2->>+ P83: uses
+    P83-->>- P2: return
+    P2->>+ P84: uses
+    P84-->>- P2: return
+    P2->>+ P85: uses
+    P85-->>- P2: return
+    P2->>+ P86: uses
+    P86-->>- P2: return
+    P2->>+ P87: uses
+    P87-->>- P2: return
+    P2->>+ P88: uses
+    P88-->>- P2: return
+    P2->>+ P89: uses
+    P89-->>- P2: return
+    P2->>+ P90: uses
+    P90-->>- P2: return
+    P2->>+ P91: uses
+    P91-->>- P2: return
+    P2->>+ P92: uses
+    P92-->>- P2: return
+    P2->>+ P93: uses
+    P93-->>- P2: return
+    P2->>+ P94: uses
+    P94-->>- P2: return
+    P2->>+ P95: uses
+    P95-->>- P2: return
+    P2->>+ P96: uses
+    P96-->>- P2: return
+    P2->>+ P97: uses
+    P97-->>- P2: return
+    P2->>+ P98: uses
+    P98-->>- P2: return
+    P2->>+ P99: uses
+    P99-->>- P2: return
+    P2->>+ P100: uses
+    P100-->>- P2: return
+    P2->>+ P101: uses
+    P101-->>- P2: return
+    P2->>+ P102: uses
+    P102-->>- P2: return
+    P2->>+ P103: uses
+    P103-->>- P2: return
+    P2->>+ P104: uses
+    P104-->>- P2: return
+    P2->>+ P105: uses
+    P105-->>- P2: return
+    P2->>+ P106: uses
+    P106-->>- P2: return
+    P2->>+ P107: uses
+    P107-->>- P2: return
+    P2->>+ P108: uses
+    P108-->>- P2: return
+    P2->>+ P109: uses
+    P109-->>- P2: return
+    P2->>+ P110: uses
+    P110-->>- P2: return
+    P2->>+ P111: uses
+    P111-->>- P2: return
+    P2->>+ P112: uses
+    P112-->>- P2: return
+    P2->>+ P113: uses
+    P113-->>- P2: return
+    P2->>+ P114: uses
+    P114-->>- P2: return
+    P2->>+ P115: uses
+    P115-->>- P2: return
+    P2->>+ P116: uses
+    P116-->>- P2: return
+    P2->>+ P117: uses
+    P117-->>- P2: return
+    P2->>+ P118: uses
+    P118-->>- P2: return
+    P2->>+ P119: uses
+    P119-->>- P2: return
+    P2->>+ P120: uses
+    P120-->>- P2: return
+    P2->>+ P121: uses
+    P121-->>- P2: return
+    P2->>+ P122: uses
+    P122-->>- P2: return
+    P2->>+ P123: uses
+    P123-->>- P2: return
+    P2->>+ P124: uses
+    P124-->>- P2: return
+    P2->>+ P125: uses
+    P125-->>- P2: return
+    P2->>+ P126: uses
+    P126-->>- P2: return
+    P2->>+ P127: uses
+    P127-->>- P2: return
+    P2->>+ P128: uses
+    P128-->>- P2: return
+    P2->>+ P129: uses
+    P129-->>- P2: return
+    P2->>+ P130: uses
+    P130-->>- P2: return
+    P2->>+ P131: uses
+    P131-->>- P2: return
+    P2->>+ P132: uses
+    P132-->>- P2: return
+    P2->>+ P133: uses
+    P133-->>- P2: return
+    P2->>+ P134: uses
+    P134-->>- P2: return
+    P2->>+ P135: uses
+    P135-->>- P2: return
+    P2->>+ P136: uses
+    P136-->>- P2: return
+    P2->>+ P137: uses
+    P137-->>- P2: return
+    P2->>+ P138: uses
+    P138-->>- P2: return
+    P2->>+ P139: uses
+    P139-->>- P2: return
+    P2->>+ P140: uses
+    P140-->>- P2: return
+    P2->>+ P141: uses
+    P141-->>- P2: return
+    P2->>+ P142: uses
+    P142-->>- P2: return
+    P2->>+ P143: uses
+    P143-->>- P2: return
+    P2->>+ P144: uses
+    P144-->>- P2: return
+    P2->>+ P145: uses
+    P145-->>- P2: return
+    P2->>+ P146: uses
+    P146-->>- P2: return
+    P2->>+ P147: uses
+    P147-->>- P2: return
+    P2->>+ P148: uses
+    P148-->>- P2: return
+    P2->>+ P149: uses
+    P149-->>- P2: return
+    P2->>+ P150: uses
+    P150-->>- P2: return
+    P2->>+ P151: uses
+    P151-->>- P2: return
+    P2->>+ P152: uses
+    P152-->>- P2: return
+    P2->>+ P153: uses
+    P153-->>- P2: return
+    P2->>+ P154: uses
+    P154-->>- P2: return
+    P1->>+ P155: uses
+    P155-->>- P1: return
+    P1->>+ P156: uses
+    P156-->>- P1: return
+    P1->>+ P157: uses
+    P157-->>- P1: return
+    P1->>+ P158: uses
+    P158-->>- P1: return
+    P1->>+ P159: uses
+    P159-->>- P1: return
+    P0->>+ P16: uses
+    P16-->>- P0: return
+    P0->>+ P160: uses
+    P160-->>- P0: return
+    P0->>+ P161: uses
+    P161-->>- P0: return
+    P0->>+ P162: uses
+    P162-->>- P0: return
+    P0->>+ P163: uses
+    P163-->>- P0: return
+    P0->>+ P164: uses
+    P164-->>- P0: return
+    P0->>+ P17: uses
+    P17-->>- P0: return
+    P0->>+ P18: uses
+    P18-->>- P0: return
+    P0->>+ P19: uses
+    P19-->>- P0: return
+    P0->>+ P20: uses
+    P20-->>- P0: return
+    P0->>+ P21: uses
+    P21-->>- P0: return
+    P0->>+ P22: uses
+    P22-->>- P0: return
+    P0->>+ P23: uses
+    P23-->>- P0: return
+    P0->>+ P24: uses
+    P24-->>- P0: return
+    P0->>+ P25: uses
+    P25-->>- P0: return
+    P0->>+ P26: uses
+    P26-->>- P0: return
+    P0->>+ P27: uses
+    P27-->>- P0: return
+    P0->>+ P28: uses
+    P28-->>- P0: return
+    P0->>+ P29: uses
+    P29-->>- P0: return
+    P0->>+ P30: uses
+    P30-->>- P0: return
+    P0->>+ P31: uses
+    P31-->>- P0: return
+    P0->>+ P32: uses
+    P32-->>- P0: return
+    P0->>+ P33: uses
+    P33-->>- P0: return
+    P0->>+ P34: uses
+    P34-->>- P0: return
+    P0->>+ P35: uses
+    P35-->>- P0: return
+    P0->>+ P36: uses
+    P36-->>- P0: return
+    P0->>+ P37: uses
+    P37-->>- P0: return
+    P0->>+ P38: uses
+    P38-->>- P0: return
+    P0->>+ P39: uses
+    P39-->>- P0: return
+    P0->>+ P40: uses
+    P40-->>- P0: return
+    P0->>+ P41: uses
+    P41-->>- P0: return
+    P0->>+ P165: uses
+    P165-->>- P0: return
+    P0->>+ P42: uses
+    P42-->>- P0: return
+    P0->>+ P43: uses
+    P43-->>- P0: return
+    P0->>+ P44: uses
+    P44-->>- P0: return
     P0->>+ P45: uses
     P45-->>- P0: return
     P0->>+ P46: uses
@@ -388,6 +649,48 @@ sequenceDiagram
     P66-->>- P0: return
     P0->>+ P67: uses
     P67-->>- P0: return
+    P0->>+ P68: uses
+    P68-->>- P0: return
+    P0->>+ P69: uses
+    P69-->>- P0: return
+    P0->>+ P70: uses
+    P70-->>- P0: return
+    P0->>+ P71: uses
+    P71-->>- P0: return
+    P0->>+ P72: uses
+    P72-->>- P0: return
+    P0->>+ P73: uses
+    P73-->>- P0: return
+    P0->>+ P74: uses
+    P74-->>- P0: return
+    P0->>+ P75: uses
+    P75-->>- P0: return
+    P0->>+ P76: uses
+    P76-->>- P0: return
+    P0->>+ P77: uses
+    P77-->>- P0: return
+    P0->>+ P78: uses
+    P78-->>- P0: return
+    P0->>+ P79: uses
+    P79-->>- P0: return
+    P0->>+ P80: uses
+    P80-->>- P0: return
+    P0->>+ P81: uses
+    P81-->>- P0: return
+    P0->>+ P82: uses
+    P82-->>- P0: return
+    P0->>+ P83: uses
+    P83-->>- P0: return
+    P0->>+ P84: uses
+    P84-->>- P0: return
+    P0->>+ P85: uses
+    P85-->>- P0: return
+    P0->>+ P86: uses
+    P86-->>- P0: return
+    P0->>+ P87: uses
+    P87-->>- P0: return
+    P0->>+ P88: uses
+    P88-->>- P0: return
     P0->>+ P89: uses
     P89-->>- P0: return
     P0->>+ P90: uses
@@ -462,6 +765,28 @@ sequenceDiagram
     P124-->>- P0: return
     P0->>+ P125: uses
     P125-->>- P0: return
+    P0->>+ P166: uses
+    P166-->>- P0: return
+    P0->>+ P167: uses
+    P167-->>- P0: return
+    P0->>+ P168: uses
+    P168-->>- P0: return
+    P0->>+ P169: uses
+    P169-->>- P0: return
+    P0->>+ P170: uses
+    P170-->>- P0: return
+    P0->>+ P171: uses
+    P171-->>- P0: return
+    P0->>+ P172: uses
+    P172-->>- P0: return
+    P0->>+ P173: uses
+    P173-->>- P0: return
+    P0->>+ P174: uses
+    P174-->>- P0: return
+    P0->>+ P175: uses
+    P175-->>- P0: return
+    P0->>+ P176: uses
+    P176-->>- P0: return
     P0->>+ P126: uses
     P126-->>- P0: return
     P0->>+ P127: uses
@@ -490,15 +815,15 @@ sequenceDiagram
     P138-->>- P0: return
     P0->>+ P139: uses
     P139-->>- P0: return
-    P0->>+ P140: calls
+    P0->>+ P140: uses
     P140-->>- P0: return
     P0->>+ P141: uses
     P141-->>- P0: return
-    P0->>+ P142: calls
+    P0->>+ P142: uses
     P142-->>- P0: return
-    P0->>+ P143: calls
+    P0->>+ P143: uses
     P143-->>- P0: return
-    P0->>+ P144: calls
+    P0->>+ P144: uses
     P144-->>- P0: return
     P0->>+ P145: uses
     P145-->>- P0: return
@@ -520,8 +845,62 @@ sequenceDiagram
     P153-->>- P0: return
     P0->>+ P154: uses
     P154-->>- P0: return
-    P0->>+ P155: uses
-    P155-->>- P0: return
+    P0->>+ P177: calls
+    P177-->>- P0: return
+    P0->>+ P178: uses
+    P178-->>- P0: return
+    P0->>+ P179: calls
+    P179-->>- P0: return
+    P0->>+ P180: calls
+    P180-->>- P0: return
+    P0->>+ P181: calls
+    P181-->>- P0: return
+    P0->>+ P182: uses
+    P182-->>- P0: return
+    P0->>+ P183: uses
+    P183-->>- P0: return
+    P0->>+ P184: uses
+    P184-->>- P0: return
+    P0->>+ P185: uses
+    P185-->>- P0: return
+    P0->>+ P186: uses
+    P186-->>- P0: return
+    P0->>+ P187: uses
+    P187-->>- P0: return
+    P0->>+ P188: uses
+    P188-->>- P0: return
+    P0->>+ P189: uses
+    P189-->>- P0: return
+    P0->>+ P190: uses
+    P190-->>- P0: return
+    P0->>+ P191: uses
+    P191-->>- P0: return
+    P0->>+ P192: uses
+    P192-->>- P0: return
+    P0->>+ P193: calls
+    P193-->>- P0: return
+    P0->>+ P194: uses
+    P194-->>- P0: return
+    P0->>+ P195: uses
+    P195-->>- P0: return
+    P0->>+ P196: uses
+    P196-->>- P0: return
+    P0->>+ P197: uses
+    P197-->>- P0: return
+    P0->>+ P198: uses
+    P198-->>- P0: return
+    P0->>+ P199: uses
+    P199-->>- P0: return
+    P0->>+ P200: uses
+    P200-->>- P0: return
+    P0->>+ P201: uses
+    P201-->>- P0: return
+    P0->>+ P202: uses
+    P202-->>- P0: return
+    P0->>+ P203: uses
+    P203-->>- P0: return
+    P0->>+ P204: uses
+    P204-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -529,6 +908,7 @@ sequenceDiagram
 ### calls
 - [[.setUp()]] `INFERRED`
 - [[.__init__()]] `INFERRED`
+- [[.setUp()]] `INFERRED`
 - [[.setUp()]] `INFERRED`
 - [[.setUp()]] `INFERRED`
 
@@ -555,21 +935,21 @@ sequenceDiagram
 - [[TestPhase5MissionNavigation]] `INFERRED`
 - [[ObservationManager]] `INFERRED`
 - [[================================================================================]] `INFERRED`
+- [[TestGeofenceFirstWorkflow]] `INFERRED`
 - [[TestCircleSearchMission]] `INFERRED`
 - [[SKYCON System — Production Flask WSGI Application & Canonical REST API Hub Stan]] `INFERRED`
 - [[Standardized response envelope across all API endpoints.]] `INFERRED`
 - [[Queues operator commands on cloud backend for retrieval by companion agent.]] `INFERRED`
 - [[Returns local MAVLink telemetry, or falls back to cloud-synced companion data.]] `INFERRED`
 - [[Streams MJPEG feed from mounted smartphone or synthetic test generator.]] `INFERRED`
+- [[Returns real-time Pixhawk upload status reported back by Raspberry Pi 4.]] `INFERRED`
 - [[Lightweight health probe endpoint for hosting containers & PythonAnywhere.]] `INFERRED`
 - [[Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net]] `INFERRED`
-- [[Exports timestamped hardware diagnostic report to disk.]] `INFERRED`
 - [[Returns the current status of outbound 4G/Cloud synchronization.]] `INFERRED`
 - [[Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.]] `INFERRED`
 - [[Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.]] `INFERRED`
+- [[Cloud receiver endpoint for RPi 4 companion to report Pixhawk mission upload con]] `INFERRED`
 - [[Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.]] `INFERRED`
-- [[Returns network link health, active hotspot, and failover status.]] `INFERRED`
-- [[Lists configured mobile hotspot profiles with priorities (zero secrets).]] `INFERRED`
 
 ---
 

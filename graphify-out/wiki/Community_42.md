@@ -43,7 +43,7 @@ classDiagram
 
 ## Relationships
 
-- [[Community 43]] (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Validates and unpacks a binary buffer into a SkyconPacket.         Returns (pac](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L183) (0 connections)
+- [Converts local metric offset (dx=East, dy=North) to GPS coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L105) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\packet_protocol.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py)
+- [backend\spiral_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py)
 
 ## Audit Trail
 

@@ -1,24 +1,23 @@
 # Community 91
 
-> 3 nodes · cohesion 0.67
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [TelemetryPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L1) (2 connections)
-- [getHeadingCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L35) (1 connections)
-- [TelemetryPanel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L47) (1 connections)
+- [Project Guidelines & Rules](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/AGENTS.md#L1) (1 connections)
+- [Token-Efficient Codebase Analysis & Retrieval (Graphify-Firs](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/AGENTS.md#L3) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 100]] (2 shared connections)
 
 ## Source Files
 
-- [frontend\src\features\dashboard\TelemetryPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx)
+- [AGENTS.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/AGENTS.md)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

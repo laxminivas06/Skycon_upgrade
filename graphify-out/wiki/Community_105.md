@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Calculates SHA-256 checksum for payload verification.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L170) (0 connections)
+- [Interpolates between two angles in radians along the shortest arc.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L466) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
+- [backend\telemetry_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py)
 
 ## Audit Trail
 

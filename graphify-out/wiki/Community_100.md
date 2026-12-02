@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Computes direction cosine matrix R_B^NED using aerospace Z-Y-X sequence.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L222) (0 connections)
+- [Orders 4 points into clockwise [top-left, top-right, bottom-right, bottom-left].](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L445) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py)
+- [backend\qr_detector.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py)
 
 ## Audit Trail
 

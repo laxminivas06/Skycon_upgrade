@@ -1,20 +1,18 @@
 # Community 57
 
-> 11 nodes · cohesion 0.18
+> 9 nodes · cohesion 0.22
 
 ## Key Concepts
 
-- [mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L1) (11 connections)
-- [decodePx4FlightMode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L135) (2 connections)
-- [encodePx4FlightMode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L150) (2 connections)
-- [ARDUPILOT_MODE_NUMBERS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L81) (1 connections)
-- [ARDUPILOT_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L51) (1 connections)
-- [AUTOPILOT_NAMES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L165) (1 connections)
-- [MAVLINK_CRC_EXTRAS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L207) (1 connections)
-- [PX4_AUTO_SUB_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L123) (1 connections)
-- [PX4_MAIN_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L112) (1 connections)
-- [SEVERITY_NAMES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L196) (1 connections)
-- [VEHICLE_TYPE_NAMES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L171) (1 connections)
+- [PhoneDroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1) (8 connections)
+- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1125) (1 connections)
+- [armCheck](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L484) (1 connections)
+- [liveTelem](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L483) (1 connections)
+- [next](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1073) (1 connections)
+- [PhoneDroneDashboard](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L69) (1 connections)
+- [r](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1095) (1 connections)
+- [s](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1110) (1 connections)
+- [spd](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1140) (1 connections)
 
 ## Relationships
 
@@ -22,11 +20,11 @@
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts)
+- [frontend\src\components\PhoneMission\PhoneDroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

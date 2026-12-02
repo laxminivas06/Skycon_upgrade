@@ -1,37 +1,36 @@
 # Community 45
 
-> 15 nodes · cohesion 0.13
+> 14 nodes · cohesion 0.14
 
 ## Key Concepts
 
-- [SKYCON — PHASE 7 FLIGHT READINESS ASSESSMENT REPORT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L1) (14 connections)
-- [1. EXECUTIVE ASSESSMENT & FINAL FLIGHT DETERMINATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L7) (1 connections)
-- [2. MULTI-TIER SAFETY GATE AUDIT RESULTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L37) (1 connections)
-- [3.1 Flight Controller Interface & MAVLink Multiplexer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L51) (1 connections)
-- [3.2 Autonomous Mission Planning & Route Validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L57) (1 connections)
-- [3.3 Computer Vision, iPhone Camera Pipeline & QR Detection](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L63) (1 connections)
-- [3.4 Georeferencing & Real-Time Mission Heatmap](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L71) (1 connections)
-- [3.5 RC Safety Link & Pilot Override Mechanism](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L76) (1 connections)
-- [3.6 Cloud Synchronization & Local-First Resiliency](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L82) (1 connections)
-- [3. SUBSYSTEM-BY-SUBSYSTEM READINESS AUDIT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L49) (1 connections)
-- [4. CONDITIONS & MANDATORY PREREQUISITES BEFORE OUTDOOR FLIGH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L89) (1 connections)
-- [5. FORMAL AUTHORIZATION SUMMARY](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L110) (1 connections)
-- [FINAL DETERMINATION: CONDITIONAL GO (FLIGHT READY WITH BENCH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L18) (1 connections)
-- [Formal Multi-Tier Safety Audit, Gate Evaluation & Flight Aut](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L3) (1 connections)
-- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L2) (1 connections)
+- [AutonomousMissionStatusBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L1) (13 connections)
+- [handleQuickAltitudeChange()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L70) (2 connections)
+- [[altError, setAltError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L49) (1 connections)
+- [config](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L47) (1 connections)
+- [[isAdvancedExpanded, setIsAdvancedExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L51) (1 connections)
+- [isGpsLocked](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L68) (1 connections)
+- [isHeartbeatHealthy](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L63) (1 connections)
+- [isMavlinkConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L60) (1 connections)
+- [isQrActive](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L83) (1 connections)
+- [[isQuickAltOpen, setIsQuickAltOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L48) (1 connections)
+- [isSearching](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L81) (1 connections)
+- [isTargetDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L82) (1 connections)
+- [[searchStatus, setSearchStatus]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L50) (1 connections)
+- [unsubscribe](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L54) (1 connections)
 
 ## Relationships
 
-- [[Community 47]] (28 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\reports\PHASE_7_FLIGHT_READINESS_ASSESSMENT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md)
+- [frontend\src\components\Mission\AutonomousMissionStatusBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 26 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

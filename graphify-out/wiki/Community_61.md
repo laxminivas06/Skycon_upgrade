@@ -1,33 +1,30 @@
 # Community 61
 
-> 9 nodes · cohesion 0.22
+> 8 nodes · cohesion 0.25
 
 ## Key Concepts
 
-- [StatRow.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L1) (4 connections)
-- [getCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L19) (3 connections)
-- [CockpitInstrumentsPanel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx#L14) (2 connections)
-- [MissionProfileElevationDock()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx#L14) (2 connections)
-- [CockpitInstrumentsPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx#L1) (1 connections)
-- [MissionProfileElevationDock.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx#L1) (1 connections)
-- [batteryColor](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L34) (1 connections)
-- [isArmed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L32) (1 connections)
-- [modeColor](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L41) (1 connections)
+- [SAE India Autonomous Drone Rescue Mission — Knowledge Base & Memory](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L1) (7 connections)
+- [Competition Mission Sequence (24-Step Automation Flow)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L14) (1 connections)
+- [Hardware Pinout Reference](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L56) (1 connections)
+- [iPhone Onboard Camera Stream](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L70) (1 connections)
+- [MultiLink V1.0 ↔ Pixhawk 2.4.8 (RC IN) [SAFETY CRITICAL]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L64) (1 connections)
+- [Pixhawk / ArduPilot Essential Parameters](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L43) (1 connections)
+- [Raspberry Pi 4 Model B ↔ Pixhawk 2.4.8 (TELEM1) [CONFIRMED]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L58) (1 connections)
+- [Verified Hardware Inventory](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L3) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 68]] (14 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\CockpitInstrumentsPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx)
-- [frontend\src\components\GroundStation\MissionProfileElevationDock.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx)
-- [frontend\src\features\dashboard\StatRow.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx)
+- [PROJECT_KNOWLEDGE_BASE.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md)
 
 ## Audit Trail
 
-- EXTRACTED: 12 (75%)
-- INFERRED: 4 (25%)
+- EXTRACTED: 14 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

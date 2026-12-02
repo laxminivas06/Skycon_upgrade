@@ -159,6 +159,7 @@ class MissionEngine:
         self.package_retrieval_operator: str = ""
 
         # Geofence configuration (ADDC default: 50m radius, 25m max altitude)
+        self.geofence_manually_configured: bool = False
         self.geofence: Dict[str, Any] = {
             "type": "CIRCLE",
             "center": {"lat": 13.0827, "lon": 80.2707},
@@ -202,6 +203,13 @@ class MissionEngine:
         gf = json_store.load("geofence")
         if gf and isinstance(gf, dict):
             self.geofence.update(gf)
+            gf_c = gf.get("center", {})
+            is_default_placeholder = (
+                abs(gf_c.get("lat", 13.0827) - 13.0827) < 0.0002 and
+                abs(gf_c.get("lon", 80.2707) - 80.2707) < 0.0002
+            )
+            if gf.get("manually_configured") or not is_default_placeholder:
+                self.geofence_manually_configured = True
 
     def _init_spatial_grid(self):
         """Initializes circular discrete grid cells for 3-layer heatmap."""
@@ -350,8 +358,29 @@ class MissionEngine:
         with self._lock:
             if isinstance(fence_config, dict):
                 self.geofence.update(fence_config)
+                self.geofence["manually_configured"] = True
+                self.geofence_manually_configured = True
                 json_store.save("geofence", self.geofence)
             return {"success": True, "geofence": self.geofence}
+
+    def sync_home_from_telemetry(self, lat: float, lon: float, alt: float = 0.0):
+        """
+        Anchors home location & unconfigured placeholder geofence center to real hardware GPS.
+        Prevents false GEOFENCE_BREACH rejections when flying outside the Chennai default center.
+        """
+        if abs(lat) < 0.001 or abs(lon) < 0.001:
+            return
+        with self._lock:
+            self.home_location = {"lat": float(lat), "lon": float(lon), "alt": float(alt)}
+            gf_c = self.geofence.get("center", {})
+            is_default_placeholder = (
+                abs(gf_c.get("lat", 0.0) - 13.0827) < 0.0002 and
+                abs(gf_c.get("lon", 0.0) - 80.2707) < 0.0002
+            )
+            if not self.geofence_manually_configured and is_default_placeholder:
+                if abs(lat - 13.0827) > 0.001 or abs(lon - 80.2707) > 0.001:
+                    self.geofence["center"] = {"lat": float(lat), "lon": float(lon)}
+                    self.spatial_grid["center"] = {"lat": float(lat), "lon": float(lon)}
 
     # -------------------------------------------------------------------------
     # Mission Lifecycle Operations
@@ -725,6 +754,10 @@ class MissionEngine:
             drone_lat = telem.get("lat", 0.0)
             drone_lon = telem.get("lon", 0.0)
             drone_alt = telem.get("relative_alt", 0.0)
+
+            # Auto-anchor real hardware home/geofence when outside default placeholder
+            if not mavlink_mux.is_simulation and telem.get("lat_lon_valid") and abs(drone_lat) > 0.001:
+                self.sync_home_from_telemetry(drone_lat, drone_lon, telem.get("home_alt", 0.0))
 
             # 1. Real-time geofence enforcement watchdog
             if self.state in ("ARMED", "TAKING_OFF", "CLIMBING", "SCANNING", "MAPPING", "TARGET_INSPECTION"):

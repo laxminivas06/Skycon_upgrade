@@ -4,16 +4,16 @@
 
 ## Key Concepts
 
-- [QrAlertHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx#L1) (1 connections)
-- [QrAlertHUD](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx#L49) (1 connections)
+- [ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reference/ADDC_RULE_BOOK.pdf#L1) (1 connections)
+- [Qű=3nܫYcǣϧDOfYA9ǒǉ+|](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reference/ADDC_RULE_BOOK.pdf#L3633) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 102]] (2 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\common\QrAlertHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx)
+- [docs\reference\ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reference/ADDC_RULE_BOOK.pdf)
 
 ## Audit Trail
 

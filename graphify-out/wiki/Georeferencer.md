@@ -1,6 +1,6 @@
 # Georeferencer
 
-> God node · 83 connections · [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L157)
+> God node · 128 connections · [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L157)
 
 ## Call Trace Diagram
 
@@ -56,53 +56,98 @@ sequenceDiagram
     participant P47 as Queues operator commands on cloud backend for retrieval by companion agent.
     participant P48 as Returns local MAVLink telemetry, or falls back to cloud-synced companion data.
     participant P49 as Streams MJPEG feed from mounted smartphone or synthetic test generator.
-    participant P50 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
-    participant P51 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
-    participant P52 as Exports timestamped hardware diagnostic report to disk.
+    participant P50 as Returns real-time Pixhawk upload status reported back by Raspberry Pi 4.
+    participant P51 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
+    participant P52 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
     participant P53 as Returns the current status of outbound 4G/Cloud synchronization.
     participant P54 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
     participant P55 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.
-    participant P56 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
-    participant P57 as Returns network link health, active hotspot, and failover status.
-    participant P58 as Lists configured mobile hotspot profiles with priorities (zero secrets).
-    participant P59 as Configures or updates a mobile hotspot profile with priority.
-    participant P60 as Deletes a configured hotspot profile.
+    participant P56 as Cloud receiver endpoint for RPi 4 companion to report Pixhawk mission upload con
+    participant P57 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
+    participant P58 as Returns network link health, active hotspot, and failover status.
+    participant P59 as Lists configured mobile hotspot profiles with priorities (zero secrets).
+    participant P60 as Configures or updates a mobile hotspot profile with priority.
     participant P61 as Triggers an immediate network probe and OS reconnection attempt.
-    participant P62 as Validates an individual coordinate against geofence and safety invariants.
-    participant P63 as Ingests versioned coordinate package, validates all coordinates independently on
-    participant P64 as Returns the latest validated coordinate package.
+    participant P62 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P63 as Validates an individual coordinate against geofence and safety invariants.
+    participant P64 as Ingests versioned coordinate package, validates all coordinates independently on
     participant P65 as Returns real-time local cell coverage matrix and scan metrics.
-    participant P66 as Resets local cell coverage tracker for a new sortie.
-    participant P67 as Directly serve bundled JS/CSS Vite assets.
-    participant P68 as geomapping_project()
-    participant P69 as .test_optical_distortion_undistortion_stability()
-    participant P70 as .test_08_attitude_compensated_georeferencing()
-    participant P71 as Adversarial Stress Test Suite: 3D Georeferencing Projection Math (georeferencing
-    participant P72 as Mathematical oracle: assert absolutely no NaN or Inf in any scalar or tuple fiel
-    participant P73 as Stress tests roll +/-22 deg (ANGLE_MAX), pitch +/-22 deg, compound 30 deg, altit
-    participant P74 as Tests continuity when yaw transitions across True North (359.9 -> 0.1 deg) and n
-    participant P75 as Verifies georeferencing behavior at equator, southern hemisphere, polar bounds,
-    participant P76 as Verifies mathematical linearity of ground offsets with altitude and bilateral ro
-    participant P77 as .__init__()
-    participant P78 as .setUp()
-    participant P79 as .setUp()
-    participant P80 as LocalPersistenceManager
-    participant P81 as HeatmapEngine
-    participant P82 as CapturedFrame
-    participant P83 as SmartphoneStreamPipeline
-    participant P84 as GeoreferenceResult
-    participant P85 as TelemetrySyncBuffer
-    participant P86 as WeChatQRDetector
-    participant P87 as QRDetectionResult
-    participant P88 as TelemetrySnapshot
-    participant P89 as V4L2CapturePipeline
-    participant P90 as SmartphoneCameraConfig
-    participant P91 as BrakeController
-    participant P92 as V4L2Config
-    participant P93 as GeoreferencedDetectionRecord
-    participant P94 as CameraIntrinsics
-    participant P95 as .test_companion_vision_node_pipeline_execution()
-    participant P96 as main()
+    participant P66 as Returns real-time local cell coverage matrix and scan metrics.
+    participant P67 as Resets local cell coverage tracker for a new sortie.
+    participant P68 as Directly serve bundled JS/CSS Vite assets.
+    participant P69 as Dedicated mobile-first Drone Core entry point.
+    participant P70 as Standardized response envelope across all API endpoints.
+    participant P71 as Queues operator commands on cloud backend for retrieval by companion agent.
+    participant P72 as Returns local MAVLink telemetry, or falls back to cloud-synced companion data.
+    participant P73 as Streams MJPEG feed from mounted smartphone or synthetic test generator.
+    participant P74 as Returns real-time Pixhawk upload status reported back by Raspberry Pi 4.
+    participant P75 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
+    participant P76 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P77 as Exports timestamped hardware diagnostic report to disk.
+    participant P78 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P79 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
+    participant P80 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.
+    participant P81 as Cloud receiver endpoint for RPi 4 companion to report Pixhawk mission upload con
+    participant P82 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
+    participant P83 as Returns network link health, active hotspot, and failover status.
+    participant P84 as Lists configured mobile hotspot profiles with priorities (zero secrets).
+    participant P85 as Configures or updates a mobile hotspot profile with priority.
+    participant P86 as Deletes a configured hotspot profile.
+    participant P87 as Validates an individual coordinate against geofence and safety invariants.
+    participant P88 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P89 as Returns the latest validated coordinate package.
+    participant P90 as Resets local cell coverage tracker for a new sortie.
+    participant P91 as Directly serve bundled JS/CSS Vite assets.
+    participant P92 as Dedicated mobile-first Drone Core entry point.
+    participant P93 as Returns local MAVLink telemetry, or falls back to cloud-synced companion data.
+    participant P94 as Streams MJPEG feed from mounted smartphone or synthetic test generator.
+    participant P95 as Lightweight health probe endpoint for hosting containers & PythonAnywhere.
+    participant P96 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P97 as Exports timestamped hardware diagnostic report to disk.
+    participant P98 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P99 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
+    participant P100 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion telemetry.
+    participant P101 as Cloud receiver endpoint for PythonAnywhere GCS to ingest companion events.
+    participant P102 as Returns network link health, active hotspot, and failover status.
+    participant P103 as Lists configured mobile hotspot profiles with priorities (zero secrets).
+    participant P104 as Configures or updates a mobile hotspot profile with priority.
+    participant P105 as Deletes a configured hotspot profile.
+    participant P106 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P107 as Validates an individual coordinate against geofence and safety invariants.
+    participant P108 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P109 as Returns the latest validated coordinate package.
+    participant P110 as Returns real-time local cell coverage matrix and scan metrics.
+    participant P111 as Resets local cell coverage tracker for a new sortie.
+    participant P112 as Directly serve bundled JS/CSS Vite assets.
+    participant P113 as geomapping_project()
+    participant P114 as .test_optical_distortion_undistortion_stability()
+    participant P115 as .test_08_attitude_compensated_georeferencing()
+    participant P116 as Adversarial Stress Test Suite: 3D Georeferencing Projection Math (georeferencing
+    participant P117 as Mathematical oracle: assert absolutely no NaN or Inf in any scalar or tuple fiel
+    participant P118 as Stress tests roll +/-22 deg (ANGLE_MAX), pitch +/-22 deg, compound 30 deg, altit
+    participant P119 as Tests continuity when yaw transitions across True North (359.9 -> 0.1 deg) and n
+    participant P120 as Verifies georeferencing behavior at equator, southern hemisphere, polar bounds,
+    participant P121 as Verifies mathematical linearity of ground offsets with altitude and bilateral ro
+    participant P122 as .__init__()
+    participant P123 as .setUp()
+    participant P124 as .setUp()
+    participant P125 as LocalPersistenceManager
+    participant P126 as HeatmapEngine
+    participant P127 as CapturedFrame
+    participant P128 as SmartphoneStreamPipeline
+    participant P129 as GeoreferenceResult
+    participant P130 as TelemetrySyncBuffer
+    participant P131 as WeChatQRDetector
+    participant P132 as QRDetectionResult
+    participant P133 as TelemetrySnapshot
+    participant P134 as V4L2CapturePipeline
+    participant P135 as SmartphoneCameraConfig
+    participant P136 as BrakeController
+    participant P137 as V4L2Config
+    participant P138 as GeoreferencedDetectionRecord
+    participant P139 as CameraIntrinsics
+    participant P140 as .test_companion_vision_node_pipeline_execution()
+    participant P141 as main()
     P0->>+ P1: uses
     P1-->>- P0: return
     P1->>+ P0: uses
@@ -241,11 +286,11 @@ sequenceDiagram
     P66-->>- P2: return
     P2->>+ P67: uses
     P67-->>- P2: return
-    P2->>+ P68: calls
+    P2->>+ P68: uses
     P68-->>- P2: return
-    P2->>+ P69: calls
+    P2->>+ P69: uses
     P69-->>- P2: return
-    P2->>+ P70: calls
+    P2->>+ P70: uses
     P70-->>- P2: return
     P2->>+ P71: uses
     P71-->>- P2: return
@@ -259,42 +304,132 @@ sequenceDiagram
     P75-->>- P2: return
     P2->>+ P76: uses
     P76-->>- P2: return
-    P2->>+ P77: calls
+    P2->>+ P77: uses
     P77-->>- P2: return
-    P2->>+ P78: calls
+    P2->>+ P78: uses
     P78-->>- P2: return
-    P2->>+ P79: calls
+    P2->>+ P79: uses
     P79-->>- P2: return
-    P1->>+ P80: uses
-    P80-->>- P1: return
-    P1->>+ P81: uses
-    P81-->>- P1: return
-    P1->>+ P82: uses
-    P82-->>- P1: return
-    P1->>+ P83: uses
-    P83-->>- P1: return
-    P1->>+ P84: uses
-    P84-->>- P1: return
-    P1->>+ P85: uses
-    P85-->>- P1: return
-    P1->>+ P86: uses
-    P86-->>- P1: return
-    P1->>+ P87: uses
-    P87-->>- P1: return
-    P1->>+ P88: uses
-    P88-->>- P1: return
-    P1->>+ P89: uses
-    P89-->>- P1: return
-    P1->>+ P90: uses
-    P90-->>- P1: return
-    P1->>+ P91: uses
-    P91-->>- P1: return
-    P1->>+ P92: uses
-    P92-->>- P1: return
-    P1->>+ P93: uses
-    P93-->>- P1: return
-    P1->>+ P94: uses
-    P94-->>- P1: return
+    P2->>+ P80: uses
+    P80-->>- P2: return
+    P2->>+ P81: uses
+    P81-->>- P2: return
+    P2->>+ P82: uses
+    P82-->>- P2: return
+    P2->>+ P83: uses
+    P83-->>- P2: return
+    P2->>+ P84: uses
+    P84-->>- P2: return
+    P2->>+ P85: uses
+    P85-->>- P2: return
+    P2->>+ P86: uses
+    P86-->>- P2: return
+    P2->>+ P87: uses
+    P87-->>- P2: return
+    P2->>+ P88: uses
+    P88-->>- P2: return
+    P2->>+ P89: uses
+    P89-->>- P2: return
+    P2->>+ P90: uses
+    P90-->>- P2: return
+    P2->>+ P91: uses
+    P91-->>- P2: return
+    P2->>+ P92: uses
+    P92-->>- P2: return
+    P2->>+ P93: uses
+    P93-->>- P2: return
+    P2->>+ P94: uses
+    P94-->>- P2: return
+    P2->>+ P95: uses
+    P95-->>- P2: return
+    P2->>+ P96: uses
+    P96-->>- P2: return
+    P2->>+ P97: uses
+    P97-->>- P2: return
+    P2->>+ P98: uses
+    P98-->>- P2: return
+    P2->>+ P99: uses
+    P99-->>- P2: return
+    P2->>+ P100: uses
+    P100-->>- P2: return
+    P2->>+ P101: uses
+    P101-->>- P2: return
+    P2->>+ P102: uses
+    P102-->>- P2: return
+    P2->>+ P103: uses
+    P103-->>- P2: return
+    P2->>+ P104: uses
+    P104-->>- P2: return
+    P2->>+ P105: uses
+    P105-->>- P2: return
+    P2->>+ P106: uses
+    P106-->>- P2: return
+    P2->>+ P107: uses
+    P107-->>- P2: return
+    P2->>+ P108: uses
+    P108-->>- P2: return
+    P2->>+ P109: uses
+    P109-->>- P2: return
+    P2->>+ P110: uses
+    P110-->>- P2: return
+    P2->>+ P111: uses
+    P111-->>- P2: return
+    P2->>+ P112: uses
+    P112-->>- P2: return
+    P2->>+ P113: calls
+    P113-->>- P2: return
+    P2->>+ P114: calls
+    P114-->>- P2: return
+    P2->>+ P115: calls
+    P115-->>- P2: return
+    P2->>+ P116: uses
+    P116-->>- P2: return
+    P2->>+ P117: uses
+    P117-->>- P2: return
+    P2->>+ P118: uses
+    P118-->>- P2: return
+    P2->>+ P119: uses
+    P119-->>- P2: return
+    P2->>+ P120: uses
+    P120-->>- P2: return
+    P2->>+ P121: uses
+    P121-->>- P2: return
+    P2->>+ P122: calls
+    P122-->>- P2: return
+    P2->>+ P123: calls
+    P123-->>- P2: return
+    P2->>+ P124: calls
+    P124-->>- P2: return
+    P1->>+ P125: uses
+    P125-->>- P1: return
+    P1->>+ P126: uses
+    P126-->>- P1: return
+    P1->>+ P127: uses
+    P127-->>- P1: return
+    P1->>+ P128: uses
+    P128-->>- P1: return
+    P1->>+ P129: uses
+    P129-->>- P1: return
+    P1->>+ P130: uses
+    P130-->>- P1: return
+    P1->>+ P131: uses
+    P131-->>- P1: return
+    P1->>+ P132: uses
+    P132-->>- P1: return
+    P1->>+ P133: uses
+    P133-->>- P1: return
+    P1->>+ P134: uses
+    P134-->>- P1: return
+    P1->>+ P135: uses
+    P135-->>- P1: return
+    P1->>+ P136: uses
+    P136-->>- P1: return
+    P1->>+ P137: uses
+    P137-->>- P1: return
+    P1->>+ P138: uses
+    P138-->>- P1: return
+    P1->>+ P139: uses
+    P139-->>- P1: return
     P1->>+ P17: uses
     P17-->>- P1: return
     P1->>+ P18: uses
@@ -313,10 +448,10 @@ sequenceDiagram
     P40-->>- P1: return
     P1->>+ P41: uses
     P41-->>- P1: return
-    P1->>+ P95: calls
-    P95-->>- P1: return
-    P1->>+ P96: calls
-    P96-->>- P1: return
+    P1->>+ P140: calls
+    P140-->>- P1: return
+    P1->>+ P141: calls
+    P141-->>- P1: return
     P0->>+ P3: uses
     P3-->>- P0: return
     P0->>+ P4: uses
@@ -447,11 +582,11 @@ sequenceDiagram
     P66-->>- P0: return
     P0->>+ P67: uses
     P67-->>- P0: return
-    P0->>+ P68: calls
+    P0->>+ P68: uses
     P68-->>- P0: return
-    P0->>+ P69: calls
+    P0->>+ P69: uses
     P69-->>- P0: return
-    P0->>+ P70: calls
+    P0->>+ P70: uses
     P70-->>- P0: return
     P0->>+ P71: uses
     P71-->>- P0: return
@@ -465,10 +600,100 @@ sequenceDiagram
     P75-->>- P0: return
     P0->>+ P76: uses
     P76-->>- P0: return
-    P0->>+ P78: calls
+    P0->>+ P77: uses
+    P77-->>- P0: return
+    P0->>+ P78: uses
     P78-->>- P0: return
-    P0->>+ P79: calls
+    P0->>+ P79: uses
     P79-->>- P0: return
+    P0->>+ P80: uses
+    P80-->>- P0: return
+    P0->>+ P81: uses
+    P81-->>- P0: return
+    P0->>+ P82: uses
+    P82-->>- P0: return
+    P0->>+ P83: uses
+    P83-->>- P0: return
+    P0->>+ P84: uses
+    P84-->>- P0: return
+    P0->>+ P85: uses
+    P85-->>- P0: return
+    P0->>+ P86: uses
+    P86-->>- P0: return
+    P0->>+ P87: uses
+    P87-->>- P0: return
+    P0->>+ P88: uses
+    P88-->>- P0: return
+    P0->>+ P89: uses
+    P89-->>- P0: return
+    P0->>+ P90: uses
+    P90-->>- P0: return
+    P0->>+ P91: uses
+    P91-->>- P0: return
+    P0->>+ P92: uses
+    P92-->>- P0: return
+    P0->>+ P93: uses
+    P93-->>- P0: return
+    P0->>+ P94: uses
+    P94-->>- P0: return
+    P0->>+ P95: uses
+    P95-->>- P0: return
+    P0->>+ P96: uses
+    P96-->>- P0: return
+    P0->>+ P97: uses
+    P97-->>- P0: return
+    P0->>+ P98: uses
+    P98-->>- P0: return
+    P0->>+ P99: uses
+    P99-->>- P0: return
+    P0->>+ P100: uses
+    P100-->>- P0: return
+    P0->>+ P101: uses
+    P101-->>- P0: return
+    P0->>+ P102: uses
+    P102-->>- P0: return
+    P0->>+ P103: uses
+    P103-->>- P0: return
+    P0->>+ P104: uses
+    P104-->>- P0: return
+    P0->>+ P105: uses
+    P105-->>- P0: return
+    P0->>+ P106: uses
+    P106-->>- P0: return
+    P0->>+ P107: uses
+    P107-->>- P0: return
+    P0->>+ P108: uses
+    P108-->>- P0: return
+    P0->>+ P109: uses
+    P109-->>- P0: return
+    P0->>+ P110: uses
+    P110-->>- P0: return
+    P0->>+ P111: uses
+    P111-->>- P0: return
+    P0->>+ P112: uses
+    P112-->>- P0: return
+    P0->>+ P113: calls
+    P113-->>- P0: return
+    P0->>+ P114: calls
+    P114-->>- P0: return
+    P0->>+ P115: calls
+    P115-->>- P0: return
+    P0->>+ P116: uses
+    P116-->>- P0: return
+    P0->>+ P117: uses
+    P117-->>- P0: return
+    P0->>+ P118: uses
+    P118-->>- P0: return
+    P0->>+ P119: uses
+    P119-->>- P0: return
+    P0->>+ P120: uses
+    P120-->>- P0: return
+    P0->>+ P121: uses
+    P121-->>- P0: return
+    P0->>+ P123: calls
+    P123-->>- P0: return
+    P0->>+ P124: calls
+    P124-->>- P0: return
 ```
 
 ## Connections by Relation

@@ -4,24 +4,24 @@
 
 ## Key Concepts
 
-- [CompactHomePointCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CompactHomePointCard.tsx#L1) (4 connections)
-- [handleClearHome()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CompactHomePointCard.tsx#L32) (2 connections)
-- [handleSetCurrentGps()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CompactHomePointCard.tsx#L37) (1 connections)
-- [hasGpsCoordinates](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CompactHomePointCard.tsx#L30) (1 connections)
-- [isHomeSet](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CompactHomePointCard.tsx#L29) (1 connections)
+- [SAE INDIA MAVLink Relay Server (Backend)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L1) (4 connections)
+- [Deployment on Render](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L11) (1 connections)
+- [Endpoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L35) (1 connections)
+- [Method 1: Render Blueprint (Recommended)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L13) (1 connections)
+- [Method 2: Manual Web Service](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L19) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 86]] (8 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\CompactHomePointCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CompactHomePointCard.tsx)
+- [backend\README.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (89%)
-- INFERRED: 1 (11%)
+- EXTRACTED: 8 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,20 +4,20 @@
 
 ## Key Concepts
 
-- [geo_math.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L1) (3 connections)
-- [haversine_distance_m()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L9) (2 connections)
-- [point_in_polygon_test()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L22) (2 connections)
-- [SKYCON System — Geodesic & Navigation Math Utilities](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L1) (1 connections)
-- [Calculates geodesic distance between two coordinates in meters.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L10) (1 connections)
-- [Ray-casting test for point-in-polygon containment.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L23) (1 connections)
+- [SKYCON System — Master System Architecture](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L1) (5 connections)
+- [1. System Overview](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L3) (1 connections)
+- [2. Hardware Architecture & Hardware Invariants](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L12) (1 connections)
+- [3. Communication Pipeline](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L28) (1 connections)
+- [4. Flight Safety & Air-Gap Principles](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L66) (1 connections)
+- [Elimination of ESP32-S3](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L23) (1 connections)
 
 ## Relationships
 
-- [[Community 72]] (3 shared connections)
+- [[Community 76]] (10 shared connections)
 
 ## Source Files
 
-- [backend\geo_math.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py)
+- [docs\architecture\SYSTEM_ARCHITECTURE.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md)
 
 ## Audit Trail
 

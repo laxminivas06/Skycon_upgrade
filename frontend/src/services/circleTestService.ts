@@ -56,6 +56,7 @@ class CircleTestService {
   private startOrbitAngle: number = 0;
   private totalDegreesTraveled: number = 0;
   private simOrbitInterval: any = null;
+  private missionUploadedForAuto: boolean = false;
 
   constructor() {
     if (typeof window !== 'undefined') {
@@ -427,26 +428,35 @@ class CircleTestService {
     this.circleWaypoints = waypoints;
     this.currentWpIdx = 0;
 
-    // Upload MAVLink mission containing takeoff, circular perimeter waypoints, return to center, and land
+    // Upload MAVLink mission containing takeoff, multi-lap circular perimeter waypoints, return to center, and land
+    this.missionUploadedForAuto = false;
     try {
+      const multiLapWaypoints: Array<{ seq: number; lat: number; lon: number; alt: number; command: number; frame: number; param2: number; autocontinue: number; current: number }> = [];
+      const maxLapsFit = Math.max(1, Math.min(this.config.laps || 1, Math.floor(140 / waypoints.length)));
+      for (let lap = 0; lap < maxLapsFit; lap++) {
+        for (const wp of waypoints) {
+          multiLapWaypoints.push({
+            seq: 2 + multiLapWaypoints.length,
+            lat: wp.lat,
+            lon: wp.lon,
+            alt: wp.alt,
+            command: 16 /* Waypoint */,
+            frame: 6,
+            param2: 2.0,
+            autocontinue: 1,
+            current: 0
+          });
+        }
+      }
       const missionPayload = [
         { seq: 0, lat: centerLat, lon: centerLon, alt: 0, command: 16 /* Home */, frame: 0, autocontinue: 1, current: 0 },
         { seq: 1, lat: centerLat, lon: centerLon, alt: targetAlt, command: 22 /* Takeoff */, frame: 6, autocontinue: 1, current: 0 },
-        ...waypoints.map((wp, idx) => ({
-          seq: 2 + idx,
-          lat: wp.lat,
-          lon: wp.lon,
-          alt: wp.alt,
-          command: 16 /* Waypoint */,
-          frame: 6,
-          param2: 1.0,
-          autocontinue: 1,
-          current: 0
-        })),
-        { seq: 2 + waypoints.length, lat: centerLat, lon: centerLon, alt: targetAlt, command: 16, frame: 6, autocontinue: 1, current: 0 },
-        { seq: 3 + waypoints.length, lat: centerLat, lon: centerLon, alt: 0, command: 21 /* Land */, frame: 0, autocontinue: 1, current: 0 }
+        ...multiLapWaypoints,
+        { seq: 2 + multiLapWaypoints.length, lat: centerLat, lon: centerLon, alt: targetAlt, command: 16, frame: 6, param2: 2.0, autocontinue: 1, current: 0 },
+        { seq: 3 + multiLapWaypoints.length, lat: centerLat, lon: centerLon, alt: 0, command: 21 /* Land */, frame: 0, autocontinue: 1, current: 0 }
       ];
       const uploadRes = await mavlinkService.uploadMissionWaypoints(missionPayload);
+      this.missionUploadedForAuto = Boolean(uploadRes.success);
       if (!uploadRes.success) {
         console.warn('[CIRCLE_TEST] MAVLink mission upload warning:', uploadRes.message);
       }
@@ -618,19 +628,37 @@ class CircleTestService {
     this.currentWpIdx = 0;
     this.currentWpStartTime = Date.now();
 
-    // Command the first circle waypoint to Pixhawk position controller
-    const initialWp = this.circleWaypoints[0];
-    await mavlinkService.flyToPosition(initialWp.lat, initialWp.lon, alt, speed);
+    // If the mission was uploaded to Pixhawk EEPROM, engage AUTO mode starting at WP #2 (first circle point)
+    // so Pixhawk executes the entire circular trajectory onboard at 400Hz with zero cloud relay lag!
+    let runningNativeAuto = false;
+    if (this.missionUploadedForAuto) {
+      try {
+        await mavlinkService.setCurrentMissionItem(2);
+        const autoOk = await mavlinkService.setFlightMode('AUTO');
+        if (autoOk) {
+          runningNativeAuto = true;
+          this.state.stepMessage = `[4/6] Flying Uploaded Circle Mission in AUTO Mode (Diameter: ${this.config.circleDiameterMeters}m, Radius: ${radius}m)...`;
+          this.notifyState();
+        }
+      } catch (e) {
+        console.warn('[CIRCLE_TEST] AUTO switch note:', e);
+      }
+    }
+
+    if (!runningNativeAuto) {
+      // Guided Fallback: Command the first circle waypoint + native MAV_CMD_DO_ORBIT
+      const initialWp = this.circleWaypoints[0];
+      await mavlinkService.flyToPosition(initialWp.lat, initialWp.lon, alt, speed);
+
+      const orbitRadiusSign = this.config.direction === 'CCW' ? -radius : radius;
+      mavlinkService.commandOrbit(orbitRadiusSign, speed, this.centerRef.lat, this.centerRef.lon, alt);
+    }
 
     // Calculate arc distance between consecutive circle waypoints: (2 * PI * R) / totalWaypoints
     const arcLengthMeters = (2 * Math.PI * radius) / totalWaypoints;
     const estimatedTimePerWpSec = Math.max(2.0, arcLengthMeters / speed);
     // Scaled waypoint timeout: 5 to 10 seconds per waypoint (prevents 25s deadlocks on single arc points)
     const maxTimeoutPerWpMs = Math.max(5000, Math.min(10000, Math.round((estimatedTimePerWpSec * 2 + 3) * 1000)));
-
-    // Send native ArduPilot MAV_CMD_DO_ORBIT (425) for smooth continuous flight
-    const orbitRadiusSign = this.config.direction === 'CCW' ? -radius : radius;
-    mavlinkService.commandOrbit(orbitRadiusSign, speed, this.centerRef.lat, this.centerRef.lon, alt);
 
     if (this.waypointsTicker) clearInterval(this.waypointsTicker);
 
@@ -643,10 +671,24 @@ class CircleTestService {
       }
 
       const telem = mavlinkService.getTelemetry();
+      // If Pixhawk landed or switched to LAND/RTL on its own while in AUTO mode, transition cleanly
+      if (runningNativeAuto && (!telem.isArmed || telem.flightMode === 'LAND' || telem.flightMode === 'RTL')) {
+        clearInterval(this.waypointsTicker);
+        if (!telem.isArmed) {
+          this.disarmAndComplete();
+        } else {
+          this.state.step = 'DESCENDING';
+          this.notifyState();
+        }
+        return;
+      }
+
       const currentTarget = this.circleWaypoints[this.currentWpIdx];
       if (!currentTarget) {
         clearInterval(this.waypointsTicker);
-        this.returnToCenterTakeoffPoint();
+        if (!runningNativeAuto) {
+          this.returnToCenterTakeoffPoint();
+        }
         return;
       }
 
@@ -661,10 +703,12 @@ class CircleTestService {
       const elapsedOnWpMs = Date.now() - this.currentWpStartTime;
       // GPS acceptance radius: 2.2m to 3.8m accommodates real-world Pixhawk non-RTK GPS accuracy
       const dynamicAcceptanceRadius = Math.max(2.2, Math.min(3.8, arcLengthMeters * 0.95));
-      const waypointReached = dist <= dynamicAcceptanceRadius || elapsedOnWpMs >= maxTimeoutPerWpMs;
+      const waypointReached = runningNativeAuto
+        ? dist <= dynamicAcceptanceRadius
+        : (dist <= dynamicAcceptanceRadius || elapsedOnWpMs >= maxTimeoutPerWpMs);
 
-      // Periodically refresh position target to Pixhawk position controller every 2.5 seconds
-      if (Date.now() - lastRepositionSendTime >= 2500) {
+      // Only send GUIDED reposition updates when NOT executing onboard AUTO mission
+      if (!runningNativeAuto && Date.now() - lastRepositionSendTime >= 2500) {
         lastRepositionSendTime = Date.now();
         mavlinkService.flyToPosition(currentTarget.lat, currentTarget.lon, alt, speed);
       }
@@ -679,16 +723,18 @@ class CircleTestService {
           if (this.state.currentLap < this.config.laps) {
             this.state.currentLap++;
             this.currentWpIdx = 0;
-            const nextWp = this.circleWaypoints[0];
-            await mavlinkService.flyToPosition(nextWp.lat, nextWp.lon, alt, speed);
+            if (!runningNativeAuto) {
+              const nextWp = this.circleWaypoints[0];
+              await mavlinkService.flyToPosition(nextWp.lat, nextWp.lon, alt, speed);
+            }
           } else {
             // All laps finished!
             clearInterval(this.waypointsTicker);
             this.returnToCenterTakeoffPoint();
             return;
           }
-        } else {
-          // Progress to next waypoint along circle
+        } else if (!runningNativeAuto) {
+          // Progress to next waypoint along circle in GUIDED mode
           const nextWp = this.circleWaypoints[this.currentWpIdx];
           await mavlinkService.flyToPosition(nextWp.lat, nextWp.lon, alt, speed);
         }

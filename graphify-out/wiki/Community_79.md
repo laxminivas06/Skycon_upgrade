@@ -4,19 +4,19 @@
 
 ## Key Concepts
 
-- [TrafficViewRadar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L1) (4 connections)
-- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L18) (1 connections)
-- [heading](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L17) (1 connections)
-- [[isCollapsed, setIsCollapsed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L15) (1 connections)
-- [trafficNodes](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L21) (1 connections)
+- [SKYCON System — Hardware Integration Guide](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/HARDWARE_INTEGRATION_GUIDE.md#L1) (4 connections)
+- [1. System Hardware Specifications](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/HARDWARE_INTEGRATION_GUIDE.md#L3) (1 connections)
+- [2. Pixhawk 2.4.8 to Raspberry Pi 4 Wiring Pinout](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/HARDWARE_INTEGRATION_GUIDE.md#L16) (1 connections)
+- [3. MultiLink V1.0 RC Integration & Safety Override](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/HARDWARE_INTEGRATION_GUIDE.md#L37) (1 connections)
+- [Critical Electrical Safety Warnings](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/HARDWARE_INTEGRATION_GUIDE.md#L30) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 88]] (8 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\TrafficViewRadar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx)
+- [docs\hardware\HARDWARE_INTEGRATION_GUIDE.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/HARDWARE_INTEGRATION_GUIDE.md)
 
 ## Audit Trail
 

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Ingests the 2-digit solution from ground operative puzzle challenge,         co](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L612) (0 connections)
+- [Returns snapshot of current telemetry state with evaluated freshness.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L354) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 
 ## Audit Trail
 

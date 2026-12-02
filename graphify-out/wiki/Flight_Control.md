@@ -1,22 +1,21 @@
 # Flight Control
 
-> 13 nodes · cohesion 0.15
+> 12 nodes · cohesion 0.17
 
 ## Key Concepts
 
-- [FlightControllerCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L1) (12 connections)
-- [handleArm()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L86) (2 connections)
-- [handleDisarm()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L109) (2 connections)
-- [handleModeChange()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L74) (2 connections)
-- [activeMode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L55) (1 connections)
-- [[feedbackMsg, setFeedbackMsg]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L51) (1 connections)
-- [isArmed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L54) (1 connections)
-- [[isArming, setIsArming]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L48) (1 connections)
-- [isConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L53) (1 connections)
-- [[isDisarming, setIsDisarming]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L49) (1 connections)
-- [isMissionRunning](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L67) (1 connections)
-- [supportedModes](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L57) (1 connections)
-- [[targetAltitude, setTargetAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx#L50) (1 connections)
+- [InstrumentColumn.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L1) (11 connections)
+- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L25) (1 connections)
+- [altOffset](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L31) (1 connections)
+- [altPercent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L30) (1 connections)
+- [arcCircumference](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L29) (1 connections)
+- [getHeadingCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L9) (1 connections)
+- [heading](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L24) (1 connections)
+- [pitch](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L23) (1 connections)
+- [roll](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L22) (1 connections)
+- [spd](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L26) (1 connections)
+- [spdOffset](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L34) (1 connections)
+- [spdPercent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L33) (1 connections)
 
 ## Relationships
 
@@ -24,12 +23,12 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\FlightControllerCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/FlightControllerCard.tsx)
+- [frontend\src\features\dashboard\instruments\InstrumentColumn.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 24 (89%)
-- INFERRED: 3 (11%)
+- EXTRACTED: 22 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

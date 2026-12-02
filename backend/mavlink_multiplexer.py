@@ -135,7 +135,7 @@ CRC_EXTRA: Dict[int, int] = {
     30: 39,    # ATTITUDE
     33: 104,   # GLOBAL_POSITION_INT
     40: 230,   # MISSION_REQUEST
-    41: 106,   # MISSION_SET_CURRENT
+    41: 28,    # MISSION_SET_CURRENT
     42: 28,    # MISSION_CURRENT
     43: 132,   # MISSION_REQUEST_LIST
     44: 221,   # MISSION_COUNT
@@ -146,6 +146,7 @@ CRC_EXTRA: Dict[int, int] = {
     66: 148,   # REQUEST_DATA_STREAM
     73: 38,    # MISSION_ITEM_INT
     74: 20,    # VFR_HUD
+    75: 158,   # COMMAND_INT
     76: 152,   # COMMAND_LONG
     77: 143,   # COMMAND_ACK
     147: 154,  # BATTERY_STATUS
@@ -930,6 +931,34 @@ class MavlinkMultiplexer:
         crc = calculate_mavlink_crc(header[1:] + payload, CRC_EXTRA.get(76, 0))
         return header + payload + struct.pack('<H', crc)
 
+    def build_command_int_packet(
+        self,
+        command: int,
+        p1: float = 0.0,
+        p2: float = 0.0,
+        p3: float = 0.0,
+        p4: float = 0.0,
+        x_int: int = 0,
+        y_int: int = 0,
+        z: float = 0.0,
+        frame: int = 6,
+        current: int = 0,
+        autocontinue: int = 0
+    ) -> bytes:
+        """Encodes MAVLink v2 COMMAND_INT frame (msg_id 75)."""
+        self.seq = (self.seq + 1) % 256
+        payload = struct.pack(
+            '<ffffiifHBBBBB',
+            float(p1), float(p2), float(p3), float(p4),
+            int(x_int), int(y_int), float(z),
+            int(command),
+            self.target_system, self.target_component,
+            int(frame), int(current), int(autocontinue)
+        )
+        header = struct.pack('<BBBBBBBBBB', 0xFD, len(payload), 0, 0, self.seq, self.system_id, self.component_id, 75 & 0xFF, (75 >> 8) & 0xFF, (75 >> 16) & 0xFF)
+        crc = calculate_mavlink_crc(header[1:] + payload, CRC_EXTRA.get(75, 158))
+        return header + payload + struct.pack('<H', crc)
+
     def execute_command_and_wait_ack(self, command: int, p1=0.0, p2=0.0, p3=0.0, p4=0.0, p5=0.0, p6=0.0, p7=0.0, timeout_s: float = 2.5) -> Tuple[bool, str, int]:
         """
         Submits command to decoupled queue and waits for confirmed MAVLink COMMAND_ACK.
@@ -1122,25 +1151,32 @@ class MavlinkMultiplexer:
         # Live serial upload sequence
         self._mission_ack_event.clear()
         self._mission_req_event.clear()
+        self._last_mission_req_seq = -1
         self._mission_ack_result = -1
 
-        # 1. Clear all previous missions
+        # 1. Clear all previous missions cleanly
         clear_pkt = self.build_mission_clear_all_packet()
         self.send_packet(clear_pkt)
-        time.sleep(0.08)
+        time.sleep(0.12)
+        self._mission_ack_event.clear()
 
         # 2. Send MISSION_COUNT with retry handshake
         count_pkt = self.build_mission_count_packet(len(waypoints))
         req_started = False
-        for attempt in range(4):
+        for attempt in range(5):
+            self._mission_req_event.clear()
             self.send_packet(count_pkt)
-            if self._mission_req_event.wait(timeout=1.2):
+            if self._mission_req_event.wait(timeout=1.4):
                 req_started = True
+                break
+            if self._mission_ack_event.is_set():
                 break
             time.sleep(0.1)
 
         if not req_started:
-            logger.warning("[MAVLINK MUX] Autopilot did not respond to MISSION_COUNT after 4 attempts.")
+            if self._mission_ack_event.is_set() and self._mission_ack_result == 0:
+                return True, "MAV_MISSION_ACCEPTED", 0
+            logger.warning("[MAVLINK MUX] Autopilot did not respond to MISSION_COUNT after 5 attempts.")
             return False, "MISSION_COUNT_TIMEOUT", -1
 
         # 3. Handle item requests by requested sequence (MAVLink Mission Protocol)
@@ -1149,30 +1185,38 @@ class MavlinkMultiplexer:
         loop_start = time.time()
 
         while len(items_sent) < total_wps and (time.time() - loop_start < timeout_s):
+            if self._mission_ack_event.is_set():
+                break
+
             req_seq = getattr(self, "_last_mission_req_seq", 0)
-            if req_seq < total_wps:
+            if 0 <= req_seq < total_wps:
                 wp = waypoints[req_seq]
                 item_pkt = self.build_mission_item_int_packet(
                     seq=req_seq,
-                    command=wp.get("command", 16),
-                    frame=wp.get("frame", 6),
-                    p1=wp.get("param1", 0.0),
-                    p2=wp.get("param2", 1.5),
-                    p3=wp.get("param3", 0.0),
-                    p4=wp.get("param4", 0.0),
-                    lat=wp.get("lat", wp.get("latitude", 0.0)),
-                    lon=wp.get("lon", wp.get("lng", wp.get("longitude", 0.0))),
-                    alt=wp.get("alt", wp.get("altitude_m", 10.0)),
+                    command=int(wp.get("command", 16)),
+                    frame=int(wp.get("frame", 6)),
+                    p1=float(wp.get("param1", 0.0)),
+                    p2=float(wp.get("param2", 1.5)),
+                    p3=float(wp.get("param3", 0.0)),
+                    p4=float(wp.get("param4", 0.0)),
+                    lat=float(wp.get("lat", wp.get("latitude", 0.0))),
+                    lon=float(wp.get("lon", wp.get("lng", wp.get("longitude", 0.0)))),
+                    alt=float(wp.get("alt", wp.get("altitude_m", 10.0))),
                     current=1 if req_seq == 0 else 0,
-                    autocontinue=1
+                    autocontinue=int(wp.get("autocontinue", 1))
                 )
+                # Clear before transmit so rapid Pixhawk replies are never lost
+                self._mission_req_event.clear()
                 self.send_packet(item_pkt)
                 items_sent.add(req_seq)
 
-            self._mission_req_event.clear()
             if len(items_sent) >= total_wps:
                 break
-            self._mission_req_event.wait(timeout=1.5)
+            if self._mission_ack_event.is_set():
+                break
+            if not self._mission_req_event.wait(timeout=1.8):
+                if self._mission_ack_event.is_set():
+                    break
 
         # 4. Await MISSION_ACK
         got_ack = self._mission_ack_event.wait(timeout=2.5)
@@ -1524,6 +1568,110 @@ class MavlinkMultiplexer:
         with self._lock:
             self.telemetry["failsafe_flags"].append("EMERGENCY_RTL_ACTIVATED")
         return self.set_mode_verified("RTL", timeout_s=2.0)
+
+    def command_rtl(self) -> bool:
+        """Alias for CloudSyncService compatibility."""
+        return self.rtl()
+
+    def command_brake(self) -> bool:
+        """Engages ArduCopter BRAKE mode for instant mid-air hover stop."""
+        return self.set_mode("BRAKE")
+
+    def reposition(self, lat: float, lon: float, alt_m: float, speed_mps: float = 2.0) -> bool:
+        """Guided reposition to absolute GPS target at relative AGL altitude."""
+        if abs(lat) < 0.001 or abs(lon) < 0.001:
+            logger.warning(f"[MAVLINK MUX] Ignored reposition to invalid coords ({lat}, {lon})")
+            return False
+        if self.telemetry.get("flight_mode") != "GUIDED":
+            self.set_mode("GUIDED")
+        if self.is_simulation or self._serial_conn is None:
+            with self._lock:
+                self.telemetry["lat"] = float(lat)
+                self.telemetry["lon"] = float(lon)
+                self.telemetry["relative_alt"] = float(alt_m)
+                self.telemetry["altitude_m"] = float(alt_m)
+            return True
+        pkt = self.build_command_int_packet(
+            command=192,  # MAV_CMD_DO_REPOSITION
+            p1=float(speed_mps),
+            p2=1.0,
+            x_int=int(round(lat * 1e7)),
+            y_int=int(round(lon * 1e7)),
+            z=float(alt_m),
+            frame=6  # MAV_FRAME_GLOBAL_RELATIVE_ALT_INT
+        )
+        return self.send_packet(pkt)
+
+    def send_orbit(self, radius_m: float, velocity_mps: float = 2.0, lat: float = 0.0, lon: float = 0.0, alt_m: float = 5.0) -> bool:
+        """Commands circular orbit via MAV_CMD_DO_ORBIT (425)."""
+        t_lat = float(lat) if abs(lat) > 0.001 else float(self.telemetry.get("lat", 0.0))
+        t_lon = float(lon) if abs(lon) > 0.001 else float(self.telemetry.get("lon", 0.0))
+        if abs(t_lat) < 0.001 or abs(t_lon) < 0.001:
+            return False
+        if self.telemetry.get("flight_mode") != "GUIDED":
+            self.set_mode("GUIDED")
+        if self.is_simulation or self._serial_conn is None:
+            return True
+        pkt_int = self.build_command_int_packet(
+            command=425,  # MAV_CMD_DO_ORBIT
+            p1=float(radius_m),
+            p2=float(velocity_mps),
+            p3=1.0,
+            p4=0.0,
+            x_int=int(round(t_lat * 1e7)),
+            y_int=int(round(t_lon * 1e7)),
+            z=float(alt_m),
+            frame=6
+        )
+        self.send_packet(pkt_int)
+        pkt_long = self.build_command_long_packet(
+            425, float(radius_m), float(velocity_mps), 1.0, 0.0, t_lat, t_lon, float(alt_m)
+        )
+        return self.send_packet(pkt_long)
+
+    def change_altitude(self, alt_m: float) -> bool:
+        """Commands relative altitude change via MAV_CMD_DO_CHANGE_ALTITUDE (186)."""
+        clamped = max(1.0, min(120.0, float(alt_m)))
+        if self.is_simulation or self._serial_conn is None:
+            with self._lock:
+                self.telemetry["relative_alt"] = clamped
+                self.telemetry["altitude_m"] = clamped
+            return True
+        pkt = self.build_command_long_packet(186, clamped, 3.0)  # MAV_FRAME_GLOBAL_RELATIVE_ALT
+        return self.send_packet(pkt)
+
+    def set_yaw(self, angle_deg: float, rate_dps: float = 25.0, direction: int = 1, is_relative: int = 0) -> bool:
+        """Commands yaw orientation via MAV_CMD_CONDITION_YAW (115)."""
+        if self.is_simulation or self._serial_conn is None:
+            with self._lock:
+                self.telemetry["heading"] = float(angle_deg) % 360.0
+            return True
+        pkt = self.build_command_long_packet(115, float(angle_deg), float(rate_dps), float(direction), float(is_relative))
+        return self.send_packet(pkt)
+
+    def clear_mission(self) -> bool:
+        """Clears onboard mission waypoints via MISSION_CLEAR_ALL (45)."""
+        with self._lock:
+            self._uploaded_waypoints = []
+            self.telemetry["mission_items_count"] = 0
+            self.telemetry["current_mission_seq"] = 0
+        if self.is_simulation or self._serial_conn is None:
+            return True
+        return self.send_packet(self.build_mission_clear_all_packet())
+
+    def start_mission(self) -> bool:
+        """Starts onboard mission execution: ensures armed, sets WP 1, switches to AUTO, triggers MISSION_START."""
+        if not self.telemetry.get("armed", False):
+            self.set_mode("GUIDED")
+            if not self.arm(force=False):
+                return False
+        self.set_current_mission_item(1)
+        time.sleep(0.08)
+        self.set_mode("AUTO")
+        if self._serial_conn and not self.is_simulation:
+            pkt = self.build_command_long_packet(300, 1.0, 0.0)
+            self.send_packet(pkt)
+        return True
 
     # -------------------------------------------------------------------------
     # Realistic Telemetry Simulator (Active when no physical Pixhawk connected)

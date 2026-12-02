@@ -1,52 +1,35 @@
 # Community 25
 
-> 43 nodes · cohesion 0.06
+> 59 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [MissionHistoryModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L1) (30 connections)
-- [StorageService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L6) (9 connections)
-- [.getMissionLogs()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L7) (6 connections)
-- [handleExportCSV()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L58) (4 connections)
-- [handleExportJSON()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L53) (4 connections)
-- [.exportLogsAsCSV()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L67) (4 connections)
-- [.getNextMissionNumber()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L54) (4 connections)
-- [storageService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L1) (3 connections)
-- [.deleteMissionLog()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L35) (3 connections)
-- [.downloadFile()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L106) (3 connections)
-- [.exportLogsAsJSON()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L62) (3 connections)
-- [.saveMissionLog()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L23) (3 connections)
-- [handleClear()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L63) (2 connections)
-- [handleDeleteIndividual()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L71) (2 connections)
-- [.clearLogs()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts#L48) (2 connections)
-- [allCoords](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L101) (1 connections)
-- [end](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L255) (1 connections)
-- [formatDuration()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L82) (1 connections)
-- [formatTimestamp()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L88) (1 connections)
-- [height](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L134) (1 connections)
-- [home](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L98) (1 connections)
-- [homePt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L147) (1 connections)
-- [lats](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L118) (1 connections)
-- [latSpan](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L126) (1 connections)
-- [lngs](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx#L119) (1 connections)
-- *... and 18 more nodes in this community*
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class StorageService {
-        +storageService.ts()
-        +.getMissionLogs()
-        +.saveMissionLog()
-        +.deleteMissionLog()
-        +.clearLogs()
-        +.getNextMissionNumber()
-        +.exportLogsAsJSON()
-        +.exportLogsAsCSV()
-        +.downloadFile()
-    }
-```
+- [AutonomousMissionControlCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L1) (66 connections)
+- [handleConfigureFlightController()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L528) (2 connections)
+- [[activeDeckTab, setActiveDeckTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L89) (1 connections)
+- [[altitude, setAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L138) (1 connections)
+- [[altitudeError, setAltitudeError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L141) (1 connections)
+- [AUTONOMOUS_10_STEPS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L713) (1 connections)
+- [[autoPatternDecision, setAutoPatternDecision]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L122) (1 connections)
+- [boundaryArea](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L300) (1 connections)
+- [[boundaryConfirmedNotice, setBoundaryConfirmedNotice]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L116) (1 connections)
+- [boundaryPerimeter](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L301) (1 connections)
+- [[boundaryType, setBoundaryType]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L95) (1 connections)
+- [[boundaryValidationError, setBoundaryValidationError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L117) (1 connections)
+- [[circleRadius, setCircleRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L110) (1 connections)
+- [computedMetrics](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L261) (1 connections)
+- [[currentMission, setCurrentMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L226) (1 connections)
+- [currentStep](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L738) (1 connections)
+- [endTime](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L630) (1 connections)
+- [endTs](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L639) (1 connections)
+- [[fcConfigNotice, setFcConfigNotice]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L155) (1 connections)
+- [formatSeconds()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L809) (1 connections)
+- [geofenceStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L794) (1 connections)
+- [isBatteryOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L734) (1 connections)
+- [[isBoundaryConfirmed, setIsBoundaryConfirmed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L113) (1 connections)
+- [isCompassOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L732) (1 connections)
+- [isDroneInsideBoundary](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx#L304) (1 connections)
+- *... and 34 more nodes in this community*
 
 ## Relationships
 
@@ -54,13 +37,12 @@ classDiagram
 
 ## Source Files
 
-- [frontend\src\components\History\MissionHistoryModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/History/MissionHistoryModal.tsx)
-- [frontend\src\services\storageService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/storageService.ts)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\features\dashboard\AutonomousMissionControlCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AutonomousMissionControlCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 92 (84%)
-- INFERRED: 18 (16%)
+- EXTRACTED: 124 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

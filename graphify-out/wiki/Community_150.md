@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [r"""         Processes validated 2-digit QR detection and executes configured m](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L570) (0 connections)
+- [Subscribes to pilot manual override triggers.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L345) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 
 ## Audit Trail
 

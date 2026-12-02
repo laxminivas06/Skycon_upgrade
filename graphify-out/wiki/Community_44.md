@@ -1,54 +1,36 @@
 # Community 44
 
-> 15 nodes · cohesion 0.21
+> 15 nodes · cohesion 0.13
 
 ## Key Concepts
 
-- [WebSerialTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L3) (14 connections)
-- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L39) (4 connections)
-- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L35) (3 connections)
-- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L153) (3 connections)
-- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L182) (3 connections)
-- [.startReader()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L99) (3 connections)
-- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L17) (2 connections)
-- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L122) (2 connections)
-- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L149) (2 connections)
-- [.notifyData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L178) (2 connections)
-- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L157) (2 connections)
-- [WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L1) (1 connections)
-- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L186) (1 connections)
-- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L168) (1 connections)
-- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L173) (1 connections)
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class WebSerialTransport {
-        +WebSerialTransport.ts()
-        +.constructor()
-        +.isAvailable()
-        +.connect()
-        +.startReader()
-        +.disconnect()
-        +.isConnected()
-        +.isReady()
-        +.send()
-        +.subscribeData()
-    }
-```
+- [SKYCON — PHASE 7 FLIGHT READINESS ASSESSMENT REPORT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L1) (14 connections)
+- [1. EXECUTIVE ASSESSMENT & FINAL FLIGHT DETERMINATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L7) (1 connections)
+- [2. MULTI-TIER SAFETY GATE AUDIT RESULTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L37) (1 connections)
+- [3.1 Flight Controller Interface & MAVLink Multiplexer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L51) (1 connections)
+- [3.2 Autonomous Mission Planning & Route Validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L57) (1 connections)
+- [3.3 Computer Vision, iPhone Camera Pipeline & QR Detection](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L63) (1 connections)
+- [3.4 Georeferencing & Real-Time Mission Heatmap](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L71) (1 connections)
+- [3.5 RC Safety Link & Pilot Override Mechanism](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L76) (1 connections)
+- [3.6 Cloud Synchronization & Local-First Resiliency](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L82) (1 connections)
+- [3. SUBSYSTEM-BY-SUBSYSTEM READINESS AUDIT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L49) (1 connections)
+- [4. CONDITIONS & MANDATORY PREREQUISITES BEFORE OUTDOOR FLIGH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L89) (1 connections)
+- [5. FORMAL AUTHORIZATION SUMMARY](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L110) (1 connections)
+- [FINAL DETERMINATION: CONDITIONAL GO (FLIGHT READY WITH BENCH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L18) (1 connections)
+- [Formal Multi-Tier Safety Audit, Gate Evaluation & Flight Aut](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L3) (1 connections)
+- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L2) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 45]] (28 shared connections)
 
 ## Source Files
 
-- [frontend\src\services\transports\WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts)
+- [docs\reports\PHASE_7_FLIGHT_READINESS_ASSESSMENT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md)
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
+- EXTRACTED: 28 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

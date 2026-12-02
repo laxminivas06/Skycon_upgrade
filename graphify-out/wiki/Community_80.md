@@ -1,14 +1,13 @@
 # Community 80
 
-> 5 nodes · cohesion 0.40
+> 4 nodes · cohesion 0.50
 
 ## Key Concepts
 
-- [LoiterTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L1) (4 connections)
-- [isExecuting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L33) (1 connections)
-- [[isModalOpen, setIsModalOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L20) (1 connections)
-- [[testState, setTestState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L21) (1 connections)
-- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx#L27) (1 connections)
+- [CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L1) (3 connections)
+- [CanvasArtificialHorizonHUD()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L66) (1 connections)
+- [K_PITCH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L63) (1 connections)
+- [WATCHDOG_TIMEOUT_MS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L64) (1 connections)
 
 ## Relationships
 
@@ -16,11 +15,11 @@
 
 ## Source Files
 
-- [frontend\src\components\Mission\LoiterTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionCard.tsx)
+- [frontend\src\components\GroundStation\CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

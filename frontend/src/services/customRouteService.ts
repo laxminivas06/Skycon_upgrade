@@ -590,10 +590,19 @@ class CustomRouteService {
     eventLogService.addEvent('Custom route execution started — tracking waypoints autonomously', 'info');
     audioService.playBeep(880, 120);
 
-    // Initial fly command
-    const targetWp = this.currentMission.waypoints[this.currentWpIndex];
-    if (targetWp) {
-      await mavlinkService.flyToPosition(targetWp.lat, targetWp.lng, targetWp.altitude, targetWp.speed);
+    // If mission is already uploaded to Pixhawk EEPROM, engage AUTO mode cleanly
+    if (this.currentMission.isUploaded) {
+      await mavlinkService.setCurrentMissionItem(1);
+      const autoOk = await mavlinkService.setFlightMode('AUTO');
+      if (autoOk) {
+        eventLogService.addEvent('Uploaded custom route engaged in AUTO flight mode ✓', 'success');
+      }
+    } else {
+      // Initial fly command in GUIDED fallback
+      const targetWp = this.currentMission.waypoints[this.currentWpIndex];
+      if (targetWp) {
+        await mavlinkService.flyToPosition(targetWp.lat, targetWp.lng, targetWp.altitude, targetWp.speed);
+      }
     }
 
     this.startWaypointNavigationLoop();

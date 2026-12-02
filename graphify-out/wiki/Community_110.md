@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Converts local metric offset (dx=East, dy=North) to GPS coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L105) (0 connections)
+- [Resets the mission state machine to IDLE for testing or new sorties.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L273) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\spiral_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
 
 ## Audit Trail
 

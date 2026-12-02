@@ -1,12 +1,11 @@
 # Community 89
 
-> 3 nodes · cohesion 0.67
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [ReturnBehaviorCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L1) (2 connections)
-- [isSelected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L90) (1 connections)
-- [options](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L32) (1 connections)
+- [UsbPowerSagAlert.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/UsbPowerSagAlert.tsx#L1) (1 connections)
+- [UsbPowerSagAlert()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/UsbPowerSagAlert.tsx#L28) (1 connections)
 
 ## Relationships
 
@@ -14,11 +13,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\ReturnBehaviorCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx)
+- [frontend\src\components\common\UsbPowerSagAlert.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/UsbPowerSagAlert.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

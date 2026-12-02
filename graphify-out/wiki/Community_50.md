@@ -1,21 +1,39 @@
 # Community 50
 
-> 12 nodes · cohesion 0.17
+> 12 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- [InstrumentColumn.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L1) (11 connections)
-- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L25) (1 connections)
-- [altOffset](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L31) (1 connections)
-- [altPercent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L30) (1 connections)
-- [arcCircumference](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L29) (1 connections)
-- [getHeadingCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L9) (1 connections)
-- [heading](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L24) (1 connections)
-- [pitch](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L23) (1 connections)
-- [roll](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L22) (1 connections)
-- [spd](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L26) (1 connections)
-- [spdOffset](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L34) (1 connections)
-- [spdPercent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L33) (1 connections)
+- [SimulatorTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L3) (11 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L60) (3 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L24) (2 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L38) (2 connections)
+- [SimulatorTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L1) (1 connections)
+- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L64) (1 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L12) (1 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L16) (1 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L20) (1 connections)
+- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L46) (1 connections)
+- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L50) (1 connections)
+- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L55) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class SimulatorTransport {
+        +SimulatorTransport.ts()
+        +.isAvailable()
+        +.isConnected()
+        +.isReady()
+        +.connect()
+        +.disconnect()
+        +.send()
+        +.subscribeData()
+        +.subscribeState()
+        +.notifyState()
+    }
+```
 
 ## Relationships
 
@@ -23,11 +41,11 @@
 
 ## Source Files
 
-- [frontend\src\features\dashboard\instruments\InstrumentColumn.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx)
+- [frontend\src\services\transports\SimulatorTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

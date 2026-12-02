@@ -1,26 +1,24 @@
 # Community 83
 
-> 5 nodes · cohesion 0.40
+> 3 nodes · cohesion 0.67
 
 ## Key Concepts
 
-- [SAE INDIA MAVLink Relay Server (Backend)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L1) (4 connections)
-- [Deployment on Render](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L11) (1 connections)
-- [Endpoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L35) (1 connections)
-- [Method 1: Render Blueprint (Recommended)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L13) (1 connections)
-- [Method 2: Manual Web Service](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L19) (1 connections)
+- [DisarmSafetyConfirmModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L1) (2 connections)
+- [altitudeDisplay](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L29) (1 connections)
+- [[overrideAcknowledged, setOverrideAcknowledged]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L25) (1 connections)
 
 ## Relationships
 
-- [[Community 86]] (8 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [backend\README.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md)
+- [frontend\src\components\common\DisarmSafetyConfirmModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

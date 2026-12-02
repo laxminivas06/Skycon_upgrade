@@ -1,35 +1,35 @@
 # Community 29
 
-> 28 nodes · cohesion 0.08
+> 30 nodes · cohesion 0.07
 
 ## Key Concepts
 
-- [MissionMapDrawer.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L1) (28 connections)
-- [calculateAreaSquareMeters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L143) (3 connections)
-- [generatePreset()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L97) (3 connections)
-- [metersToLatLng()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L41) (3 connections)
-- [handlePointerDown()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L373) (2 connections)
-- [handlePointerMove()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L402) (2 connections)
-- [handleSave()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L432) (2 connections)
-- [animId](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L170) (1 connections)
-- [areaM2](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L445) (1 connections)
-- [boundaryMeters](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L160) (1 connections)
-- [[boundaryType, setBoundaryType]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L82) (1 connections)
-- [canvas](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L165) (1 connections)
-- [canvasRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L81) (1 connections)
-- [[circleRadius, setCircleRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L84) (1 connections)
-- [[coordinates, setCoordinates]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L83) (1 connections)
-- [ctx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L167) (1 connections)
-- [[dragStart, setDragStart]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L89) (1 connections)
-- [droneMeters](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L156) (1 connections)
-- [handlePointerUp()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L427) (1 connections)
-- [[isDragging, setIsDragging]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L88) (1 connections)
-- [isDroneInsideArea](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L161) (1 connections)
-- [isPointInPolygon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L62) (1 connections)
-- [latLngToMeters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L52) (1 connections)
-- [[mapMode, setMapMode]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L90) (1 connections)
-- [[mapOffset, setMapOffset]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L87) (1 connections)
-- *... and 3 more nodes in this community*
+- [PreArmDropdownCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L1) (29 connections)
+- [activeMode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L92) (1 connections)
+- [armableStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L99) (1 connections)
+- [batt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L82) (1 connections)
+- [battStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L83) (1 connections)
+- [cloudSyncStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L89) (1 connections)
+- [ekfStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L79) (1 connections)
+- [failureReason](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L97) (1 connections)
+- [gpsFixStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L68) (1 connections)
+- [gpsSatStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L72) (1 connections)
+- [hasFailures](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L182) (1 connections)
+- [hasHeartbeat](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L57) (1 connections)
+- [hasSomeGps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L67) (1 connections)
+- [hasWaiting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L183) (1 connections)
+- [heartbeatStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L62) (1 connections)
+- [homeStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L75) (1 connections)
+- [is3DFix](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L66) (1 connections)
+- [isArmable](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L98) (1 connections)
+- [isEkfOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L78) (1 connections)
+- [[isExpanded, setIsExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L54) (1 connections)
+- [isOverallReady](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L184) (1 connections)
+- [isPixhawkConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L58) (1 connections)
+- [items](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L101) (1 connections)
+- [modeStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L94) (1 connections)
+- [passedCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L186) (1 connections)
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
@@ -37,12 +37,12 @@
 
 ## Source Files
 
-- [frontend\src\components\Mission\MissionMapDrawer.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx)
+- [frontend\src\components\GroundStation\PreArmDropdownCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 61 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 58 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

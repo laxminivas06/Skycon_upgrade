@@ -9,191 +9,194 @@ sequenceDiagram
     participant P0 as now
     participant P1 as .logDiagnostic()
     participant P2 as .setFlightMode()
-    participant P3 as .notifyConnection()
-    participant P4 as .sendArmCommand()
-    participant P5 as .notifyTelemetry()
-    participant P6 as .addStatusMessage()
-    participant P7 as fetchWithFallback()
+    participant P3 as fetchWithFallback()
+    participant P4 as .notifyConnection()
+    participant P5 as .sendArmCommand()
+    participant P6 as .notifyTelemetry()
+    participant P7 as .addStatusMessage()
     participant P8 as .commandTakeoff()
-    participant P9 as .executeMission()
+    participant P9 as .flyToPosition()
     participant P10 as .startGroundStationMission()
     participant P11 as .executeMission()
-    participant P12 as .flyToPosition()
-    participant P13 as confirmArmAndLaunch()
-    participant P14 as handlePatternClick()
-    participant P15 as .abort()
-    participant P16 as .isDirectByteTransportOpen()
-    participant P17 as .isTransportConnected()
-    participant P18 as .commandHold()
-    participant P19 as .sendSetModeMessage()
-    participant P20 as .commandVerticalAltitude()
-    participant P21 as .commandLand()
-    participant P22 as .configureFlightControllerSearchArea()
-    participant P23 as .executeCommandLong()
-    participant P24 as .commandOrbit()
-    participant P25 as .commandStartMission()
-    participant P26 as .commandStartSearch()
-    participant P27 as .abort()
-    participant P28 as .commandFlightModeSafely()
-    participant P29 as .executeBreachAction()
-    participant P30 as handleStartAutonomousMission()
-    participant P31 as handleResetMission()
-    participant P32 as .stopExecution()
-    participant P33 as .enterLoiterHold()
-    participant P34 as .emergencyAbort()
-    participant P35 as handleLoiter()
-    participant P36 as handleLand()
-    participant P37 as encodePx4FlightMode()
-    participant P38 as handleModeChange()
-    participant P39 as .handleParsedMavlinkMessage()
-    participant P40 as .sendDisarmCommand()
-    participant P41 as .commandRTL()
-    participant P42 as .handleUsbHostStateChange()
-    participant P43 as .uploadMissionWaypoints()
-    participant P44 as .cleanupMavlinkConnection()
-    participant P45 as .switchToSimulationMode()
-    participant P46 as .checkHeartbeatWatchdog()
-    participant P47 as .sendMavlinkCommandInt()
-    participant P48 as .processIncomingSerialBytes()
-    participant P49 as .rawSendCommandLong()
-    participant P50 as .requestMavlinkDataStreams()
-    participant P51 as .setHomePoint()
-    participant P52 as .connectHardware()
-    participant P53 as .sendRequestDataStream()
-    participant P54 as .setCurrentMissionItem()
-    participant P55 as .sendMissionItemInt()
-    participant P56 as .sendMissionRequestInt()
-    participant P57 as .sendMissionAck()
-    participant P58 as .sendStatusText()
-    participant P59 as .uploadFencePolygon()
-    participant P60 as .toggleRCOverride()
-    participant P61 as .sendMissionItem()
-    participant P62 as .sendMissionRequestList()
-    participant P63 as .clearHomePoint()
-    participant P64 as .constructor()
-    participant P65 as .calibrateGroundAltitude()
-    participant P66 as .setWifiSsid()
-    participant P67 as .resetWifi()
-    participant P68 as .setTransport()
-    participant P69 as .sendConditionYaw()
-    participant P70 as .sendFenceEnable()
-    participant P71 as .clearMissionWaypoints()
-    participant P72 as .scanUsbDevices()
-    participant P73 as .requestUsbPermission()
-    participant P74 as .save()
-    participant P75 as .get_status()
-    participant P76 as .log_event()
-    participant P77 as .handleRawDetectionEvent()
-    participant P78 as .start()
-    participant P79 as .transitionTo()
-    participant P80 as .probe_network()
-    participant P81 as .rebuildMission()
-    participant P82 as .getConnectionState()
-    participant P83 as .triggerEmergencyRTL()
-    participant P84 as .save_georeferenced_detection()
-    participant P85 as .processFrame()
-    participant P86 as .generate_full_audit()
-    participant P87 as .addEvent()
-    participant P88 as .switchToAutonomousControl()
-    participant P89 as qr_submit()
-    participant P90 as .setCircleRadius()
-    participant P91 as .finalizeMission()
-    participant P92 as .scanLiveFrameEdgeToEdge()
-    participant P93 as .captureAndAnalyzePhoto()
-    participant P94 as .configure_hotspot_profile()
-    participant P95 as ingest_phone_frame()
-    participant P96 as .handleSuccessfulDecode()
-    participant P97 as .validateMission()
-    participant P98 as .recordDetection()
-    participant P99 as .triggerSimulatedDetection()
-    participant P100 as .reportDecodedQR()
-    participant P101 as handleConfirmBoundary()
-    participant P102 as .handleIncomingPayload()
-    participant P103 as .evaluateBreach()
-    participant P104 as .handleRevisitVerificationComplete()
-    participant P105 as .pushAlert()
-    participant P106 as ._build_sync_payload()
-    participant P107 as .save_payload()
-    participant P108 as .startPublishing()
-    participant P109 as .uploadItem()
-    participant P110 as .generateCircleMission()
-    participant P111 as .generateAutonomousSearchMission()
-    participant P112 as .ingestCompanionTelemetry()
-    participant P113 as .logEvent()
-    participant P114 as decodeQRFromImageData()
-    participant P115 as .export_report_to_disk()
-    participant P116 as handleDeleteWaypoint()
-    participant P117 as .handleCandidateIdentified()
-    participant P118 as .startCircularOrbit()
-    participant P119 as .startSubscribing()
-    participant P120 as .generateConcentricCircleMission()
-    participant P121 as .generatePolygonGridMission()
-    participant P122 as .runGuidedWaypointSequencer()
-    participant P123 as .onFcMotorsStartedConfirmed()
-    participant P124 as .requestRTL()
-    participant P125 as .sendQRToRunner()
-    participant P126 as .captureAreaSnapshot()
-    participant P127 as .handlePotentialTargetDetected()
-    participant P128 as missions_collection()
-    participant P129 as flask_receive_cloud_telemetry()
-    participant P130 as handleSelectPattern()
-    participant P131 as .generateWaypointMission()
-    participant P132 as .restorePersistentState()
-    participant P133 as .getProgress()
-    participant P134 as .performPreflightCheck()
-    participant P135 as .sendAckToDrone()
-    participant P136 as .handleInspectionQRNotFound()
-    participant P137 as flask_receive_cloud_events()
-    participant P138 as .log_mission_event()
-    participant P139 as pollLatestDetection()
-    participant P140 as getCenterPoint()
-    participant P141 as handleSaveKml()
-    participant P142 as .login()
-    participant P143 as .returnToCenterTakeoffPoint()
-    participant P144 as .stopPublishing()
-    participant P145 as .enqueueAndUpload()
-    participant P146 as .evaluateTelemetry()
-    participant P147 as .generatePathMission()
-    participant P148 as .evaluatePreArmSafety()
-    participant P149 as .connectDrone()
-    participant P150 as .handleIncomingMessage()
-    participant P151 as .connect()
-    participant P152 as .test_09_offline_spooling_and_deduplication()
-    participant P153 as .test_12_laptop_accesses_gcs_from_different_network()
-    participant P154 as receive_cloud_telemetry()
-    participant P155 as receive_cloud_events()
-    participant P156 as handleDedicatedArmClick()
-    participant P157 as handleDedicatedDisarmClick()
-    participant P158 as handleExportJSON()
-    participant P159 as handleExportCSV()
-    participant P160 as .computeBoxMetrics()
-    participant P161 as .captureAndSendSingleFrame()
-    participant P162 as .handleWebRTCSignal()
-    participant P163 as .checkSubscriberLiveness()
-    participant P164 as .getMetrics()
-    participant P165 as .initDefaultLogs()
-    participant P166 as .evaluateConnection()
-    participant P167 as .startHeartbeatWaitTimeout()
-    participant P168 as .updateLuminanceForAutoTorch()
-    participant P169 as .isDuplicateDetection()
-    participant P170 as .handleHeatmapUpdate()
-    participant P171 as .startPathFollowingLoop()
-    participant P172 as .handleQRConfirmed()
-    participant P173 as handleArm()
-    participant P174 as handleDisarm()
-    participant P175 as useDashboardTelemetry()
-    participant P176 as .switchRole()
-    participant P177 as .getEmptyDetection()
-    participant P178 as .exportReportCSV()
-    participant P179 as .notifyTakeoffInitiated()
-    participant P180 as .emitPacket()
-    participant P181 as updateHeatmap()
-    participant P182 as loop()
-    participant P183 as .exportReportJSON()
-    participant P184 as .constructor()
-    participant P185 as .createAck()
-    participant P186 as .generateTargetInspectionWaypoint()
-    participant P187 as .generateResumeWaypoint()
+    participant P12 as .executeMission()
+    participant P13 as .isDirectByteTransportOpen()
+    participant P14 as confirmArmAndLaunch()
+    participant P15 as handlePatternClick()
+    participant P16 as .abort()
+    participant P17 as .commandVerticalAltitude()
+    participant P18 as .isTransportConnected()
+    participant P19 as .commandHold()
+    participant P20 as .sendSetModeMessage()
+    participant P21 as .commandOrbit()
+    participant P22 as .commandStartMission()
+    participant P23 as .commandLand()
+    participant P24 as .startCircularOrbit()
+    participant P25 as .startExecution()
+    participant P26 as .configureFlightControllerSearchArea()
+    participant P27 as .executeCommandLong()
+    participant P28 as .commandStartSearch()
+    participant P29 as .abort()
+    participant P30 as .commandFlightModeSafely()
+    participant P31 as .executeBreachAction()
+    participant P32 as handleStartAutonomousMission()
+    participant P33 as handleResetMission()
+    participant P34 as handleEmergencyLand()
+    participant P35 as handleCommandBrake()
+    participant P36 as .stopExecution()
+    participant P37 as .enterLoiterHold()
+    participant P38 as .emergencyAbort()
+    participant P39 as handleLoiter()
+    participant P40 as handleLand()
+    participant P41 as encodePx4FlightMode()
+    participant P42 as handleModeChange()
+    participant P43 as .handleParsedMavlinkMessage()
+    participant P44 as .commandRTL()
+    participant P45 as .sendDisarmCommand()
+    participant P46 as .handleUsbHostStateChange()
+    participant P47 as .uploadMissionWaypoints()
+    participant P48 as .setCurrentMissionItem()
+    participant P49 as .cleanupMavlinkConnection()
+    participant P50 as .switchToSimulationMode()
+    participant P51 as .checkHeartbeatWatchdog()
+    participant P52 as .sendMavlinkCommandInt()
+    participant P53 as .processIncomingSerialBytes()
+    participant P54 as .rawSendCommandLong()
+    participant P55 as .requestMavlinkDataStreams()
+    participant P56 as .setHomePoint()
+    participant P57 as .connectHardware()
+    participant P58 as .sendRequestDataStream()
+    participant P59 as .sendMissionItemInt()
+    participant P60 as .sendMissionRequestInt()
+    participant P61 as .sendMissionAck()
+    participant P62 as .sendStatusText()
+    participant P63 as .sendConditionYaw()
+    participant P64 as .uploadFencePolygon()
+    participant P65 as .toggleRCOverride()
+    participant P66 as .clearMissionWaypoints()
+    participant P67 as .sendMissionItem()
+    participant P68 as .sendMissionRequestList()
+    participant P69 as .clearHomePoint()
+    participant P70 as .constructor()
+    participant P71 as .calibrateGroundAltitude()
+    participant P72 as .setWifiSsid()
+    participant P73 as .resetWifi()
+    participant P74 as .setTransport()
+    participant P75 as .sendFenceEnable()
+    participant P76 as .scanUsbDevices()
+    participant P77 as .requestUsbPermission()
+    participant P78 as .save()
+    participant P79 as .get_status()
+    participant P80 as .log_event()
+    participant P81 as .handleRawDetectionEvent()
+    participant P82 as .start()
+    participant P83 as .transitionTo()
+    participant P84 as .probe_network()
+    participant P85 as .rebuildMission()
+    participant P86 as .getConnectionState()
+    participant P87 as .triggerEmergencyRTL()
+    participant P88 as .save_georeferenced_detection()
+    participant P89 as .processFrame()
+    participant P90 as .generate_full_audit()
+    participant P91 as .addEvent()
+    participant P92 as .switchToAutonomousControl()
+    participant P93 as qr_submit()
+    participant P94 as .setCircleRadius()
+    participant P95 as .finalizeMission()
+    participant P96 as .scanLiveFrameEdgeToEdge()
+    participant P97 as .captureAndAnalyzePhoto()
+    participant P98 as handleConfirmBoundary()
+    participant P99 as .configure_hotspot_profile()
+    participant P100 as ingest_phone_frame()
+    participant P101 as .handleSuccessfulDecode()
+    participant P102 as .validateMission()
+    participant P103 as .recordDetection()
+    participant P104 as .triggerSimulatedDetection()
+    participant P105 as .reportDecodedQR()
+    participant P106 as .handleIncomingPayload()
+    participant P107 as .evaluateBreach()
+    participant P108 as .handleRevisitVerificationComplete()
+    participant P109 as .pushAlert()
+    participant P110 as ._build_sync_payload()
+    participant P111 as .save_payload()
+    participant P112 as .startPublishing()
+    participant P113 as .uploadItem()
+    participant P114 as .generateCircleMission()
+    participant P115 as .generateAutonomousSearchMission()
+    participant P116 as .ingestCompanionTelemetry()
+    participant P117 as .logEvent()
+    participant P118 as decodeQRFromImageData()
+    participant P119 as .export_report_to_disk()
+    participant P120 as flask_receive_cloud_telemetry()
+    participant P121 as handleDeleteWaypoint()
+    participant P122 as .handleCandidateIdentified()
+    participant P123 as .startSubscribing()
+    participant P124 as .generateConcentricCircleMission()
+    participant P125 as .generatePolygonGridMission()
+    participant P126 as .runGuidedWaypointSequencer()
+    participant P127 as .onFcMotorsStartedConfirmed()
+    participant P128 as .requestRTL()
+    participant P129 as .sendQRToRunner()
+    participant P130 as .captureAreaSnapshot()
+    participant P131 as .handlePotentialTargetDetected()
+    participant P132 as missions_collection()
+    participant P133 as .generateWaypointMission()
+    participant P134 as .restorePersistentState()
+    participant P135 as .getProgress()
+    participant P136 as .performPreflightCheck()
+    participant P137 as .sendAckToDrone()
+    participant P138 as .handleInspectionQRNotFound()
+    participant P139 as flask_receive_cloud_events()
+    participant P140 as .log_mission_event()
+    participant P141 as pollLatestDetection()
+    participant P142 as getCenterPoint()
+    participant P143 as handleSaveKml()
+    participant P144 as .login()
+    participant P145 as .returnToCenterTakeoffPoint()
+    participant P146 as .stopPublishing()
+    participant P147 as .enqueueAndUpload()
+    participant P148 as .evaluateTelemetry()
+    participant P149 as .generatePathMission()
+    participant P150 as .evaluatePreArmSafety()
+    participant P151 as .connectDrone()
+    participant P152 as .handleIncomingMessage()
+    participant P153 as .connect()
+    participant P154 as .test_09_offline_spooling_and_deduplication()
+    participant P155 as .test_12_laptop_accesses_gcs_from_different_network()
+    participant P156 as receive_cloud_telemetry()
+    participant P157 as receive_cloud_events()
+    participant P158 as handleDedicatedArmClick()
+    participant P159 as handleDedicatedDisarmClick()
+    participant P160 as handleExportJSON()
+    participant P161 as handleExportCSV()
+    participant P162 as .computeBoxMetrics()
+    participant P163 as .captureAndSendSingleFrame()
+    participant P164 as .handleWebRTCSignal()
+    participant P165 as .checkSubscriberLiveness()
+    participant P166 as .getMetrics()
+    participant P167 as .initDefaultLogs()
+    participant P168 as .evaluateConnection()
+    participant P169 as .startHeartbeatWaitTimeout()
+    participant P170 as .updateLuminanceForAutoTorch()
+    participant P171 as .isDuplicateDetection()
+    participant P172 as .handleHeatmapUpdate()
+    participant P173 as .startPathFollowingLoop()
+    participant P174 as .handleQRConfirmed()
+    participant P175 as handleArm()
+    participant P176 as handleDisarm()
+    participant P177 as useDashboardTelemetry()
+    participant P178 as .switchRole()
+    participant P179 as .getEmptyDetection()
+    participant P180 as .exportReportCSV()
+    participant P181 as .notifyTakeoffInitiated()
+    participant P182 as .emitPacket()
+    participant P183 as updateHeatmap()
+    participant P184 as loop()
+    participant P185 as checkTimer()
+    participant P186 as .exportReportJSON()
+    participant P187 as .constructor()
+    participant P188 as .createAck()
+    participant P189 as .generateTargetInspectionWaypoint()
+    participant P190 as .generateResumeWaypoint()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -276,50 +279,48 @@ sequenceDiagram
     P37-->>- P2: return
     P2->>+ P38: calls
     P38-->>- P2: return
-    P1->>+ P3: calls
-    P3-->>- P1: return
+    P2->>+ P39: calls
+    P39-->>- P2: return
+    P2->>+ P40: calls
+    P40-->>- P2: return
+    P2->>+ P41: calls
+    P41-->>- P2: return
+    P2->>+ P42: calls
+    P42-->>- P2: return
     P1->>+ P4: calls
     P4-->>- P1: return
-    P1->>+ P39: calls
-    P39-->>- P1: return
-    P1->>+ P40: calls
-    P40-->>- P1: return
-    P1->>+ P41: calls
-    P41-->>- P1: return
-    P1->>+ P8: calls
-    P8-->>- P1: return
-    P1->>+ P42: calls
-    P42-->>- P1: return
+    P1->>+ P5: calls
+    P5-->>- P1: return
     P1->>+ P43: calls
     P43-->>- P1: return
     P1->>+ P44: calls
     P44-->>- P1: return
-    P1->>+ P18: calls
-    P18-->>- P1: return
     P1->>+ P45: calls
     P45-->>- P1: return
+    P1->>+ P8: calls
+    P8-->>- P1: return
     P1->>+ P46: calls
     P46-->>- P1: return
-    P1->>+ P19: calls
-    P19-->>- P1: return
-    P1->>+ P20: calls
-    P20-->>- P1: return
     P1->>+ P47: calls
     P47-->>- P1: return
+    P1->>+ P17: calls
+    P17-->>- P1: return
     P1->>+ P48: calls
     P48-->>- P1: return
     P1->>+ P49: calls
     P49-->>- P1: return
+    P1->>+ P19: calls
+    P19-->>- P1: return
     P1->>+ P50: calls
     P50-->>- P1: return
-    P1->>+ P24: calls
-    P24-->>- P1: return
-    P1->>+ P25: calls
-    P25-->>- P1: return
-    P1->>+ P26: calls
-    P26-->>- P1: return
     P1->>+ P51: calls
     P51-->>- P1: return
+    P1->>+ P20: calls
+    P20-->>- P1: return
+    P1->>+ P21: calls
+    P21-->>- P1: return
+    P1->>+ P22: calls
+    P22-->>- P1: return
     P1->>+ P52: calls
     P52-->>- P1: return
     P1->>+ P53: calls
@@ -328,6 +329,8 @@ sequenceDiagram
     P54-->>- P1: return
     P1->>+ P55: calls
     P55-->>- P1: return
+    P1->>+ P28: calls
+    P28-->>- P1: return
     P1->>+ P56: calls
     P56-->>- P1: return
     P1->>+ P57: calls
@@ -364,66 +367,64 @@ sequenceDiagram
     P72-->>- P1: return
     P1->>+ P73: calls
     P73-->>- P1: return
-    P0->>+ P74: calls
-    P74-->>- P0: return
-    P0->>+ P2: calls
-    P2-->>- P0: return
-    P0->>+ P75: calls
-    P75-->>- P0: return
-    P0->>+ P76: calls
-    P76-->>- P0: return
-    P0->>+ P4: calls
-    P4-->>- P0: return
-    P0->>+ P6: calls
-    P6-->>- P0: return
-    P0->>+ P77: calls
-    P77-->>- P0: return
-    P0->>+ P7: calls
-    P7-->>- P0: return
+    P1->>+ P74: calls
+    P74-->>- P1: return
+    P1->>+ P75: calls
+    P75-->>- P1: return
+    P1->>+ P76: calls
+    P76-->>- P1: return
+    P1->>+ P77: calls
+    P77-->>- P1: return
     P0->>+ P78: calls
     P78-->>- P0: return
-    P0->>+ P39: calls
-    P39-->>- P0: return
+    P0->>+ P2: calls
+    P2-->>- P0: return
     P0->>+ P79: calls
     P79-->>- P0: return
-    P0->>+ P40: calls
-    P40-->>- P0: return
-    P0->>+ P41: calls
-    P41-->>- P0: return
-    P0->>+ P9: calls
-    P9-->>- P0: return
-    P0->>+ P10: calls
-    P10-->>- P0: return
-    P0->>+ P11: calls
-    P11-->>- P0: return
+    P0->>+ P3: calls
+    P3-->>- P0: return
     P0->>+ P80: calls
     P80-->>- P0: return
+    P0->>+ P5: calls
+    P5-->>- P0: return
+    P0->>+ P7: calls
+    P7-->>- P0: return
     P0->>+ P81: calls
     P81-->>- P0: return
     P0->>+ P82: calls
     P82-->>- P0: return
-    P0->>+ P83: calls
-    P83-->>- P0: return
-    P0->>+ P84: calls
-    P84-->>- P0: return
-    P0->>+ P13: calls
-    P13-->>- P0: return
     P0->>+ P43: calls
     P43-->>- P0: return
+    P0->>+ P44: calls
+    P44-->>- P0: return
+    P0->>+ P83: calls
+    P83-->>- P0: return
+    P0->>+ P45: calls
+    P45-->>- P0: return
+    P0->>+ P10: calls
+    P10-->>- P0: return
+    P0->>+ P11: calls
+    P11-->>- P0: return
+    P0->>+ P12: calls
+    P12-->>- P0: return
+    P0->>+ P84: calls
+    P84-->>- P0: return
     P0->>+ P85: calls
     P85-->>- P0: return
     P0->>+ P86: calls
     P86-->>- P0: return
+    P0->>+ P47: calls
+    P47-->>- P0: return
     P0->>+ P87: calls
     P87-->>- P0: return
     P0->>+ P88: calls
     P88-->>- P0: return
+    P0->>+ P14: calls
+    P14-->>- P0: return
     P0->>+ P89: calls
     P89-->>- P0: return
     P0->>+ P90: calls
     P90-->>- P0: return
-    P0->>+ P45: calls
-    P45-->>- P0: return
     P0->>+ P91: calls
     P91-->>- P0: return
     P0->>+ P92: calls
@@ -432,12 +433,12 @@ sequenceDiagram
     P93-->>- P0: return
     P0->>+ P94: calls
     P94-->>- P0: return
+    P0->>+ P50: calls
+    P50-->>- P0: return
     P0->>+ P95: calls
     P95-->>- P0: return
     P0->>+ P96: calls
     P96-->>- P0: return
-    P0->>+ P46: calls
-    P46-->>- P0: return
     P0->>+ P97: calls
     P97-->>- P0: return
     P0->>+ P98: calls
@@ -448,22 +449,26 @@ sequenceDiagram
     P100-->>- P0: return
     P0->>+ P101: calls
     P101-->>- P0: return
+    P0->>+ P51: calls
+    P51-->>- P0: return
     P0->>+ P102: calls
     P102-->>- P0: return
     P0->>+ P103: calls
     P103-->>- P0: return
-    P0->>+ P48: calls
-    P48-->>- P0: return
-    P0->>+ P49: calls
-    P49-->>- P0: return
     P0->>+ P104: calls
     P104-->>- P0: return
     P0->>+ P105: calls
     P105-->>- P0: return
+    P0->>+ P24: calls
+    P24-->>- P0: return
     P0->>+ P106: calls
     P106-->>- P0: return
     P0->>+ P107: calls
     P107-->>- P0: return
+    P0->>+ P53: calls
+    P53-->>- P0: return
+    P0->>+ P54: calls
+    P54-->>- P0: return
     P0->>+ P108: calls
     P108-->>- P0: return
     P0->>+ P109: calls
@@ -474,12 +479,6 @@ sequenceDiagram
     P111-->>- P0: return
     P0->>+ P112: calls
     P112-->>- P0: return
-    P0->>+ P50: calls
-    P50-->>- P0: return
-    P0->>+ P23: calls
-    P23-->>- P0: return
-    P0->>+ P28: calls
-    P28-->>- P0: return
     P0->>+ P113: calls
     P113-->>- P0: return
     P0->>+ P114: calls
@@ -488,30 +487,36 @@ sequenceDiagram
     P115-->>- P0: return
     P0->>+ P116: calls
     P116-->>- P0: return
+    P0->>+ P55: calls
+    P55-->>- P0: return
+    P0->>+ P27: calls
+    P27-->>- P0: return
+    P0->>+ P30: calls
+    P30-->>- P0: return
     P0->>+ P117: calls
     P117-->>- P0: return
     P0->>+ P118: calls
     P118-->>- P0: return
     P0->>+ P119: calls
     P119-->>- P0: return
-    P0->>+ P29: calls
-    P29-->>- P0: return
     P0->>+ P120: calls
     P120-->>- P0: return
     P0->>+ P121: calls
     P121-->>- P0: return
     P0->>+ P122: calls
     P122-->>- P0: return
-    P0->>+ P51: calls
-    P51-->>- P0: return
     P0->>+ P123: calls
     P123-->>- P0: return
+    P0->>+ P31: calls
+    P31-->>- P0: return
     P0->>+ P124: calls
     P124-->>- P0: return
     P0->>+ P125: calls
     P125-->>- P0: return
     P0->>+ P126: calls
     P126-->>- P0: return
+    P0->>+ P56: calls
+    P56-->>- P0: return
     P0->>+ P127: calls
     P127-->>- P0: return
     P0->>+ P128: calls
@@ -634,6 +639,12 @@ sequenceDiagram
     P186-->>- P0: return
     P0->>+ P187: calls
     P187-->>- P0: return
+    P0->>+ P188: calls
+    P188-->>- P0: return
+    P0->>+ P189: calls
+    P189-->>- P0: return
+    P0->>+ P190: calls
+    P190-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -643,18 +654,18 @@ sequenceDiagram
 - [[.save()]] `INFERRED`
 - [[.setFlightMode()]] `INFERRED`
 - [[.get_status()]] `INFERRED`
+- [[fetchWithFallback()]] `INFERRED`
 - [[.log_event()]] `INFERRED`
 - [[.sendArmCommand()]] `INFERRED`
 - [[.addStatusMessage()]] `INFERRED`
 - [[.handleRawDetectionEvent()]] `INFERRED`
-- [[fetchWithFallback()]] `INFERRED`
 - [[.start()]] `INFERRED`
 - [[.handleParsedMavlinkMessage()]] `INFERRED`
+- [[.commandRTL()]] `INFERRED`
 - [[.transitionTo()]] `INFERRED`
 - [[.sendDisarmCommand()]] `INFERRED`
-- [[.commandRTL()]] `INFERRED`
-- [[.executeMission()]] `INFERRED`
 - [[.startGroundStationMission()]] `INFERRED`
+- [[.executeMission()]] `INFERRED`
 - [[.executeMission()]] `INFERRED`
 - [[.probe_network()]] `INFERRED`
 - [[.rebuildMission()]] `INFERRED`

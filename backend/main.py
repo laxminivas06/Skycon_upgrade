@@ -22,7 +22,9 @@ import os
 import sys
 import time
 import json
+import uuid
 import logging
+import threading
 from datetime import datetime, timezone
 from typing import Dict, Any, Optional
 
@@ -192,19 +194,23 @@ def drone_state():
     }, code=200)
 
 
+_cloud_cmd_lock = threading.RLock()
+
+
 def queue_cloud_command(cmd_type: str, params: Dict[str, Any]) -> str:
     """Queues operator commands on cloud backend for retrieval by companion agent."""
-    cmd_id = f"CMD_{int(time.time()*1000)}"
-    commands = json_store.load("cloud_pending_commands", fallback=[])
-    commands.append({
-        "id": cmd_id,
-        "command": cmd_type,
-        "params": params,
-        "timestamp": time.time()
-    })
-    if len(commands) > 20:
-        commands = commands[-20:]
-    json_store.save("cloud_pending_commands", commands)
+    cmd_id = f"CMD_{int(time.time()*1000)}_{uuid.uuid4().hex[:6]}"
+    with _cloud_cmd_lock:
+        commands = json_store.load("cloud_pending_commands", fallback=[])
+        commands.append({
+            "id": cmd_id,
+            "command": cmd_type,
+            "params": params,
+            "timestamp": time.time()
+        })
+        if len(commands) > 20:
+            commands = commands[-20:]
+        json_store.save("cloud_pending_commands", commands)
     return cmd_id
 
 
@@ -339,6 +345,107 @@ def drone_emergency_rtl():
     success = res.get("confirmed", False) or res["status"] in ("STATE_CONFIRMED", "COMMAND_ACKNOWLEDGED")
     json_store.log_event("EMERGENCY_RTL_TRIGGERED", {"reason": reason, "detail": res}, source="SAFETY")
     return api_response(data={"mode": "RTL", "emergency": True, "reason": reason, "success": success, "detail": res}, code=200)
+
+
+@app.route("/api/command/orbit", methods=["POST"])
+@app.route("/api/drone/orbit", methods=["POST"])
+def drone_orbit():
+    body = request.get_json(silent=True) or {}
+    radius = float(body.get("radius", 5.0))
+    speed = float(body.get("speed", 2.0))
+    lat = float(body.get("lat", 0.0))
+    lon = float(body.get("lon", 0.0))
+    alt = float(body.get("alt", 5.0))
+
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("ORBIT", {"radius": radius, "speed": speed, "lat": lat, "lon": lon, "alt": alt})
+        return api_response(data={"success": True, "queued": True, "detail": {"status": "QUEUED_FOR_COMPANION"}}, code=200)
+
+    ok = mavlink_mux.send_orbit(radius, speed, lat, lon, alt)
+    return api_response(data={"success": ok, "radius": radius, "alt": alt}, code=200 if ok else 400)
+
+
+@app.route("/api/command/reposition", methods=["POST"])
+@app.route("/api/drone/reposition", methods=["POST"])
+def drone_reposition():
+    body = request.get_json(silent=True) or {}
+    lat = float(body.get("lat", 0.0))
+    lon = float(body.get("lon", 0.0))
+    alt = float(body.get("alt", 5.0))
+    speed = float(body.get("speed", 2.0))
+
+    if abs(lat) < 0.001 or abs(lon) < 0.001:
+        return api_response(error="Invalid target coordinates for reposition", code=400)
+
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("REPOSITION", {"lat": lat, "lon": lon, "alt": alt, "speed": speed})
+        return api_response(data={"success": True, "queued": True, "detail": {"status": "QUEUED_FOR_COMPANION"}}, code=200)
+
+    ok = mavlink_mux.reposition(lat, lon, alt, speed)
+    return api_response(data={"success": ok, "lat": lat, "lon": lon, "alt": alt}, code=200 if ok else 400)
+
+
+@app.route("/api/command/altitude", methods=["POST"])
+@app.route("/api/drone/altitude", methods=["POST"])
+def drone_change_altitude():
+    body = request.get_json(silent=True) or {}
+    alt = float(body.get("altitude", body.get("alt", 10.0)))
+
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("CHANGE_ALTITUDE", {"altitude": alt})
+        return api_response(data={"success": True, "queued": True, "altitude": alt, "detail": {"status": "QUEUED_FOR_COMPANION"}}, code=200)
+
+    ok = mavlink_mux.change_altitude(alt)
+    return api_response(data={"success": ok, "altitude": alt}, code=200 if ok else 400)
+
+
+@app.route("/api/command/yaw", methods=["POST"])
+@app.route("/api/drone/yaw", methods=["POST"])
+def drone_set_yaw():
+    body = request.get_json(silent=True) or {}
+    angle = float(body.get("angle", 0.0))
+    rate = float(body.get("rate", 25.0))
+    direction = int(body.get("direction", 1))
+    relative = int(body.get("relative", 0))
+
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("SET_YAW", {"angle": angle, "rate": rate, "direction": direction, "relative": relative})
+        return api_response(data={"success": True, "queued": True, "detail": {"status": "QUEUED_FOR_COMPANION"}}, code=200)
+
+    ok = mavlink_mux.set_yaw(angle, rate, direction, relative)
+    return api_response(data={"success": ok, "angle": angle}, code=200 if ok else 400)
+
+
+@app.route("/api/mission/clear", methods=["POST"])
+def flask_clear_mission_pixhawk():
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("CLEAR_MISSION", {})
+        return api_response(data={"success": True, "queued": True, "message": "Mission clear queued for Raspberry Pi 4"}, code=200)
+
+    ok = mavlink_mux.clear_mission()
+    return api_response(data={"success": ok, "message": "Mission cleared on Pixhawk"}, code=200)
+
+
+@app.route("/api/mission/set-current", methods=["POST"])
+def flask_set_current_mission():
+    body = request.get_json(silent=True) or {}
+    seq = int(body.get("seq", 1))
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("SET_CURRENT_WP", {"seq": seq})
+        return api_response(data={"success": True, "queued": True, "seq": seq}, code=200)
+
+    ok = mavlink_mux.set_current_mission_item(seq)
+    return api_response(data={"success": ok, "seq": seq}, code=200)
+
+
+@app.route("/api/mission/start-px", methods=["POST"])
+def flask_start_mission_pixhawk():
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("START_MISSION", {})
+        return api_response(data={"success": True, "queued": True, "message": "Mission start queued for Raspberry Pi 4"}, code=200)
+
+    ok = mavlink_mux.start_mission()
+    return api_response(data={"success": ok, "message": "Mission start sent to Pixhawk" if ok else "Failed to start mission"}, code=200 if ok else 400)
 
 @app.route("/api/command", methods=["POST"])
 def legacy_generic_command():
@@ -1043,8 +1150,10 @@ def missions_start():
     res = mission_engine.start_mission(mission_id)
     success = res.get("success", False) if isinstance(res, dict) else bool(res)
     if success:
-        # Switch flight mode to GUIDED
-        mavlink_mux.set_mode("GUIDED")
+        if not mavlink_mux.is_connected:
+            queue_cloud_command("START_MISSION", {"mission_id": mission_id})
+        else:
+            mavlink_mux.set_mode("GUIDED")
         json_store.log_event("MISSION_STARTED", {"mission_id": mission_id}, source="OPERATOR")
         return api_response(data=mission_engine.get_state(), code=200)
     return api_response(error="Failed to start mission: verify preflight checks", code=400)
@@ -1052,7 +1161,10 @@ def missions_start():
 
 @app.route("/api/missions/pause", methods=["POST"])
 def missions_pause():
-    mavlink_mux.set_mode("LOITER")
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("SET_MODE", {"mode": "LOITER"})
+    else:
+        mavlink_mux.set_mode("LOITER")
     json_store.log_event("MISSION_PAUSED", {"mode": "LOITER"}, source="OPERATOR")
     return api_response(data={"paused": True, "mode": "LOITER"}, code=200)
 
@@ -1060,7 +1172,10 @@ def missions_pause():
 @app.route("/api/missions/abort", methods=["POST"])
 @app.route("/api/mission/abort", methods=["POST"])
 def missions_abort():
-    mavlink_mux.set_mode("RTL")
+    if not mavlink_mux.is_connected:
+        queue_cloud_command("RTL", {"emergency": True, "reason": "OPERATOR_ABORT"})
+    else:
+        mavlink_mux.set_mode("RTL")
     mission_engine.trigger_emergency_rtl("OPERATOR_ABORT")
     json_store.log_event("MISSION_ABORTED", {"action": "RTL"}, source="SAFETY")
     return api_response(data={"aborted": True, "action": "RTL"}, code=200)
@@ -1172,10 +1287,80 @@ def flask_marshal_auth():
 def flask_upload_mission_pixhawk():
     body = request.get_json(silent=True) or {}
     wps = body.get("waypoints", [])
+    upload_id = body.get("upload_id") or f"up_{int(time.time()*1000)}"
+    if not wps:
+        return api_response(error="No waypoints provided for upload.", code=400)
+
+    # When operating on PythonAnywhere Cloud Server without a local serial port,
+    # anchor unconfigured placeholder geofence to synced cloud GPS or waypoint home,
+    # validate route kinematics, and relay the upload job to the Raspberry Pi 4 agent.
+    if not mavlink_mux.is_connected and not mavlink_mux.is_simulation:
+        cloud_payload = json_store.load("cloud_last_telemetry", fallback={})
+        synced = cloud_payload.get("telemetry", {}) if isinstance(cloud_payload, dict) else {}
+        s_lat = float(synced.get("lat", 0.0) or 0.0)
+        s_lon = float(synced.get("lon", 0.0) or 0.0)
+        if abs(s_lat) > 0.001 and abs(s_lon) > 0.001:
+            mission_engine.sync_home_from_telemetry(s_lat, s_lon, float(synced.get("home_alt", 0.0) or 0.0))
+        else:
+            # Anchor from first non-zero waypoint when cloud has no saved manual fence
+            for wp in wps:
+                w_lat = float(wp.get("lat", 0.0) or 0.0)
+                w_lon = float(wp.get("lon", wp.get("lng", 0.0)) or 0.0)
+                if abs(w_lat) > 0.001 and abs(w_lon) > 0.001:
+                    mission_engine.sync_home_from_telemetry(w_lat, w_lon, 0.0)
+                    break
+
+        validation = route_validator.validate_plan(wps, mission_engine.geofence, mission_engine.home_location)
+        if not validation.is_valid:
+            return api_response(
+                error=f"Mission failed route validation: {validation.summary}",
+                data={"success": False, "issues": validation.issues, "validation": validation.to_dict()},
+                code=400
+            )
+
+        uploads = json_store.load("cloud_mission_uploads", fallback={})
+        if not isinstance(uploads, dict):
+            uploads = {}
+        # Trim old job history cleanly
+        if len(uploads) > 30:
+            sorted_keys = sorted(uploads.keys())[-20:]
+            uploads = {k: uploads[k] for k in sorted_keys}
+
+        uploads[upload_id] = {
+            "upload_id": upload_id,
+            "status": "QUEUED",
+            "success": None,
+            "waypointCount": len(wps),
+            "message": "Queued on PythonAnywhere Cloud Relay — awaiting Raspberry Pi 4 UART handshake...",
+            "createdAt": time.time()
+        }
+        json_store.save("cloud_mission_uploads", uploads)
+        queue_cloud_command("UPLOAD_MISSION", {"upload_id": upload_id, "waypoints": wps})
+        json_store.log_event("MISSION_UPLOAD_RELAY", {"upload_id": upload_id, "count": len(wps)}, source="OPERATOR")
+
+        return api_response(data={
+            "success": True,
+            "queued": True,
+            "status": "QUEUED_FOR_COMPANION",
+            "upload_id": upload_id,
+            "waypointCount": len(wps),
+            "validation": validation.to_dict()
+        }, code=200)
+
     res = mission_engine.upload_mission_to_pixhawk(wps)
     if res.get("success"):
+        res["upload_id"] = upload_id
         return api_response(data=res, code=200)
     return api_response(error=res.get("error", "Upload failed"), data=res, code=400)
+
+
+@app.route("/api/mission/upload-status/<upload_id>", methods=["GET"])
+def flask_mission_upload_status(upload_id: str):
+    """Returns real-time Pixhawk upload status reported back by Raspberry Pi 4."""
+    uploads = json_store.load("cloud_mission_uploads", fallback={})
+    if isinstance(uploads, dict) and upload_id in uploads:
+        return api_response(data=uploads[upload_id], code=200)
+    return api_response(error=f"Upload job '{upload_id}' not found", code=404)
 
 
 @app.route("/api/mission/ground-puzzle", methods=["POST"])
@@ -1282,10 +1467,31 @@ def flask_receive_cloud_telemetry():
     body = request.get_json(silent=True) or {}
     json_store.save("cloud_last_telemetry", body)
 
-    # Deliver and clear pending commands queued for companion
-    pending_commands = json_store.load("cloud_pending_commands", fallback=[])
-    if pending_commands:
-        json_store.save("cloud_pending_commands", [])
+    # Sync real hardware home & geofence placeholder automatically
+    telem = body.get("telemetry", {}) if isinstance(body, dict) else {}
+    if isinstance(telem, dict):
+        t_lat = float(telem.get("lat", 0.0) or 0.0)
+        t_lon = float(telem.get("lon", 0.0) or 0.0)
+        if abs(t_lat) > 0.001 and abs(t_lon) > 0.001 and (telem.get("lat_lon_valid") or telem.get("connected")):
+            mission_engine.sync_home_from_telemetry(t_lat, t_lon, float(telem.get("home_alt", 0.0) or 0.0))
+
+    # Persist any buffered mission upload status reports from RPi 4
+    upload_reports = body.get("mission_upload_results", []) if isinstance(body, dict) else []
+    if upload_reports and isinstance(upload_reports, list):
+        uploads = json_store.load("cloud_mission_uploads", fallback={})
+        if not isinstance(uploads, dict):
+            uploads = {}
+        for rep in upload_reports:
+            up_id = rep.get("upload_id") if isinstance(rep, dict) else None
+            if up_id:
+                uploads[up_id] = rep
+        json_store.save("cloud_mission_uploads", uploads)
+
+    # Deliver and clear pending commands queued for companion atomically
+    with _cloud_cmd_lock:
+        pending_commands = json_store.load("cloud_pending_commands", fallback=[])
+        if pending_commands:
+            json_store.save("cloud_pending_commands", [])
 
     return api_response(data={
         "success": True,
@@ -1293,6 +1499,29 @@ def flask_receive_cloud_telemetry():
         "source": body.get("source", "UNKNOWN"),
         "pending_commands": pending_commands
     }, code=200)
+
+
+@app.route("/api/sync/mission-status", methods=["POST"])
+def flask_receive_mission_upload_status():
+    """Cloud receiver endpoint for RPi 4 companion to report Pixhawk mission upload confirmation."""
+    body = request.get_json(silent=True) or {}
+    upload_id = body.get("upload_id")
+    if not upload_id:
+        return api_response(error="Missing upload_id", code=400)
+    uploads = json_store.load("cloud_mission_uploads", fallback={})
+    if not isinstance(uploads, dict):
+        uploads = {}
+    uploads[upload_id] = {
+        "upload_id": upload_id,
+        "status": body.get("status", "COMPLETED" if body.get("success") else "FAILED"),
+        "success": bool(body.get("success", False)),
+        "message": body.get("message", ""),
+        "code": body.get("code", 0),
+        "waypointCount": body.get("waypointCount", 0),
+        "updatedAt": time.time()
+    }
+    json_store.save("cloud_mission_uploads", uploads)
+    return api_response(data={"saved": True, "upload_id": upload_id}, code=200)
 
 
 @app.route("/api/sync/events", methods=["POST"])

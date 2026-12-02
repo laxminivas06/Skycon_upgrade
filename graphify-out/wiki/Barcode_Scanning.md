@@ -1,67 +1,77 @@
 # Barcode Scanning
 
-> 35 nodes · cohesion 0.10
+> 46 nodes · cohesion 0.06
 
 ## Key Concepts
 
-- [TargetDetectionEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L163) (30 connections)
-- [.processFrame()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1054) (13 connections)
-- [.captureAreaSnapshot()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L641) (7 connections)
-- [getZxingBarcodeReader()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L143) (5 connections)
-- [.notifyCapturedImages()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L243) (5 connections)
-- [.scanCapturedImagesForQR()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L735) (5 connections)
-- [targetDetectionEngine.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1) (4 connections)
-- [.initTargetDetectionSubscription()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDroneMissionService.ts#L209) (4 connections)
-- [.computeQualityMetrics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L869) (4 connections)
-- [.decodeTwoDigitQR()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L490) (4 connections)
-- [.detectCuboidBoxAndQRContour()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L315) (4 connections)
-- [.estimateTargetGroundLocation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L952) (4 connections)
-- [.clearCapturedImages()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L227) (3 connections)
-- [.detectBarcode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1297) (3 connections)
-- [.detectQRCode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1242) (3 connections)
-- [.getCapturedImages()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L223) (3 connections)
-- [.notifyCandidate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1402) (3 connections)
-- [.assessFrameQuality()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L865) (2 connections)
-- [.cropThumbnail()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1382) (2 connections)
-- [.detectSquareMarker()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1331) (2 connections)
-- [.haversineMeters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L248) (2 connections)
-- [.notifyTarget()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1406) (2 connections)
-- [.setMode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L186) (2 connections)
-- [.subscribeCapturedImages()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L232) (2 connections)
-- [.subscribeQueueTargetDetected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L238) (2 connections)
-- *... and 10 more nodes in this community*
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts#L20) (24 connections)
+- [QrVisionTelemetryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L1) (21 connections)
+- [IntelligenceRepository](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L27) (8 connections)
+- [MissionRepository](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L25) (8 connections)
+- [playDualToneChime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L82) (6 connections)
+- [.log_mission_event()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L394) (5 connections)
+- [.load_active_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L132) (4 connections)
+- [registerDetection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L115) (4 connections)
+- [._init_sqlite()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L43) (3 connections)
+- [._init_sqlite()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L41) (3 connections)
+- [.save_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L73) (3 connections)
+- [intelligence_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L1) (2 connections)
+- [mission_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L1) (2 connections)
+- [.get_all_targets()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L198) (2 connections)
+- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L32) (2 connections)
+- [.log_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L178) (2 connections)
+- [.save_spatial_cells_batch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L150) (2 connections)
+- [.save_target()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L105) (2 connections)
+- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L29) (2 connections)
+- [.log_stage_event()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L121) (2 connections)
+- [._save_atomic_json()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L163) (2 connections)
+- [handleCopy()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L213) (2 connections)
+- [handleCustomQrAlert()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L143) (2 connections)
+- [handleReset()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L223) (2 connections)
+- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L1) (1 connections)
+- *... and 21 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class TargetDetectionEngine {
-        +targetDetectionEngine.ts()
-        +.setMode()
-        +.getMode()
-        +.setDeduplicationWindowMs()
-        +.getDeduplicationWindowMs()
-        +.setBlurThreshold()
-        +.getBlurThreshold()
-        +.subscribeVerifiedTarget()
-        +.subscribeCandidate()
-        +.getCapturedImages()
+    class IntelligenceRepository {
+        +intelligence_repository.py()
+        +.__init__()
+        +._init_sqlite()
+        +.save_target()
+        +.save_spatial_cells_batch()
+        +.log_packet()
+        +.get_all_targets()
+    }
+    class MissionRepository {
+        +mission_repository.py()
+        +.__init__()
+        +._init_sqlite()
+        +.save_mission()
+        +.log_stage_event()
+        +.load_active_mission()
+        +._save_atomic_json()
     }
 ```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 23]] (5 shared connections)
+- [[Community 6]] (1 shared connections)
 
 ## Source Files
 
-- [frontend\src\services\phoneDroneMissionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDroneMissionService.ts)
-- [frontend\src\services\targetDetectionEngine.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts)
+- [backend\intelligence_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py)
+- [backend\mission_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py)
+- [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
+- [frontend\src\features\dashboard\QrVisionTelemetryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx)
+- [frontend\src\services\transports\WebUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 120 (92%)
-- INFERRED: 11 (8%)
+- EXTRACTED: 97 (71%)
+- INFERRED: 40 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

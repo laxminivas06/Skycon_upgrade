@@ -1,116 +1,96 @@
 # Community 12
 
-> 120 nodes · cohesion 0.03
+> 130 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [MavlinkMultiplexer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L173) (77 connections)
-- [TestPhase3Mavlink](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase3_mavlink.py#L26) (18 connections)
-- [calculate_mavlink_crc()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L156) (14 connections)
-- [.pack()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts#L139) (13 connections)
-- [.upload_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1098) (12 connections)
-- [._decode_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L621) (10 connections)
-- [packetProtocol.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts#L1) (8 connections)
-- [._run_loop()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L424) (8 connections)
-- [SkyconPacket](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts#L83) (8 connections)
-- [TestMAVLinkIntegrationValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_mavlink_integration.py#L27) (8 connections)
-- [.build_mission_clear_all_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1042) (7 connections)
-- [.send_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L903) (7 connections)
-- [TestMissionUploadValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_mission_upload.py#L21) (7 connections)
-- [.test_06_rc_monitoring_and_manual_override()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase3_mavlink.py#L134) (7 connections)
-- [.build_command_long_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L918) (6 connections)
-- [.build_mission_count_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1050) (6 connections)
-- [.build_mission_item_int_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1058) (6 connections)
-- [.evaluate_prearm_checklist()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1192) (6 connections)
-- [.get_telemetry()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L353) (6 connections)
-- [._start_simulation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L565) (6 connections)
-- [.test_04_telemetry_normalization()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase3_mavlink.py#L89) (6 connections)
-- [.build_mission_set_current_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1090) (5 connections)
-- [.build_param_set_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L959) (5 connections)
-- [.build_request_data_stream_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1018) (5 connections)
-- [._run_mock_simulator()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1520) (5 connections)
-- *... and 95 more nodes in this community*
+- [VisionService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L29) (39 connections)
+- [DroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/DroneDashboard.tsx#L1) (27 connections)
+- [AutonomousEdgeDroneCoreService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L62) (26 connections)
+- [CameraVisionHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/CameraVisionHUD.tsx#L1) (21 connections)
+- [.setDroneCoreStatus()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/reconDetectionService.ts#L849) (15 connections)
+- [SAE India Autonomous Drone Mission & Telemetry System — Project Rules & Context](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/GEMINI.md#L1) (14 connections)
+- [.getCameraState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L131) (11 connections)
+- [.handleSuccessfulDecode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L586) (10 connections)
+- [BoxDetectionService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts#L10) (10 connections)
+- [.startMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L162) (9 connections)
+- [.transitionState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L232) (9 connections)
+- [.stepApproachingState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L474) (8 connections)
+- [.stepDecodingState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L516) (8 connections)
+- [.notifyCameraState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L881) (8 connections)
+- [.handleCandidateIdentified()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L397) (7 connections)
+- [.startCamera()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L217) (7 connections)
+- [.stepSearchingState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L370) (6 connections)
+- [.stepTargetDetectedState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L442) (6 connections)
+- [.analyzeFrameForBox()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts#L44) (6 connections)
+- [.executeActiveStateStep()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L345) (5 connections)
+- [.stopMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L209) (5 connections)
+- [handleToggleCamera()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/DroneDashboard.tsx#L209) (5 connections)
+- [startCamera()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/DroneDashboard.tsx#L112) (5 connections)
+- [.setAutoZoom()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts#L168) (5 connections)
+- [.applyZoomToHardwareOrCanvas()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts#L305) (4 connections)
+- *... and 105 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class MavlinkMultiplexer {
-        +mavlink_multiplexer.py()
-        +.__init__()
-        +.start()
-        +.stop()
-        +.subscribe()
-        +.subscribe_raw()
-        +.subscribe_manual_override()
-        +.get_telemetry()
-        +.get_state()
-        +.get_telemetry_history()
-    }
-    class SkyconPacket {
-        +packetProtocol.ts()
+    class AutonomousEdgeDroneCoreService {
+        +autonomousEdgeDroneCoreService.ts()
         +.constructor()
-        +.requiresAck()
-        +.isAck()
-        +.pack()
-        +.unpack()
-        +.createAck()
+        +.subscribeState()
+        +.getProgress()
+        +.getState()
+        +.isAirGapped()
+        +.notify()
+        +.startMission()
+        +.stopMission()
+        +.transitionState()
     }
-    class TestMAVLinkIntegrationValidation {
-        +test_mavlink_integration.py()
-        +.setUp()
-        +.test_01_heartbeat_and_system_identification()
-        +.test_02_multi_baud_candidate_configuration()
-        +.test_03_telemetry_freshness_and_subscription()
-        +.test_04_connection_loss_and_recovery_simulation()
+    class BoxDetectionService {
+        +boxDetectionService.ts()
+        +.constructor()
+        +.subscribeBox()
+        +.getLatestBox()
+        +.analyzeFrameForBox()
+        +.smoothDetection()
+        +.computeBoxMetrics()
+        +.triggerSimulatedBox()
+        +.getEmptyDetection()
+        +.notify()
     }
-    class TestMissionUploadValidation {
-        +test_mission_upload.py()
-        +.setUp()
-        +.test_01_mission_item_int_upload_protocol()
-        +.test_02_null_island_waypoint_rejection()
-        +.test_03_empty_mission_upload_rejection()
-        +.test_04_mission_clear_all_protocol()
+    class VisionService {
+        +visionService.ts()
+        +.constructor()
+        +.checkInitialPermissionState()
+        +.isPermissionRemembered()
+        +.subscribeQR()
+        +.subscribePhotoEvents()
+        +.subscribeCameraState()
+        +.getCameraState()
+        +.getStream()
+        +.getVideoElement()
     }
-    class TestPhase3Mavlink {
-        +test_phase3_mavlink.py()
-        +.setUp()
-        +.test_01_crc_calculation_and_corruption_detection()
-        +.test_02_mavlink_v2_packet_building()
-        +.test_03_connection_lifecycle_states()
-        +.test_04_telemetry_normalization()
-        +.test_05_flight_mode_mappings_and_transitions()
-        +.test_06_rc_monitoring_and_manual_override()
-        +.test_07_prearm_checklist_engine()
-        +.test_08_autopilot_abstraction_bridge()
-    }
-    MavlinkMultiplexer --> TestPhase3Mavlink
-    MavlinkMultiplexer --> TestMAVLinkIntegrationValidation
-    TestMAVLinkIntegrationValidation --> MavlinkMultiplexer
-    TestPhase3Mavlink --> MavlinkMultiplexer
 ```
 
 ## Relationships
 
-- [[Community 5]] (47 shared connections)
-- [[Community 11]] (10 shared connections)
-- [[Community 2]] (1 shared connections)
-- [[Community 3]] (1 shared connections)
+- [[Community 14]] (20 shared connections)
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
-- [frontend\src\services\packetProtocol.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts)
-- [tests\test_phase3_mavlink.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase3_mavlink.py)
-- [tests\test_phase5_mission_navigation.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase5_mission_navigation.py)
-- [tests\validation\test_mavlink_integration.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_mavlink_integration.py)
-- [tests\validation\test_mission_upload.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_mission_upload.py)
+- [GEMINI.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/GEMINI.md)
+- [frontend\src\components\Drone\CameraVisionHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/CameraVisionHUD.tsx)
+- [frontend\src\components\Drone\DroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/DroneDashboard.tsx)
+- [frontend\src\services\autonomousEdgeDroneCoreService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/autonomousEdgeDroneCoreService.ts)
+- [frontend\src\services\boxDetectionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts)
+- [frontend\src\services\reconDetectionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/reconDetectionService.ts)
+- [frontend\src\services\visionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 322 (71%)
-- INFERRED: 132 (29%)
+- EXTRACTED: 370 (81%)
+- INFERRED: 88 (19%)
 - AMBIGUOUS: 0 (0%)
 
 ---

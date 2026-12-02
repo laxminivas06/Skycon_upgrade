@@ -1,33 +1,32 @@
 # Community 54
 
-> 12 nodes · cohesion 0.17
+> 11 nodes · cohesion 0.18
 
 ## Key Concepts
 
-- [SKYCON — HARDWARE CONNECTION CHECKLIST & PINOUTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L1) (11 connections)
-- [1. COMPONENT INTERCONNECTION DIAGRAM](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L7) (1 connections)
-- [2.1 Pixhawk TELEM2 to Raspberry Pi 4 GPIO (PL011 UART)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L48) (1 connections)
-- [2.2 MultiLink V1.0 RC Receiver to Pixhawk 2.4.8](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L59) (1 connections)
-- [2.3 Power Rails & Voltage Tolerances](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L67) (1 connections)
-- [2. DETAILED PINOUT & WIRING TABLES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L46) (1 connections)
-- [3.1 iPhone Mounting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L79) (1 connections)
-- [3.2 4G USB Dongle](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L85) (1 connections)
-- [3. CAMERA & SENSOR MOUNTING SPECIFICATIONS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L77) (1 connections)
-- [4. PRE-FLIGHT ELECTRICAL BENCH CHECKLIST](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L91) (1 connections)
-- [Physical Wiring, Pinout Tables, Power Rail Isolation & Pre-F](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L3) (1 connections)
-- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md#L2) (1 connections)
+- [MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L1) (10 connections)
+- [displayProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L77) (1 connections)
+- [displayStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L75) (1 connections)
+- [displayWpProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L76) (1 connections)
+- [[distToNextWp, setDistToNextWp]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L41) (1 connections)
+- [[engineProgress, setEngineProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L40) (1 connections)
+- [[engineState, setEngineState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L39) (1 connections)
+- [[mission, setMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L36) (1 connections)
+- [totalWaypoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L74) (1 connections)
+- [unsubEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L48) (1 connections)
+- [unsubMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L44) (1 connections)
 
 ## Relationships
 
-- [[Community 56]] (22 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\deployment\HARDWARE_CONNECTION_CHECKLIST.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/HARDWARE_CONNECTION_CHECKLIST.md)
+- [frontend\src\features\dashboard\MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
+- EXTRACTED: 20 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

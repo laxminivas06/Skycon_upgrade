@@ -1,6 +1,6 @@
 # CoordinateQualityState
 
-> God node · 78 connections · [backend\coordinate_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L41)
+> God node · 109 connections · [backend\coordinate_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L41)
 
 ## Call Trace Diagram
 
@@ -36,16 +36,16 @@ sequenceDiagram
     participant P27 as Verifies coverage tracker cleanly resets all cells for a new sortie.
     participant P28 as Verifies that when internet is severed, companion continues mission and spools o
     participant P29 as Verifies FastAPI endpoints for hotspot management, coordinate validation, and co
-    participant P30 as Atomically saves package to SimpleJsonStore.
-    participant P31 as SKYCON System — Unified Master Backend & Raspberry Pi 4 Companion Server Replac
-    participant P32 as Thread-safe callback from MAVLinkMultiplexer when a valid MAVLink frame arrives.
-    participant P33 as Broadcasts raw binary MAVLink frames to connected WebSockets.
-    participant P34 as Broadcasts telemetry frames to connected WebSockets at 10 Hz.
-    participant P35 as Health check endpoint for Render / Local watchdog.
-    participant P36 as Returns Raspberry Pi 4 hardware metrics and telemetry status.
-    participant P37 as Returns latest telemetry snapshot.
-    participant P38 as Returns complete autopilot state and telemetry.
-    participant P39 as Returns circular telemetry history buffer.
+    participant P30 as SKYCON System — Unified Master Backend & Raspberry Pi 4 Companion Server Replac
+    participant P31 as Thread-safe callback from MAVLinkMultiplexer when a valid MAVLink frame arrives.
+    participant P32 as Broadcasts raw binary MAVLink frames to connected WebSockets.
+    participant P33 as Broadcasts telemetry frames to connected WebSockets at 10 Hz.
+    participant P34 as Health check endpoint for Render / Local watchdog.
+    participant P35 as Returns Raspberry Pi 4 hardware metrics and telemetry status.
+    participant P36 as Returns latest telemetry snapshot.
+    participant P37 as Returns complete autopilot state and telemetry.
+    participant P38 as Returns circular telemetry history buffer.
+    participant P39 as RESET ALL: Completely clears previous mission session data in the backend:
     participant P40 as Synchronizes geofence limits with Pixhawk MAVLink parameters.
     participant P41 as Generates boundary-constrained reconnaissance path (boustrophedon / spiral).
     participant P42 as Validates candidate route against boundary geofence, altitude, and competition b
@@ -58,7 +58,7 @@ sequenceDiagram
     participant P49 as Confirms physical intelligence cache unlocked by ground operative.
     participant P50 as Confirms intelligence package secured and triggers autonomous RTL.
     participant P51 as Operator abort triggering safe local RTL.
-    participant P52 as Ingests live camera frames pushed from the mounted smartphone Drone Core interfa
+    participant P52 as Manually triggers an outbound synchronization cycle to PythonAnywhere cloud.
     participant P53 as MJPEG streaming endpoint for GCS live camera preview.
     participant P54 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
     participant P55 as Exports timestamped hardware diagnostic report to disk.
@@ -76,16 +76,47 @@ sequenceDiagram
     participant P67 as Ingests versioned coordinate package, validates all coordinates independently on
     participant P68 as Returns the latest validated coordinate package.
     participant P69 as Returns real-time local cell coverage matrix and scan metrics (100% offline).
-    participant P70 as ================================================================================
-    participant P71 as Standardized versioned container transporting validated navigation targets
-    participant P72 as Computes deterministic SHA-256 hash of coordinates and metadata.
-    participant P73 as Manages receipt, validation, persistence, and Pixhawk upload of versioned coordi
-    participant P74 as Creates a signed, versioned coordinate package.
-    participant P75 as Ingests an external coordinate package (e.g. from PythonAnywhere cloud heatmap),
-    participant P76 as Translates validated coordinates into ArduCopter MAVLink MISSION_ITEM_INT items.
-    participant P77 as ValidationDecision
-    participant P78 as .receive_and_validate_package()
-    participant P79 as .create_package()
+    participant P70 as Resets local cell coverage tracker for a new sortie.
+    participant P71 as Atomically saves package to SimpleJsonStore.
+    participant P72 as Synchronizes geofence limits with Pixhawk MAVLink parameters.
+    participant P73 as Generates boundary-constrained reconnaissance path (boustrophedon / spiral).
+    participant P74 as Validates candidate route against boundary geofence, altitude, and competition b
+    participant P75 as Estimates flight duration and battery consumption for given waypoints or distanc
+    participant P76 as Returns official ADDC 2026 competition stages and current progression.
+    participant P77 as Returns detailed mission state, competition clock, and 4-digit code progress.
+    participant P78 as Records Flight Marshal authorization before flight.
+    participant P79 as Validates and uploads waypoint list to Pixhawk via MAVLink mission transfer prot
+    participant P80 as Submits ground operative 2-digit puzzle solution to combine with aerial QR.
+    participant P81 as Confirms physical intelligence cache unlocked by ground operative.
+    participant P82 as Confirms intelligence package secured and triggers autonomous RTL.
+    participant P83 as Operator abort triggering safe local RTL.
+    participant P84 as Ingests live camera frames pushed from the mounted smartphone Drone Core interfa
+    participant P85 as MJPEG streaming endpoint for GCS live camera preview.
+    participant P86 as Generates an exhaustive audit of Pi 4 hardware, power, UART, RC, camera, and net
+    participant P87 as Exports timestamped hardware diagnostic report to disk.
+    participant P88 as Returns the current status of outbound 4G/Cloud synchronization.
+    participant P89 as Cloud receiver endpoint to ingest companion event and audit records.
+    participant P90 as Returns authoritative Raspberry Pi mobile hotspot, internet, and cloud sync stat
+    participant P91 as Returns combined wireless communication and mobile hotspot network diagnostics f
+    participant P92 as Provisions mobile hotspot credentials securely onto Raspberry Pi 4.     Passphr
+    participant P93 as Triggers an immediate network probe and OS reconnection attempt.
+    participant P94 as Lists configured mobile hotspot profiles with priorities (zero secrets exposed).
+    participant P95 as Configures or updates a mobile hotspot profile with priority.
+    participant P96 as Deletes a configured hotspot profile.
+    participant P97 as Validates an individual coordinate against geofence and safety invariants.
+    participant P98 as Ingests versioned coordinate package, validates all coordinates independently on
+    participant P99 as Returns the latest validated coordinate package.
+    participant P100 as Returns real-time local cell coverage matrix and scan metrics (100% offline).
+    participant P101 as ================================================================================
+    participant P102 as Standardized versioned container transporting validated navigation targets
+    participant P103 as Computes deterministic SHA-256 hash of coordinates and metadata.
+    participant P104 as Manages receipt, validation, persistence, and Pixhawk upload of versioned coordi
+    participant P105 as Creates a signed, versioned coordinate package.
+    participant P106 as Ingests an external coordinate package (e.g. from PythonAnywhere cloud heatmap),
+    participant P107 as Translates validated coordinates into ArduCopter MAVLink MISSION_ITEM_INT items.
+    participant P108 as ValidationDecision
+    participant P109 as .receive_and_validate_package()
+    participant P110 as .create_package()
     P0->>+ P1: uses
     P1-->>- P0: return
     P1->>+ P2: uses
@@ -240,20 +271,82 @@ sequenceDiagram
     P75-->>- P2: return
     P2->>+ P76: uses
     P76-->>- P2: return
+    P2->>+ P77: uses
+    P77-->>- P2: return
+    P2->>+ P78: uses
+    P78-->>- P2: return
+    P2->>+ P79: uses
+    P79-->>- P2: return
+    P2->>+ P80: uses
+    P80-->>- P2: return
+    P2->>+ P81: uses
+    P81-->>- P2: return
+    P2->>+ P82: uses
+    P82-->>- P2: return
+    P2->>+ P83: uses
+    P83-->>- P2: return
+    P2->>+ P84: uses
+    P84-->>- P2: return
+    P2->>+ P85: uses
+    P85-->>- P2: return
+    P2->>+ P86: uses
+    P86-->>- P2: return
+    P2->>+ P87: uses
+    P87-->>- P2: return
+    P2->>+ P88: uses
+    P88-->>- P2: return
+    P2->>+ P89: uses
+    P89-->>- P2: return
+    P2->>+ P90: uses
+    P90-->>- P2: return
+    P2->>+ P91: uses
+    P91-->>- P2: return
+    P2->>+ P92: uses
+    P92-->>- P2: return
+    P2->>+ P93: uses
+    P93-->>- P2: return
+    P2->>+ P94: uses
+    P94-->>- P2: return
+    P2->>+ P95: uses
+    P95-->>- P2: return
+    P2->>+ P96: uses
+    P96-->>- P2: return
+    P2->>+ P97: uses
+    P97-->>- P2: return
+    P2->>+ P98: uses
+    P98-->>- P2: return
+    P2->>+ P99: uses
+    P99-->>- P2: return
+    P2->>+ P100: uses
+    P100-->>- P2: return
+    P2->>+ P101: uses
+    P101-->>- P2: return
+    P2->>+ P102: uses
+    P102-->>- P2: return
+    P2->>+ P103: uses
+    P103-->>- P2: return
+    P2->>+ P104: uses
+    P104-->>- P2: return
+    P2->>+ P105: uses
+    P105-->>- P2: return
+    P2->>+ P106: uses
+    P106-->>- P2: return
+    P2->>+ P107: uses
+    P107-->>- P2: return
     P1->>+ P0: uses
     P0-->>- P1: return
-    P1->>+ P77: uses
-    P77-->>- P1: return
+    P1->>+ P108: uses
+    P108-->>- P1: return
     P1->>+ P3: uses
     P3-->>- P1: return
     P1->>+ P4: uses
     P4-->>- P1: return
     P1->>+ P7: uses
     P7-->>- P1: return
-    P1->>+ P78: calls
-    P78-->>- P1: return
-    P1->>+ P79: calls
-    P79-->>- P1: return
+    P1->>+ P109: calls
+    P109-->>- P1: return
+    P1->>+ P110: calls
+    P110-->>- P1: return
     P1->>+ P9: uses
     P9-->>- P1: return
     P1->>+ P10: uses
@@ -296,6 +389,8 @@ sequenceDiagram
     P28-->>- P1: return
     P1->>+ P29: uses
     P29-->>- P1: return
+    P1->>+ P30: uses
+    P30-->>- P1: return
     P1->>+ P31: uses
     P31-->>- P1: return
     P1->>+ P32: uses
@@ -374,6 +469,66 @@ sequenceDiagram
     P68-->>- P1: return
     P1->>+ P69: uses
     P69-->>- P1: return
+    P1->>+ P70: uses
+    P70-->>- P1: return
+    P1->>+ P72: uses
+    P72-->>- P1: return
+    P1->>+ P73: uses
+    P73-->>- P1: return
+    P1->>+ P74: uses
+    P74-->>- P1: return
+    P1->>+ P75: uses
+    P75-->>- P1: return
+    P1->>+ P76: uses
+    P76-->>- P1: return
+    P1->>+ P77: uses
+    P77-->>- P1: return
+    P1->>+ P78: uses
+    P78-->>- P1: return
+    P1->>+ P79: uses
+    P79-->>- P1: return
+    P1->>+ P80: uses
+    P80-->>- P1: return
+    P1->>+ P81: uses
+    P81-->>- P1: return
+    P1->>+ P82: uses
+    P82-->>- P1: return
+    P1->>+ P83: uses
+    P83-->>- P1: return
+    P1->>+ P84: uses
+    P84-->>- P1: return
+    P1->>+ P85: uses
+    P85-->>- P1: return
+    P1->>+ P86: uses
+    P86-->>- P1: return
+    P1->>+ P87: uses
+    P87-->>- P1: return
+    P1->>+ P88: uses
+    P88-->>- P1: return
+    P1->>+ P89: uses
+    P89-->>- P1: return
+    P1->>+ P90: uses
+    P90-->>- P1: return
+    P1->>+ P91: uses
+    P91-->>- P1: return
+    P1->>+ P92: uses
+    P92-->>- P1: return
+    P1->>+ P93: uses
+    P93-->>- P1: return
+    P1->>+ P94: uses
+    P94-->>- P1: return
+    P1->>+ P95: uses
+    P95-->>- P1: return
+    P1->>+ P96: uses
+    P96-->>- P1: return
+    P1->>+ P97: uses
+    P97-->>- P1: return
+    P1->>+ P98: uses
+    P98-->>- P1: return
+    P1->>+ P99: uses
+    P99-->>- P1: return
+    P1->>+ P100: uses
+    P100-->>- P1: return
     P0->>+ P3: uses
     P3-->>- P0: return
     P0->>+ P4: uses
@@ -520,6 +675,68 @@ sequenceDiagram
     P75-->>- P0: return
     P0->>+ P76: uses
     P76-->>- P0: return
+    P0->>+ P77: uses
+    P77-->>- P0: return
+    P0->>+ P78: uses
+    P78-->>- P0: return
+    P0->>+ P79: uses
+    P79-->>- P0: return
+    P0->>+ P80: uses
+    P80-->>- P0: return
+    P0->>+ P81: uses
+    P81-->>- P0: return
+    P0->>+ P82: uses
+    P82-->>- P0: return
+    P0->>+ P83: uses
+    P83-->>- P0: return
+    P0->>+ P84: uses
+    P84-->>- P0: return
+    P0->>+ P85: uses
+    P85-->>- P0: return
+    P0->>+ P86: uses
+    P86-->>- P0: return
+    P0->>+ P87: uses
+    P87-->>- P0: return
+    P0->>+ P88: uses
+    P88-->>- P0: return
+    P0->>+ P89: uses
+    P89-->>- P0: return
+    P0->>+ P90: uses
+    P90-->>- P0: return
+    P0->>+ P91: uses
+    P91-->>- P0: return
+    P0->>+ P92: uses
+    P92-->>- P0: return
+    P0->>+ P93: uses
+    P93-->>- P0: return
+    P0->>+ P94: uses
+    P94-->>- P0: return
+    P0->>+ P95: uses
+    P95-->>- P0: return
+    P0->>+ P96: uses
+    P96-->>- P0: return
+    P0->>+ P97: uses
+    P97-->>- P0: return
+    P0->>+ P98: uses
+    P98-->>- P0: return
+    P0->>+ P99: uses
+    P99-->>- P0: return
+    P0->>+ P100: uses
+    P100-->>- P0: return
+    P0->>+ P101: uses
+    P101-->>- P0: return
+    P0->>+ P102: uses
+    P102-->>- P0: return
+    P0->>+ P103: uses
+    P103-->>- P0: return
+    P0->>+ P104: uses
+    P104-->>- P0: return
+    P0->>+ P105: uses
+    P105-->>- P0: return
+    P0->>+ P106: uses
+    P106-->>- P0: return
+    P0->>+ P107: uses
+    P107-->>- P0: return
 ```
 
 ## Connections by Relation

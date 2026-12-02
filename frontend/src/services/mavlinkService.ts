@@ -224,7 +224,8 @@ export const MAVLINK_CRC_EXTRAS: Record<number, number> = {
   36: 222, // SERVO_OUTPUT_RAW
   39: 254, // MISSION_ITEM
   40: 230, // MISSION_REQUEST
-  42: 28,  // MISSION_SET_CURRENT
+  41: 28,  // MISSION_SET_CURRENT
+  42: 28,  // MISSION_CURRENT
   43: 132, // MISSION_REQUEST_LIST
   44: 221, // MISSION_COUNT
   45: 232, // MISSION_CLEAR_ALL
@@ -1234,6 +1235,22 @@ class MAVLinkService {
     return Boolean(
       usbHostService.isReady() ||
       (transportManager.isConnected() && transportManager.getActiveTransport()?.type !== 'SIMULATOR')
+    );
+  }
+
+  private shouldUseCloudRestRelay(): boolean {
+    const isSim = Boolean(
+      this.simInterval ||
+      this.connectionState.connectionType === 'SIMULATED' ||
+      !this.connectionState.isRealHardware
+    );
+    if (isSim || this.isDirectByteTransportOpen()) {
+      return false;
+    }
+    return Boolean(
+      this.connectionState.isConnected ||
+      this.connectionState.piAgentConnected ||
+      this.telemetry.pixhawkConnected
     );
   }
 
@@ -3467,6 +3484,18 @@ class MAVLinkService {
   ): Promise<boolean> {
     const isConnected = this.connectionState.isConnected || this.connectionState.isUsbConnected;
     this.logDiagnostic('MAVLINK', `MAV_CMD_CONDITION_YAW angle=${targetAngleDeg} rate=${rateDegPerSec} dir=${direction}`, 'info');
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/command/yaw', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ angle: targetAngleDeg, rate: rateDegPerSec, direction, relative: isRelative })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
     if (!this.connectionState.isRealHardware || !isConnected) {
       this.telemetry.heading = targetAngleDeg;
       this.notifyTelemetry();
@@ -3552,6 +3581,19 @@ class MAVLinkService {
     this.addStatusMessage('NOTICE', 5, `Commanding Autonomous Orbit (Radius: ${radiusMeters}m, Alt: ${alt}m, Speed: ${velocityMps}m/s)...`);
     this.logDiagnostic('MAVLINK', `[CMD 425] MAV_CMD_DO_ORBIT: R=${radiusMeters}m, V=${velocityMps}m/s, Center=${lat.toFixed(6)}, ${lon.toFixed(6)}`, 'info');
 
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/command/orbit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ radius: radiusMeters, speed: velocityMps, lat, lon, alt })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
     if (this.connectionState.isRealHardware || isConnected) {
       // 1. Ensure GUIDED mode
       await this.setFlightMode('GUIDED');
@@ -3594,6 +3636,18 @@ class MAVLinkService {
     if (!isConnected && !this.simInterval) {
       return false;
     }
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/command/reposition', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lat, lon, alt, speed: groundSpeedMps })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
     if (this.connectionState.isRealHardware || isConnected) {
       await this.setFlightMode('GUIDED');
       // 1. Send modern COMMAND_INT (75) with MAV_CMD_DO_REPOSITION (192) - full int32 precision for lat/lon
@@ -3624,6 +3678,20 @@ class MAVLinkService {
     const isConnected = this.connectionState.isConnected || this.connectionState.isUsbConnected;
     this.telemetry.targetAltitude = targetAltMeters;
     this.addStatusMessage('NOTICE', 5, `Updating Target Altitude to ${targetAltMeters}m...`);
+
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/command/altitude', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ altitude: targetAltMeters })
+        });
+        this.notifyTelemetry();
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
 
     if (this.connectionState.isRealHardware || isConnected) {
       // MAV_CMD_DO_CHANGE_ALTITUDE (186): param1 = Target altitude, param2 = Frame (3 = MAV_FRAME_GLOBAL_RELATIVE_ALT)
@@ -3678,6 +3746,25 @@ class MAVLinkService {
       5,
       `Vertical Reposition (${direction}): Holding (${targetLat.toFixed(5)}, ${targetLon.toFixed(5)}) -> Target Altitude ${clampedAlt}m`
     );
+
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/command/reposition', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lat: targetLat, lon: targetLon, alt: clampedAlt, speed: verticalSpeedMps })
+        });
+        await fetchWithFallback('/api/command/altitude', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ altitude: clampedAlt })
+        }).catch(() => {});
+        this.notifyTelemetry();
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
 
     if (this.connectionState.isRealHardware || isConnected) {
       // 1. Ensure flight controller is in GUIDED mode
@@ -3815,6 +3902,18 @@ class MAVLinkService {
       return false;
     }
     this.logDiagnostic('MAVLINK', `Setting current mission item sequence to ${seq}`, 'info');
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/mission/set-current', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ seq })
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
     if (this.connectionState.isRealHardware || isConnected) {
       const isMav2 = this.connectionState.mavlinkVersion === 'MAVLink 2.0';
       const targetSys = this.connectionState.systemId || 1;
@@ -3864,24 +3963,38 @@ class MAVLinkService {
 
     this.addStatusMessage('NOTICE', 5, 'Starting Mission: Setting waypoint 1, switching to AUTO, and commanding mission start...');
 
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/mission/start-px', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        if (res.ok) {
+          this.addStatusMessage('INFO', 6, 'Mission Start dispatched via Companion Cloud Relay ✓');
+          return true;
+        }
+        return false;
+      } catch {
+        return false;
+      }
+    }
+
     // 1. Set current mission item to 1
     await this.setCurrentMissionItem(1);
 
-    // 2. Switch to AUTO mode
-    const modeOk = await this.setFlightMode('GUIDED');
-    if (!modeOk) {
-      this.addStatusMessage('ERROR', 3, 'Cannot start mission: Flight controller rejected switch to AUTO flight mode.');
-      return false;
-    }
-
-    // 3. Ensure vehicle is armed if motors are stopped
+    // 2. Ensure vehicle is armed in GUIDED if motors are stopped
     if (!this.telemetry.isArmed) {
+      await this.setFlightMode('GUIDED');
       const armOk = await this.sendArmCommand(false);
       if (!armOk) {
         this.addStatusMessage('ERROR', 3, `Cannot start mission: Motors failed to arm (${this.connectionState.preArmFailReason || 'Pre-arm checks failed'})`);
         return false;
       }
     }
+
+    // 3. Switch to AUTO flight mode
+    await this.setFlightMode('AUTO');
 
     // 4. Send MAV_CMD_MISSION_START (300) and verify ACK
     const res = await this.executeCommandLong(300, 1.0, 0, 0, 0, 0, 0, 0, 3500);
@@ -3931,6 +4044,24 @@ class MAVLinkService {
     this.lastRtlCommandTime = now;
     this.addStatusMessage('WARNING', 4, 'Initiating Emergency Return-To-Launch (RTL)...');
     this.logDiagnostic('MAVLINK', 'EMERGENCY RTL COMMAND DISPATCHED', 'warn');
+
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/command/rtl', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        if (res.ok) {
+          this.telemetry.flightMode = 'RTL';
+          this.connectionState.pendingFlightMode = undefined;
+          this.notifyTelemetry();
+          this.notifyConnection();
+          return true;
+        }
+      } catch {}
+    }
+
     const isConnected = this.isTransportConnected();
     if (this.connectionState.isRealHardware || isConnected) {
       // 1. Direct MAVLink COMMAND_LONG 20 (MAV_CMD_NAV_RETURN_TO_LAUNCH)
@@ -4073,6 +4204,22 @@ class MAVLinkService {
       return { success: false, message: 'MAVLink link not connected' };
     }
 
+    if (this.shouldUseCloudRestRelay()) {
+      try {
+        const res = await fetchWithFallback('/api/mission/clear', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        return {
+          success: res.ok,
+          message: res.ok ? 'Mission clear command dispatched via companion relay' : 'Failed to clear mission via relay'
+        };
+      } catch (err: any) {
+        return { success: false, message: err?.message || 'Cloud relay error' };
+      }
+    }
+
     if (this.connectionState.isRealHardware) {
       return new Promise<{ success: boolean; message: string }>((resolve) => {
         let timer: any = null;
@@ -4163,15 +4310,19 @@ class MAVLinkService {
       }
     }
 
-    // 3. Confirm live link: Require fresh HEARTBEAT within 4000ms
+    // 3. Confirm live link: Require fresh HEARTBEAT (allow slightly wider 8s window on 4G Cloud Relay)
     const now = Date.now();
     const heartbeatAgeMs = this.connectionState.lastHeartbeat ? (now - this.connectionState.lastHeartbeat) : Infinity;
     const isConnected = this.connectionState.isConnected || this.connectionState.isUsbConnected;
+    const isCloudRelayPath = !this.isDirectByteTransportOpen() && (
+      this.connectionState.connectionType === 'CLOUD_RELAY' || !usbHostService.isReady()
+    ) && !this.simInterval;
+    const maxHbAgeMs = isCloudRelayPath ? 8000 : 4000;
 
     if (this.connectionState.isRealHardware && !this.simInterval) {
-      if (!isConnected || heartbeatAgeMs > 4000) {
+      if (!isConnected || heartbeatAgeMs > maxHbAgeMs) {
         const ageSec = Number.isFinite(heartbeatAgeMs) ? (heartbeatAgeMs / 1000).toFixed(1) + 's' : 'never received';
-        const errMsg = `Cannot upload mission: No fresh MAVLink heartbeat from Pixhawk in last 4s (last RX: ${ageSec} ago). Ensure Pixhawk is powered and TELEM2 baud matches Raspberry Pi 4 /dev/serial0 (57600).`;
+        const errMsg = `Cannot upload mission: No fresh MAVLink heartbeat from Pixhawk in last ${maxHbAgeMs / 1000}s (last RX: ${ageSec} ago). Ensure Pixhawk is powered and TELEM2 baud matches Raspberry Pi 4 /dev/serial0.`;
         this.logDiagnostic('ERROR', errMsg, 'error');
         return { success: false, message: errMsg };
       }
@@ -4186,34 +4337,26 @@ class MAVLinkService {
     this.logDiagnostic('MAVLINK', `[MISSION] upload_id=${upload_id} requested items=${items.length}`, 'info');
     this.logDiagnostic(
       'MAVLINK',
-      `[MAVLINK] connection=established transport=${this.connectionState.diagnostics.driverType || 'active'} age=${(heartbeatAgeMs / 1000).toFixed(1)}s`,
+      `[MAVLINK] connection=established transport=${isCloudRelayPath ? 'CLOUD_RELAY' : (this.connectionState.diagnostics.driverType || 'active')} age=${(heartbeatAgeMs / 1000).toFixed(1)}s`,
       'info'
     );
 
-    // Register job with backend (asynchronous notification)
-    try {
-      fetch('/mission/upload', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ upload_id, items })
-      }).catch(() => {});
-    } catch (e) {}
-
     this.clearMissionUploadTimers();
 
-    // If connected via Cloud Relay / Companion computer, route upload through companion API
-    if (!this.isDirectByteTransportOpen() && this.connectionState.connectionType === 'CLOUD_RELAY') {
+    // If connected via PythonAnywhere / Cloud Relay / Companion HTTP API, NEVER fall through to closed USB bytes!
+    if (isCloudRelayPath) {
       try {
-        onProgress?.('Forwarding mission to companion computer for Pixhawk upload...', 0, items.length);
+        onProgress?.('Forwarding mission to PythonAnywhere Cloud Relay -> Raspberry Pi 4...', 0, items.length);
         const res = await fetchWithFallback('/api/mission/upload-to-pixhawk', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
+            upload_id,
             waypoints: items.map((it) => ({
               command: it.command || 16,
-              frame: it.frame || 6,
+              frame: it.frame ?? 6,
               param1: it.param1 || 0,
-              param2: it.param2 || 1.5,
+              param2: it.param2 ?? 1.5,
               param3: it.param3 || 0,
               param4: it.param4 || 0,
               lat: it.lat,
@@ -4222,26 +4365,82 @@ class MAVLinkService {
             }))
           })
         });
-        if (res.ok) {
-          const data = await res.json();
-          if (data?.data?.success || data?.success) {
-            return {
-              success: true,
-              message: `Mission uploaded to Pixhawk via Raspberry Pi 4 UART (${items.length} waypoints) ✓`,
-              upload_id
-            };
-          } else {
-            return {
-              success: false,
-              message: data?.error || data?.data?.result || 'Companion reported flight controller upload rejection',
-              upload_id
-            };
-          }
+
+        let data: any = null;
+        try {
+          data = await res.json();
+        } catch {}
+
+        if (!res.ok) {
+          const errDetail = data?.error || data?.data?.error || data?.message || `HTTP ${res.status} from companion relay`;
+          this.logDiagnostic('ERROR', `[MISSION CLOUD UPLOAD] Rejected: ${errDetail}`, 'error');
+          return {
+            success: false,
+            message: errDetail,
+            upload_id
+          };
         }
+
+        const payloadData = data?.data || data;
+        // If PythonAnywhere queued the upload for Raspberry Pi 4, poll until real hardware confirms!
+        if (payloadData?.queued || payloadData?.status === 'QUEUED_FOR_COMPANION') {
+          const jobId = payloadData.upload_id || upload_id;
+          onProgress?.('Queued on Cloud Relay — Waiting for Raspberry Pi 4 -> Pixhawk UART ACK...', 1, items.length);
+          const pollDeadline = Date.now() + 18000;
+          while (Date.now() < pollDeadline) {
+            await new Promise((r) => setTimeout(r, 350));
+            try {
+              const stRes = await fetchWithFallback(`/api/mission/upload-status/${encodeURIComponent(jobId)}`);
+              if (stRes.ok) {
+                const stJson = await stRes.json();
+                const stObj = stJson?.data || stJson;
+                if (stObj?.status === 'COMPLETED' || stObj?.success === true) {
+                  this.pendingMissionItems = items;
+                  onProgress?.('Mission uploaded & verified by Pixhawk via Raspberry Pi 4 ✓', items.length, items.length);
+                  return {
+                    success: true,
+                    message: stObj?.message || `Mission uploaded to Pixhawk via Raspberry Pi 4 UART (${items.length} waypoints) ✓`,
+                    upload_id: jobId
+                  };
+                }
+                if (stObj?.status === 'FAILED' || stObj?.success === false) {
+                  const failMsg = stObj?.message || 'Pixhawk flight controller rejected mission transfer';
+                  this.logDiagnostic('ERROR', `[MISSION CLOUD UPLOAD] ${failMsg}`, 'error');
+                  return {
+                    success: false,
+                    message: failMsg,
+                    upload_id: jobId
+                  };
+                }
+              }
+            } catch {}
+          }
+          return {
+            success: false,
+            message: 'Upload queued on PythonAnywhere, but Raspberry Pi 4 did not confirm Pixhawk UART transfer within 18s. Ensure companion backend/server.py is running on Pi.',
+            upload_id: jobId
+          };
+        }
+
+        if (payloadData?.success || data?.success) {
+          this.pendingMissionItems = items;
+          onProgress?.('Mission confirmed by Pixhawk ✓', items.length, items.length);
+          return {
+            success: true,
+            message: `Mission uploaded to Pixhawk via companion link (${items.length} waypoints) ✓`,
+            upload_id
+          };
+        }
+
+        return {
+          success: false,
+          message: payloadData?.error || data?.error || payloadData?.result || 'Companion reported flight controller upload rejection',
+          upload_id
+        };
       } catch (err: any) {
         return {
           success: false,
-          message: `Companion relay upload failed: ${err?.message || 'Check link'}`,
+          message: `Cloud relay upload error: ${err?.message || 'Check PythonAnywhere / Pi link'}`,
           upload_id
         };
       }

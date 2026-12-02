@@ -1,12 +1,11 @@
 # Community 90
 
-> 3 nodes · cohesion 0.67
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [VehicleFleetList.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L1) (2 connections)
-- [isSelected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L124) (1 connections)
-- [VehicleFleetList](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L26) (1 connections)
+- [ReconnaissanceStageControlPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReconnaissanceStageControlPanel.tsx#L1) (1 connections)
+- [ReconnaissanceStageControlPanel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReconnaissanceStageControlPanel.tsx#L25) (1 connections)
 
 ## Relationships
 
@@ -14,11 +13,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\VehicleFleetList.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx)
+- [frontend\src\components\GroundStation\ReconnaissanceStageControlPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReconnaissanceStageControlPanel.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # MAVLinkService
 
-> God node · 108 connections · [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L268)
+> God node · 109 connections · [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L269)
 
 ## Connections by Relation
 
@@ -16,18 +16,18 @@
 - [[.notifyTelemetry()]] `EXTRACTED`
 - [[.addStatusMessage()]] `EXTRACTED`
 - [[.handleParsedMavlinkMessage()]] `EXTRACTED`
+- [[.commandRTL()]] `EXTRACTED`
 - [[.getHomePoint()]] `EXTRACTED`
 - [[.sendDisarmCommand()]] `EXTRACTED`
-- [[.commandRTL()]] `EXTRACTED`
 - [[.commandTakeoff()]] `EXTRACTED`
+- [[.flyToPosition()]] `EXTRACTED`
 - [[.handleUsbHostStateChange()]] `EXTRACTED`
 - [[.getConnectionState()]] `EXTRACTED`
-- [[.flyToPosition()]] `EXTRACTED`
 - [[.uploadMissionWaypoints()]] `EXTRACTED`
+- [[.isDirectByteTransportOpen()]] `EXTRACTED`
 - [[.sendMavlinkCommandLong()]] `EXTRACTED`
 - [[.subscribeTelemetry()]] `EXTRACTED`
-- [[.isDirectByteTransportOpen()]] `EXTRACTED`
-- [[.isTransportConnected()]] `EXTRACTED`
+- [[.setTargetAltitude()]] `EXTRACTED`
 
 ---
 

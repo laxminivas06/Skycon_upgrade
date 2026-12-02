@@ -1429,7 +1429,7 @@ export class GroundStationMissionService {
         } else if (wp.action === 'ORBIT') {
           cmd = 16; // MAV_CMD_NAV_WAYPOINT
           frame = 6; // MAV_FRAME_GLOBAL_RELATIVE_ALT_INT
-          p2 = (wp as any).param2 || 1.0; // 1m acceptance radius for tight circle tracking
+          p2 = (wp as any).param2 || 2.0; // Smooth tangent transition radius without jerky stops
         }
 
         missionPayload.push({
@@ -1631,7 +1631,8 @@ export class GroundStationMissionService {
       // Step 3: Autonomous Execution
       // If mission is uploaded to Pixhawk EEPROM, engage AUTO mode so the flight controller navigates natively
       if (this.currentMission.isUploaded) {
-        console.log(`[GCS Mission] Mission verified in Pixhawk EEPROM storage. Engaging AUTO flight mode...`);
+        console.log(`[GCS Mission] Mission verified in Pixhawk EEPROM storage. Engaging AUTO flight mode from WP #1...`);
+        await mavlinkService.setCurrentMissionItem(1);
         const autoOk = await mavlinkService.setFlightMode('AUTO');
         if (autoOk) {
           audioService.playBeep(988, 200);

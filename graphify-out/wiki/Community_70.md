@@ -4,20 +4,20 @@
 
 ## Key Concepts
 
-- [MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L1) (5 connections)
-- [formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L35) (1 connections)
-- [getPhaseLabel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L42) (1 connections)
-- [isQrDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L80) (1 connections)
-- [isTargetDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L79) (1 connections)
-- [[liveProgress, setLiveProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L25) (1 connections)
+- [SAE INDIA Drone Tactical Ground Station (Frontend)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/README.md#L1) (5 connections)
+- [Deployment on Netlify](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/README.md#L9) (1 connections)
+- [Environment Variables (Optional)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/README.md#L36) (1 connections)
+- [Local Development](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/README.md#L44) (1 connections)
+- [Method 1: Git Integration (Recommended)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/README.md#L11) (1 connections)
+- [Method 2: Netlify CLI](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/README.md#L26) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 77]] (10 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx)
+- [frontend\README.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/README.md)
 
 ## Audit Trail
 

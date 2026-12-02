@@ -1,15 +1,14 @@
 # Community 72
 
-> 6 nodes · cohesion 0.33
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- [LoiterTestPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestPanel.tsx#L1) (5 connections)
-- [isActive](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestPanel.tsx#L180) (1 connections)
-- [isExecuting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestPanel.tsx#L51) (1 connections)
-- [isPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestPanel.tsx#L181) (1 connections)
-- [[testState, setTestState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestPanel.tsx#L39) (1 connections)
-- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestPanel.tsx#L45) (1 connections)
+- [CollapsibleEventLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L1) (4 connections)
+- [[events, setEvents]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L13) (1 connections)
+- [[isExpanded, setIsExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L12) (1 connections)
+- [latestEvent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L22) (1 connections)
+- [unsub](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L16) (1 connections)
 
 ## Relationships
 
@@ -17,11 +16,11 @@
 
 ## Source Files
 
-- [frontend\src\components\Mission\LoiterTestPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestPanel.tsx)
+- [frontend\src\components\GroundStation\CollapsibleEventLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

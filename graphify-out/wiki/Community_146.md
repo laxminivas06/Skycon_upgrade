@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Checks real-time position against active geofence.         Returns (is_breached](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L453) (0 connections)
+- [Starts MAVLink reader loop and decoupled command dispatcher.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L306) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 
 ## Audit Trail
 

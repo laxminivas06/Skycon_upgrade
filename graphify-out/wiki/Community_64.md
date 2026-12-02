@@ -1,30 +1,29 @@
 # Community 64
 
-> 8 nodes · cohesion 0.25
+> 7 nodes · cohesion 0.29
 
 ## Key Concepts
 
-- [AIChatPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L1) (7 connections)
-- [send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L22) (2 connections)
-- [API_BASE](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L5) (1 connections)
-- [bottomRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L16) (1 connections)
-- [[error, setError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L15) (1 connections)
-- [[input, setInput]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L13) (1 connections)
-- [[loading, setLoading]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L14) (1 connections)
-- [[messages, setMessages]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L10) (1 connections)
+- [SKYCON System — Raspberry Pi 4 Model B Setup Guide](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L1) (6 connections)
+- [1. Operating System Installation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L3) (1 connections)
+- [2. UART Serial Port Configuration](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L8) (1 connections)
+- [3. Python Environment Setup](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L36) (1 connections)
+- [4. Systemd Background Service (skycon.service)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L58) (1 connections)
+- [A. Edit /boot/firmware/config.txt (or /boot/config.txt)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L12) (1 connections)
+- [B. Disable the Linux Serial Console](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L20) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 71]] (12 shared connections)
 
 ## Source Files
 
-- [frontend\src\features\dashboard\AIChatPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx)
+- [docs\hardware\RASPBERRY_PI_SETUP.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md)
 
 ## Audit Trail
 
-- EXTRACTED: 14 (93%)
-- INFERRED: 1 (7%)
+- EXTRACTED: 12 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

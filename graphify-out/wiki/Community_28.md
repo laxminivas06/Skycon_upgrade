@@ -1,35 +1,35 @@
 # Community 28
 
-> 30 nodes · cohesion 0.07
+> 36 nodes · cohesion 0.06
 
 ## Key Concepts
 
-- [PreArmDropdownCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L1) (29 connections)
-- [activeMode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L92) (1 connections)
-- [armableStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L99) (1 connections)
-- [batt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L82) (1 connections)
-- [battStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L83) (1 connections)
-- [cloudSyncStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L89) (1 connections)
-- [ekfStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L79) (1 connections)
-- [failureReason](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L97) (1 connections)
-- [gpsFixStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L68) (1 connections)
-- [gpsSatStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L72) (1 connections)
-- [hasFailures](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L182) (1 connections)
-- [hasHeartbeat](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L57) (1 connections)
-- [hasSomeGps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L67) (1 connections)
-- [hasWaiting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L183) (1 connections)
-- [heartbeatStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L62) (1 connections)
-- [homeStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L75) (1 connections)
-- [is3DFix](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L66) (1 connections)
-- [isArmable](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L98) (1 connections)
-- [isEkfOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L78) (1 connections)
-- [[isExpanded, setIsExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L54) (1 connections)
-- [isOverallReady](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L184) (1 connections)
-- [isPixhawkConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L58) (1 connections)
-- [items](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L101) (1 connections)
-- [modeStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L94) (1 connections)
-- [passedCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L186) (1 connections)
-- *... and 5 more nodes in this community*
+- [PreflightValidationModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L1) (35 connections)
+- [handleLaunch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L336) (2 connections)
+- [allCriticalPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L334) (1 connections)
+- [backendCvPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L154) (1 connections)
+- [batteryPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L142) (1 connections)
+- [boundaryPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L137) (1 connections)
+- [[bypassPrearm, setBypassPrearm]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L59) (1 connections)
+- [cameraPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L147) (1 connections)
+- [checks](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L195) (1 connections)
+- [companionCommPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L161) (1 connections)
+- [[connState, setConnState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L57) (1 connections)
+- [criticalFailed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L333) (1 connections)
+- [currentMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L69) (1 connections)
+- [fcSafetyPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L187) (1 connections)
+- [gpsPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L97) (1 connections)
+- [hasCoordinates](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L92) (1 connections)
+- [hasValidGpsForFence](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L173) (1 connections)
+- [hdop](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L96) (1 connections)
+- [home](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L70) (1 connections)
+- [homePassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L106) (1 connections)
+- [isBatteryCritical](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L143) (1 connections)
+- [isBatteryUnmonitored](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L140) (1 connections)
+- [isGenuineLowBattery](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L141) (1 connections)
+- [isInsideBoundary](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L114) (1 connections)
+- [[isLaunching, setIsLaunching]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L58) (1 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
@@ -37,12 +37,12 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\PreArmDropdownCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx)
+- [frontend\src\features\dashboard\PreflightValidationModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 58 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 70 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

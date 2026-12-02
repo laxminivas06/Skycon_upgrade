@@ -1,74 +1,48 @@
 # Community 31
 
-> 26 nodes · cohesion 0.09
+> 27 nodes · cohesion 0.08
 
 ## Key Concepts
 
-- [AuthService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L17) (9 connections)
-- [TestSystemStartupValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L28) (7 connections)
-- [.authenticate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L55) (5 connections)
-- [._initialize_users()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L44) (5 connections)
-- [._hash_password()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L34) (4 connections)
-- [.validate_token()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L76) (4 connections)
-- [.test_03_authentication_and_token_validation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L62) (4 connections)
-- [Verify lightweight health probes and multi-subsystem diagnostics.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L78) (3 connections)
-- [.test_04_health_endpoints_and_probes()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L77) (3 connections)
-- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L28) (2 connections)
-- [.logout()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L93) (2 connections)
-- [auth_service.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L1) (2 connections)
-- [.test_01_environment_configuration_loading()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L35) (2 connections)
-- [test_system_startup.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L1) (2 connections)
-- [SKYCON System — Authentication & Access Control Service PBKDF2/SHA-256 Salted P](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L1) (1 connections)
-- [Manages secure authentication, token generation, and role-based permissions.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L18) (1 connections)
-- [Derives a secure 256-bit key using PBKDF2 with 100,000 SHA-256 iterations.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L35) (1 connections)
-- [Initializes default hashed user credentials in memory.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L45) (1 connections)
-- [Verifies credentials and returns user profile if valid.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L56) (1 connections)
-- [Validates an active session token and checks expiration.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L77) (1 connections)
-- [Invalidates an active session token.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L94) (1 connections)
-- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L1) (1 connections)
-- [Validates cold startup, configuration parameters, and health monitoring.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L29) (1 connections)
-- [Verify settings load required base paths, ports, and safety defaults.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L36) (1 connections)
-- [Verify authentication service issues and validates session tokens.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L63) (1 connections)
-- *... and 1 more nodes in this community*
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class AuthService {
-        +auth_service.py()
-        +.__init__()
-        +._hash_password()
-        +._initialize_users()
-        +.authenticate()
-        +.validate_token()
-        +.logout()
-        +.list_roles()
-    }
-    class TestSystemStartupValidation {
-        +test_system_startup.py()
-        +.setUp()
-        +.test_01_environment_configuration_loading()
-        +.test_02_storage_integrity_and_checksum()
-        +.test_03_authentication_and_token_validation()
-        +.test_04_health_endpoints_and_probes()
-    }
-```
+- [FlightParams.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L1) (28 connections)
+- [handleExecuteVerticalAlt()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L146) (4 connections)
+- [handleNudgeAltitude()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L161) (3 connections)
+- [[altitude, setAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L19) (1 connections)
+- [[autoContinue, setAutoContinue]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L23) (1 connections)
+- [[circleRadius, setCircleRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L26) (1 connections)
+- [[climbFirst, setClimbFirst]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L57) (1 connections)
+- [[climbRate, setClimbRate]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L49) (1 connections)
+- [[criticalVoltage, setCriticalVoltage]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L61) (1 connections)
+- [[descentRate, setDescentRate]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L50) (1 connections)
+- [[faceWaypoint, setFaceWaypoint]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L22) (1 connections)
+- [[isExecutingVertical, setIsExecutingVertical]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L45) (1 connections)
+- [[isSaving, setIsSaving]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L31) (1 connections)
+- [[linkTimeoutSec, setLinkTimeoutSec]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L62) (1 connections)
+- [[loiterRadius, setLoiterRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L51) (1 connections)
+- [[lowBatteryVoltage, setLowBatteryVoltage]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L60) (1 connections)
+- [[navAcceleration, setNavAcceleration]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L52) (1 connections)
+- [[rtlAltitude, setRtlAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L55) (1 connections)
+- [[rtlDelay, setRtlDelay]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L56) (1 connections)
+- [[saveStatus, setSaveStatus]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L32) (1 connections)
+- [[speed, setSpeed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L21) (1 connections)
+- [[tab, setTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L16) (1 connections)
+- [unsubAlt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L35) (1 connections)
+- [unsubRadius](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L37) (1 connections)
+- [unsubSpeed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L36) (1 connections)
+- *... and 2 more nodes in this community*
 
 ## Relationships
 
-- [[Community 14]] (11 shared connections)
-- [[Community 11]] (3 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [backend\auth_service.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py)
-- [tests\validation\test_system_startup.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py)
+- [frontend\src\features\dashboard\FlightParams.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 56 (85%)
-- INFERRED: 10 (15%)
+- EXTRACTED: 56 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

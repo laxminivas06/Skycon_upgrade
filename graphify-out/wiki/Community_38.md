@@ -25,7 +25,7 @@
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 37]] (34 shared connections)
 
 ## Source Files
 

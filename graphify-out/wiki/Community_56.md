@@ -1,20 +1,19 @@
 # Community 56
 
-> 11 nodes · cohesion 0.18
+> 10 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- [MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L1) (10 connections)
-- [displayProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L77) (1 connections)
-- [displayStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L75) (1 connections)
-- [displayWpProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L76) (1 connections)
-- [[distToNextWp, setDistToNextWp]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L41) (1 connections)
-- [[engineProgress, setEngineProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L40) (1 connections)
-- [[engineState, setEngineState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L39) (1 connections)
-- [[mission, setMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L36) (1 connections)
-- [totalWaypoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L74) (1 connections)
-- [unsubEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L48) (1 connections)
-- [unsubMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L44) (1 connections)
+- [RouteSummaryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L1) (9 connections)
+- [formatDuration()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L47) (1 connections)
+- [handleSaveRoute()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L66) (1 connections)
+- [maxDurationSec](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L45) (1 connections)
+- [outboundWaypointsCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L53) (1 connections)
+- [returnLabel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L57) (1 connections)
+- [returnWaypointsCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L54) (1 connections)
+- [[saveStatus, setSaveStatus]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L42) (1 connections)
+- [totalWaypointsCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L55) (1 connections)
+- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L44) (1 connections)
 
 ## Relationships
 
@@ -22,11 +21,11 @@
 
 ## Source Files
 
-- [frontend\src\features\dashboard\MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx)
+- [frontend\src\components\GroundStation\RouteSummaryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

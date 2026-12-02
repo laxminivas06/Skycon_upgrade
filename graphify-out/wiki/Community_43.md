@@ -1,40 +1,40 @@
 # Community 43
 
-> 15 nodes · cohesion 0.20
+> 15 nodes · cohesion 0.21
 
 ## Key Concepts
 
-- [VisionHeatmapService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L49) (14 connections)
-- [.refreshData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L125) (5 connections)
-- [.handleHeatmapUpdate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L147) (4 connections)
-- [.handleObjectsUpdate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L166) (4 connections)
-- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L58) (3 connections)
-- [.startPolling()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L113) (3 connections)
-- [.initSocketListener()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L63) (2 connections)
-- [.notifyHeatmap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L220) (2 connections)
-- [.notifyObjects()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L226) (2 connections)
-- [visionHeatmapService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L1) (1 connections)
-- [.getLatestHeatmap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L196) (1 connections)
-- [.getObjectQueue()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L204) (1 connections)
-- [.getObjects()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L200) (1 connections)
-- [.subscribeHeatmap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L208) (1 connections)
-- [.subscribeObjects()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L214) (1 connections)
+- [WebSerialTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L3) (14 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L39) (4 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L35) (3 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L153) (3 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L182) (3 connections)
+- [.startReader()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L99) (3 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L17) (2 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L122) (2 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L149) (2 connections)
+- [.notifyData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L178) (2 connections)
+- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L157) (2 connections)
+- [WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L1) (1 connections)
+- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L186) (1 connections)
+- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L168) (1 connections)
+- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L173) (1 connections)
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class VisionHeatmapService {
-        +visionHeatmapService.ts()
+    class WebSerialTransport {
+        +WebSerialTransport.ts()
         +.constructor()
-        +.initSocketListener()
-        +.startPolling()
-        +.refreshData()
-        +.handleHeatmapUpdate()
-        +.handleObjectsUpdate()
-        +.getLatestHeatmap()
-        +.getObjects()
-        +.getObjectQueue()
+        +.isAvailable()
+        +.connect()
+        +.startReader()
+        +.disconnect()
+        +.isConnected()
+        +.isReady()
+        +.send()
+        +.subscribeData()
     }
 ```
 
@@ -44,12 +44,12 @@ classDiagram
 
 ## Source Files
 
-- [frontend\src\services\visionHeatmapService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts)
+- [frontend\src\services\transports\WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 42 (93%)
-- INFERRED: 3 (7%)
+- EXTRACTED: 44 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

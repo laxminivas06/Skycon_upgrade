@@ -1,15 +1,14 @@
 # Community 71
 
-> 6 nodes · cohesion 0.33
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- [CircleTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L1) (5 connections)
-- [[config, setConfig]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L22) (1 connections)
-- [isExecuting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L37) (1 connections)
-- [[isModalOpen, setIsModalOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L20) (1 connections)
-- [[testState, setTestState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L21) (1 connections)
-- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L31) (1 connections)
+- [FlightModeSelector.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L1) (4 connections)
+- [ALL_FLIGHT_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L28) (1 connections)
+- [FlightModeSelector()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L118) (1 connections)
+- [isActive](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L309) (1 connections)
+- [isPending](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx#L310) (1 connections)
 
 ## Relationships
 
@@ -17,11 +16,11 @@
 
 ## Source Files
 
-- [frontend\src\components\Mission\CircleTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx)
+- [frontend\src\components\common\FlightModeSelector.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/FlightModeSelector.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

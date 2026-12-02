@@ -1,11 +1,14 @@
 # Flight Control & Georeferencing
 
-> 539 nodes · cohesion 0.01
+> 507 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- [Georeferencer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L157) (83 connections)
-- [CameraIntrinsics3D](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L48) (82 connections)
+- [Georeferencer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L157) (128 connections)
+- [CameraIntrinsics3D](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L48) (127 connections)
+- [CameraState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py#L64) (93 connections)
+- [GeorefHonestyLevel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L39) (86 connections)
+- [TimeSyncStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L40) (86 connections)
 - [LocalPersistenceManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L97) (64 connections)
 - [HeatmapEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/heatmap_engine.py#L43) (63 connections)
 - [CapturedFrame](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/v4l2_capture.py#L44) (56 connections)
@@ -16,20 +19,17 @@
 - [WeChatQRDetector](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L246) (50 connections)
 - **str** (49 connections)
 - [MockAutopilot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L52) (48 connections)
-- [CameraState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py#L64) (48 connections)
 - [QRDetectionResult](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L53) (44 connections)
 - [CompanionVisionNode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/companion_vision_node.py#L87) (43 connections)
 - [TelemetrySnapshot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L76) (43 connections)
-- [TelemetryState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L12) (41 connections)
-- [GeorefHonestyLevel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L39) (41 connections)
-- [TimeSyncStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L40) (41 connections)
-- [get_telemetry()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py#L323) (40 connections)
 - [TestPhase4VisionPerception](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase4_vision_perception.py#L95) (39 connections)
 - [V4L2CapturePipeline](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/v4l2_capture.py#L54) (39 connections)
 - [SmartphoneCameraConfig](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py#L162) (37 connections)
 - [MissionState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py#L22) (36 connections)
-- [PinholeTargetResolver](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/localization.py#L22) (34 connections)
-- *... and 514 more nodes in this community*
+- [BrakeController](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/brake_controller.py#L59) (33 connections)
+- [SpatialCell](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L65) (33 connections)
+- [SpatialGrid](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L206) (33 connections)
+- *... and 482 more nodes in this community*
 
 ## Class Diagram
 
@@ -46,27 +46,6 @@ classDiagram
         +.test_mathematical_linear_scaling_and_symmetry()
         +.test_optical_distortion_undistortion_stability()
     }
-    class AutopilotInterface {
-        +autopilot.py()
-        +.connect()
-        +.command_yaw()
-        +.hold_position()
-        +.fly_to_position()
-        +.command_rtl()
-        +.get_telemetry()
-        +.disconnect()
-    }
-    class MavlinkAutopilot {
-        +autopilot.py()
-        +.__init__()
-        +.connect()
-        +.command_yaw()
-        +.hold_position()
-        +.fly_to_position()
-        +.command_rtl()
-        +.get_telemetry()
-        +.disconnect()
-    }
     class MockAutopilot {
         +autopilot.py()
         +.__init__()
@@ -77,9 +56,6 @@ classDiagram
         +.command_rtl()
         +.get_telemetry()
         +.disconnect()
-    }
-    class TelemetryState {
-        +autopilot.py()
     }
     class BrakeController {
         +brake_controller.py()
@@ -123,9 +99,17 @@ classDiagram
         +config.py()
         +.__post_init__()
     }
-    class EdgeMissionConfig {
-        +config.py()
-        +.get_compiled_regex()
+    class CoveragePlanResult {
+        +coverage_planner.py()
+        +.to_dict()
+    }
+    class CoverageTracker {
+        +coverage_tracker.py()
+        +.__init__()
+        +.initialize_grid()
+        +.update_coverage()
+        +.get_status()
+        +.reset()
     }
     class CameraIntrinsics {
         +drone_config.py()
@@ -181,20 +165,17 @@ classDiagram
         +.get_layer_c_targets()
         +.get_summary()
     }
-    class PinholeTargetResolver {
-        +localization.py()
+    class ObservationManager {
+        +observation_manager.py()
         +.__init__()
-        +.pixel_to_body_offset()
-        +.resolve_target()
-    }
-    class TargetDisplacement {
-        +localization.py()
-    }
-    class CommandStatus {
-        +mavlink_multiplexer.py()
-    }
-    class ConnectionState {
-        +mavlink_multiplexer.py()
+        +.configure_mission()
+        +.start_stage_a()
+        +.process_flight_telemetry()
+        +.process_visual_observation()
+        +.complete_stage_a_and_prepare_stage_b()
+        +.start_stage_b()
+        +.get_recon_status_summary()
+        +._is_within_approved_boundary()
     }
     class ReconStage {
         +observation_manager.py()
@@ -203,9 +184,6 @@ classDiagram
         +persistence.py()
     }
     class CameraIntrinsicsRecord {
-        +persistence.py()
-    }
-    class DecodedPayloadRecord {
         +persistence.py()
     }
     class DroneStateRecord {
@@ -355,17 +333,12 @@ classDiagram
     class TimeSyncStatus {
         +telemetry_sync.py()
     }
-    class TestDroneCoreEdgeMission {
-        +test_drone_core_edge.py()
+    class TestCameraPipelineValidation {
+        +test_camera_pipeline.py()
         +.setUp()
-        +.tearDown()
-        +.test_pinhole_target_resolution_center()
-        +.test_pinhole_target_resolution_offsets_and_headings()
-        +.test_haversine_distance_accuracy()
-        +.test_nonblocking_fsm_initial_state_and_start()
-        +.test_dynamic_zoom_sweep_and_yaw_scanning()
-        +.test_candidate_verification_and_false_alarm_recovery()
-        +.test_full_mission_lifecycle_to_rtl()
+        +.test_01_camera_state_reporting()
+        +.test_02_frame_push_endpoint()
+        +.test_03_camera_freshness_latency_guard()
     }
     class TestMilestone2EdgeVisionAndGeoreferencing {
         +test_drone_core_m2.py()
@@ -408,38 +381,10 @@ classDiagram
     class V4L2Config {
         +v4l2_capture.py()
     }
-    class DecodeResult {
-        +vision.py()
-    }
-    class OnboardVisionEngine {
-        +vision.py()
-        +.__init__()
-        +.start()
-        +.stop()
-        +.submit_frame()
-        +.get_latest_result()
-        +.step_dynamic_zoom()
-        +.set_zoom()
-        +._cv_worker_loop()
-        +.detect_candidate()
-    }
-    class VisionCandidate {
-        +vision.py()
-    }
     AdversarialGeoreferencingTests --> CameraIntrinsics3D
     AdversarialGeoreferencingTests --> GeoreferenceResult
     AdversarialGeoreferencingTests --> Georeferencer
-    MockAutopilot <|-- AutopilotInterface
-    MavlinkAutopilot <|-- AutopilotInterface
-    AutopilotInterface --> MissionState
-    AutopilotInterface --> AutonomousEdgeMissionFSM
-    AutopilotInterface <|-- MavlinkAutopilot
-    AutopilotInterface <|-- MockAutopilot
-    MockAutopilot --> TestDroneCoreEdgeMission
     MockAutopilot --> TestPhase4VisionPerception
-    TelemetryState --> MissionState
-    TelemetryState --> AutonomousEdgeMissionFSM
-    TelemetryState --> TestDroneCoreEdgeMission
     BrakeController --> _MockMavlinkConsts
     BrakeController --> _MockMavutil
     BrakeController --> CompanionVisionNode
@@ -500,38 +445,13 @@ classDiagram
     CameraIntrinsics --> _MockMavlinkConsts
     CameraIntrinsics --> _MockMavutil
     CameraIntrinsics --> CompanionVisionNode
-    CameraIntrinsics --> TargetDisplacement
-    CameraIntrinsics --> PinholeTargetResolver
-    EdgeMissionConfig --> MissionState
-    EdgeMissionConfig --> AutonomousEdgeMissionFSM
-    EdgeMissionConfig --> VisionCandidate
-    EdgeMissionConfig --> DecodeResult
-    EdgeMissionConfig --> OnboardVisionEngine
-    CameraIntrinsics --> TestDroneCoreEdgeMission
-    EdgeMissionConfig --> TestDroneCoreEdgeMission
-    AutonomousEdgeMissionFSM --> TelemetryState
-    AutonomousEdgeMissionFSM --> AutopilotInterface
-    AutonomousEdgeMissionFSM --> EdgeMissionConfig
-    AutonomousEdgeMissionFSM --> PinholeTargetResolver
-    AutonomousEdgeMissionFSM --> TargetDisplacement
-    AutonomousEdgeMissionFSM --> OnboardVisionEngine
-    AutonomousEdgeMissionFSM --> VisionCandidate
-    AutonomousEdgeMissionFSM --> DecodeResult
+    CoveragePlanResult --> ReconStage
+    CoveragePlanResult --> ObservationManager
+    CoverageTracker --> ReconStage
+    CoverageTracker --> ObservationManager
     AutonomousEdgeMissionFSM --> LocalPersistenceManager
-    AutonomousEdgeMissionFSM --> DecodedPayloadRecord
-    AutonomousEdgeMissionFSM --> TestDroneCoreEdgeMission
     AutonomousEdgeMissionFSM --> TestPhase4VisionPerception
-    MissionState --> TelemetryState
-    MissionState --> AutopilotInterface
-    MissionState --> EdgeMissionConfig
-    MissionState --> PinholeTargetResolver
-    MissionState --> TargetDisplacement
-    MissionState --> OnboardVisionEngine
-    MissionState --> VisionCandidate
-    MissionState --> DecodeResult
     MissionState --> LocalPersistenceManager
-    MissionState --> DecodedPayloadRecord
-    MissionState --> TestDroneCoreEdgeMission
     MissionState --> TestPhase4VisionPerception
     CameraIntrinsics3D --> _MockMavlinkConsts
     CameraIntrinsics3D --> _MockMavutil
@@ -565,18 +485,16 @@ classDiagram
     HeatmapEngine --> TargetManager
     HeatmapEngine --> TargetRecord
     HeatmapEngine --> ReconStage
+    HeatmapEngine --> ObservationManager
     HeatmapEngine --> TestPhase4VisionPerception
-    PinholeTargetResolver --> CameraIntrinsics
-    PinholeTargetResolver --> MissionState
-    PinholeTargetResolver --> AutonomousEdgeMissionFSM
-    PinholeTargetResolver --> TestDroneCoreEdgeMission
-    TargetDisplacement --> CameraIntrinsics
-    TargetDisplacement --> MissionState
-    TargetDisplacement --> AutonomousEdgeMissionFSM
+    ObservationManager --> CoveragePlanResult
+    ObservationManager --> CoverageTracker
+    ObservationManager --> HeatmapEngine
+    ObservationManager --> TargetRecord
+    ReconStage --> CoveragePlanResult
+    ReconStage --> CoverageTracker
     ReconStage --> HeatmapEngine
     ReconStage --> TargetRecord
-    DecodedPayloadRecord --> MissionState
-    DecodedPayloadRecord --> AutonomousEdgeMissionFSM
     GeoreferencedDetectionRecord --> _MockMavlinkConsts
     GeoreferencedDetectionRecord --> _MockMavutil
     GeoreferencedDetectionRecord --> CompanionVisionNode
@@ -586,7 +504,6 @@ classDiagram
     LocalPersistenceManager --> CompanionVisionNode
     LocalPersistenceManager --> MissionState
     LocalPersistenceManager --> AutonomousEdgeMissionFSM
-    LocalPersistenceManager --> TestDroneCoreEdgeMission
     LocalPersistenceManager --> TestMilestone2EdgeVisionAndGeoreferencing
     QRCandidateTracker --> TestPhase4VisionPerception
     QRDetectionResult --> _MockMavlinkConsts
@@ -613,6 +530,7 @@ classDiagram
     TargetStatus --> HeatmapEngine
     CameraState --> CapturedFrame
     CameraState --> TestPhase4VisionPerception
+    CameraState --> TestCameraPipelineValidation
     CapturedFrame --> CapturedFrame
     FrameQualityMetrics --> CapturedFrame
     FrameQualityMetrics --> TestPhase4VisionPerception
@@ -631,6 +549,7 @@ classDiagram
     TargetManager --> HeatmapEngine
     TargetRecord --> HeatmapEngine
     TargetRecord --> ReconStage
+    TargetRecord --> ObservationManager
     TelemetrySnapshot --> _MockMavlinkConsts
     TelemetrySnapshot --> _MockMavutil
     TelemetrySnapshot --> CompanionVisionNode
@@ -643,14 +562,7 @@ classDiagram
     TelemetrySyncBuffer --> TestPhase4VisionPerception
     TimeSynchronizationService --> TestPhase4VisionPerception
     TimeSyncStatus --> TestPhase4VisionPerception
-    TestDroneCoreEdgeMission --> TelemetryState
-    TestDroneCoreEdgeMission --> MockAutopilot
-    TestDroneCoreEdgeMission --> CameraIntrinsics
-    TestDroneCoreEdgeMission --> EdgeMissionConfig
-    TestDroneCoreEdgeMission --> MissionState
-    TestDroneCoreEdgeMission --> AutonomousEdgeMissionFSM
-    TestDroneCoreEdgeMission --> PinholeTargetResolver
-    TestDroneCoreEdgeMission --> LocalPersistenceManager
+    TestCameraPipelineValidation --> CameraState
     TestMilestone2EdgeVisionAndGeoreferencing --> BrakingKinematics
     TestMilestone2EdgeVisionAndGeoreferencing --> BrakeController
     TestMilestone2EdgeVisionAndGeoreferencing --> CompanionVisionNode
@@ -709,46 +621,38 @@ classDiagram
     V4L2Config --> _MockMavutil
     V4L2Config --> CompanionVisionNode
     V4L2Config --> TestMilestone2EdgeVisionAndGeoreferencing
-    DecodeResult --> EdgeMissionConfig
-    DecodeResult --> MissionState
-    DecodeResult --> AutonomousEdgeMissionFSM
-    OnboardVisionEngine --> EdgeMissionConfig
-    OnboardVisionEngine --> MissionState
-    OnboardVisionEngine --> AutonomousEdgeMissionFSM
-    VisionCandidate --> EdgeMissionConfig
-    VisionCandidate --> MissionState
-    VisionCandidate --> AutonomousEdgeMissionFSM
 ```
 
 ## Relationships
 
-- [[Community 1]] (1141 shared connections)
-- [[Community 5]] (231 shared connections)
-- [[Community 2]] (45 shared connections)
-- [[Community 4]] (22 shared connections)
-- [[Community 3]] (12 shared connections)
-- [[Community 11]] (6 shared connections)
-- [[Community 17]] (3 shared connections)
-- [[Community 57]] (1 shared connections)
+- [[Community 3]] (1174 shared connections)
+- [[Community 2]] (79 shared connections)
+- [[Community 6]] (71 shared connections)
+- [[Community 4]] (48 shared connections)
+- [[Community 7]] (12 shared connections)
+- [[Community 1]] (11 shared connections)
+- [[Community 11]] (3 shared connections)
+- [[Community 10]] (1 shared connections)
+- [[Community 55]] (1 shared connections)
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\main.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/main.py)
 - [backend\autopilot.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py)
 - [backend\brake_controller.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/brake_controller.py)
 - [backend\companion_vision_node.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/companion_vision_node.py)
 - [backend\config.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/config.py)
+- [backend\coverage_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py)
+- [backend\coverage_tracker.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_tracker.py)
 - [backend\drone_config.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/drone_config.py)
 - [backend\fsm.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py)
 - [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py)
 - [backend\heatmap_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/heatmap_engine.py)
 - [backend\localization.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/localization.py)
 - [backend\main.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/main.py)
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 - [backend\observation_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/observation_manager.py)
 - [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
 - [backend\qr_detector.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py)
-- [backend\server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py)
 - [backend\spatial_grid.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py)
 - [backend\stream_capture.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py)
 - [backend\system_health.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/system_health.py)
@@ -756,8 +660,8 @@ classDiagram
 
 ## Audit Trail
 
-- EXTRACTED: 1429 (31%)
-- INFERRED: 3196 (69%)
+- EXTRACTED: 1213 (27%)
+- INFERRED: 3279 (73%)
 - AMBIGUOUS: 0 (0%)
 
 ---

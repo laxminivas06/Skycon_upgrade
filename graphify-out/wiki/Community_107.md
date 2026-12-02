@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Backward compatibility property.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L109) (0 connections)
+- [mission.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/mission.ts#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\spatial_grid.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\types\mission.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/mission.ts)
 
 ## Audit Trail
 

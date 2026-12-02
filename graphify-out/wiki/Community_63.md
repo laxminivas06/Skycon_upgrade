@@ -1,30 +1,28 @@
 # Community 63
 
-> 9 nodes · cohesion 0.22
+> 7 nodes · cohesion 0.29
 
 ## Key Concepts
 
-- [FlightOperationsCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L1) (8 connections)
-- [[engineState, setEngineState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L33) (1 connections)
-- [handleUploadClick()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L52) (1 connections)
-- [[isUploading, setIsUploading]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L34) (1 connections)
-- [[mission, setMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L30) (1 connections)
-- [totalWps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L50) (1 connections)
-- [unsubEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L41) (1 connections)
-- [unsubMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L38) (1 connections)
-- [[uploadNotice, setUploadNotice]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L35) (1 connections)
+- [SKYCON — STARTUP, SHUTDOWN & EMERGENCY RECOVERY PROCEDURES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L1) (6 connections)
+- [1. COLD STARTUP SEQUENCE (ORDERED)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L7) (1 connections)
+- [2. CONTROLLED SHUTDOWN SEQUENCE (ORDERED)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L59) (1 connections)
+- [3. IN-FLIGHT EMERGENCY RECOVERY PROCEDURES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L81) (1 connections)
+- [Detailed Execution Steps:](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L30) (1 connections)
+- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L2) (1 connections)
+- [Standard Operating Procedures for Cold Boot, In-Flight Recov](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L3) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 70]] (12 shared connections)
 
 ## Source Files
 
-- [frontend\src\features\dashboard\FlightOperationsCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx)
+- [docs\deployment\STARTUP_AND_SHUTDOWN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md)
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
+- EXTRACTED: 12 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

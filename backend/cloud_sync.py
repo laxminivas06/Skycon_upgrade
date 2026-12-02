@@ -44,7 +44,7 @@ class CloudSyncService:
         sync_interval_s: float = 0.25,
         max_spool_records: int = 500
     ):
-        raw_cloud = cloud_url or os.environ.get("SKYCON_CLOUD_URL", "https://teamskycon.pythonanywhere.com").rstrip("/")
+        raw_cloud = cloud_url.rstrip("/") if cloud_url is not None else os.environ.get("SKYCON_CLOUD_URL", "https://teamskycon.pythonanywhere.com").rstrip("/")
         # Prevent cloud server from attempting to sync to itself
         is_cloud_server = bool(os.environ.get("PYTHONANYWHERE_DOMAIN") or os.environ.get("PYTHONANYWHERE_SITE"))
         self.cloud_url = "" if is_cloud_server else raw_cloud
@@ -67,6 +67,10 @@ class CloudSyncService:
 
         # Synced event IDs to prevent duplicates
         self._synced_event_hashes: set = set()
+        # Executed command IDs to prevent duplicate execution on retries
+        self._executed_cmd_ids: List[str] = []
+        # Buffered mission upload status reports awaiting cloud confirmation
+        self._upload_results_buffer: List[Dict[str, Any]] = []
 
     def start(self):
         """Starts asynchronous background synchronization worker."""
@@ -131,6 +135,8 @@ class CloudSyncService:
 
     def _perform_sync_cycle(self) -> bool:
         """Executes a single synchronization transaction."""
+        if not self.cloud_url:
+            return False
         snapshot = self._build_sync_payload()
 
         # 1. Attempt to send current state
@@ -144,6 +150,11 @@ class CloudSyncService:
                 self.last_sync_time = time.time()
                 self.last_latency_ms = round(latency, 1)
                 self.total_packets_synced += 1
+
+                # Clear buffered upload results now delivered in sync payload
+                if self._upload_results_buffer and isinstance(snapshot, dict) and snapshot.get("mission_upload_results"):
+                    delivered_ids = {r.get("upload_id") for r in snapshot.get("mission_upload_results", []) if isinstance(r, dict)}
+                    self._upload_results_buffer = [r for r in self._upload_results_buffer if r.get("upload_id") not in delivered_ids]
 
                 # Execute pending operator commands from cloud GCS
                 if resp_payload and isinstance(resp_payload, dict):
@@ -169,9 +180,17 @@ class CloudSyncService:
         """Executes operator flight commands retrieved from cloud queue."""
         executed_any = False
         for cmd in commands:
+            cmd_id = cmd.get("id")
+            if cmd_id:
+                if cmd_id in self._executed_cmd_ids:
+                    continue
+                self._executed_cmd_ids.append(cmd_id)
+                if len(self._executed_cmd_ids) > 200:
+                    self._executed_cmd_ids = self._executed_cmd_ids[-100:]
+
             cmd_type = cmd.get("command")
             params = cmd.get("params", {})
-            logger.info(f"[CloudSync] Executing cloud command: {cmd_type} (params: {params})")
+            logger.info(f"[CloudSync] Executing cloud command: {cmd_type} (id={cmd_id})")
             try:
                 if cmd_type == "SET_MODE":
                     mode = params.get("mode", "LOITER")
@@ -187,13 +206,75 @@ class CloudSyncService:
                     mavlink_mux.arm_motors_verified(True, force=params.get("force", False))
                     executed_any = True
                 elif cmd_type == "DISARM":
-                    mavlink_mux.arm_motors_verified(False)
+                    mavlink_mux.arm_motors_verified(False, force=params.get("force", False))
                     executed_any = True
                 elif cmd_type == "TAKEOFF":
                     mavlink_mux.takeoff_verified(float(params.get("altitude", 10.0)))
                     executed_any = True
                 elif cmd_type == "LAND":
                     mavlink_mux.land_verified()
+                    executed_any = True
+                elif cmd_type == "ORBIT":
+                    mavlink_mux.send_orbit(
+                        radius_m=float(params.get("radius", 5.0)),
+                        velocity_mps=float(params.get("speed", 2.0)),
+                        lat=float(params.get("lat", 0.0)),
+                        lon=float(params.get("lon", 0.0)),
+                        alt_m=float(params.get("alt", 5.0))
+                    )
+                    executed_any = True
+                elif cmd_type == "REPOSITION":
+                    mavlink_mux.reposition(
+                        lat=float(params.get("lat", 0.0)),
+                        lon=float(params.get("lon", 0.0)),
+                        alt_m=float(params.get("alt", 5.0)),
+                        speed_mps=float(params.get("speed", 2.0))
+                    )
+                    executed_any = True
+                elif cmd_type == "CHANGE_ALTITUDE":
+                    mavlink_mux.change_altitude(float(params.get("altitude", 10.0)))
+                    executed_any = True
+                elif cmd_type == "SET_YAW":
+                    mavlink_mux.set_yaw(
+                        angle_deg=float(params.get("angle", 0.0)),
+                        rate_dps=float(params.get("rate", 25.0)),
+                        direction=int(params.get("direction", 1)),
+                        is_relative=int(params.get("relative", 0))
+                    )
+                    executed_any = True
+                elif cmd_type == "CLEAR_MISSION":
+                    mavlink_mux.clear_mission()
+                    executed_any = True
+                elif cmd_type == "SET_CURRENT_WP":
+                    mavlink_mux.set_current_mission_item(int(params.get("seq", 1)))
+                    executed_any = True
+                elif cmd_type == "START_MISSION":
+                    mavlink_mux.start_mission()
+                    executed_any = True
+                elif cmd_type == "UPLOAD_MISSION":
+                    wps = params.get("waypoints", [])
+                    upload_id = params.get("upload_id", f"up_{int(time.time()*1000)}")
+                    timeout_s = max(12.0, len(wps) * 1.2)
+                    ok, res_str, code = mavlink_mux.upload_mission(wps, timeout_s=timeout_s)
+                    if ok:
+                        mission_engine.waypoints = wps
+                    report = {
+                        "upload_id": upload_id,
+                        "success": ok,
+                        "status": "COMPLETED" if ok else "FAILED",
+                        "message": f"Mission uploaded to Pixhawk via Raspberry Pi 4 UART ({len(wps)} waypoints) [{res_str}] ✓" if ok else f"Pixhawk UART rejected mission upload: {res_str}",
+                        "code": code,
+                        "waypointCount": len(wps),
+                        "timestamp": time.time()
+                    }
+                    delivered = False
+                    if self.cloud_url:
+                        delivered, _, _ = self._dispatch_post(f"{self.cloud_url}/api/sync/mission-status", report, timeout_s=4.0)
+                    if not delivered:
+                        with self._lock:
+                            self._upload_results_buffer.append(report)
+                            if len(self._upload_results_buffer) > 20:
+                                self._upload_results_buffer = self._upload_results_buffer[-20:]
                     executed_any = True
             except Exception as e:
                 logger.error(f"[CloudSync] Error executing command {cmd_type}: {e}")
@@ -217,6 +298,9 @@ class CloudSyncService:
             "mission": status,
             "hash": compute_sha256({"t": telem.get("timestamp"), "m": status.get("state")})
         }
+        with self._lock:
+            if self._upload_results_buffer:
+                payload["mission_upload_results"] = list(self._upload_results_buffer)
         return payload
 
     def _spool_payload(self, payload: Dict[str, Any]):
