@@ -20,6 +20,8 @@ import { MultiRoleSimBench } from './components/Testbench/MultiRoleSimBench';
 import { MissionHistoryModal } from './components/History/MissionHistoryModal';
 import { QrAlertHUD } from './components/common/QrAlertHUD';
 import { GlobalErrorHUD } from './components/common/GlobalErrorHUD';
+import { ErrorMonitorPanel } from './components/ErrorMonitor/ErrorMonitorPanel';
+import './services/errorMonitorService';
 
 export const App: React.FC = () => {
   const [session, setSession] = useState<UserSession | null>(authService.getSession());
@@ -127,8 +129,21 @@ export const App: React.FC = () => {
   };
 
   const handleLogout = () => {
+    if (typeof window !== 'undefined' && (window.location.pathname === '/errors' || window.location.search.includes('panel=errors'))) {
+      window.history.replaceState({}, '', '/');
+    }
     authService.logout();
   };
+
+  // Direct URL route for Live Error Monitor (?panel=errors or /errors)
+  const isDirectErrorMonitorUrl =
+    typeof window !== 'undefined' &&
+    (window.location.pathname === '/errors' ||
+      new URLSearchParams(window.location.search).get('panel') === 'errors');
+
+  if (isDirectErrorMonitorUrl) {
+    return <ErrorMonitorPanel onLogout={handleLogout} />;
+  }
 
   // Check for Dev-only fixture mode (?fixture=reference)
   const isFixtureMode =
@@ -207,6 +222,11 @@ export const App: React.FC = () => {
         </main>
       </div>
     );
+  }
+
+  // Dedicated Error & Issue Monitor Experience
+  if (currentRole === 'ERROR_MONITOR') {
+    return <ErrorMonitorPanel onLogout={handleLogout} />;
   }
 
   // Dedicated Drone Core Experience (Unified Optical Recon & Streaming Cockpit)

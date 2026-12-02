@@ -70,6 +70,8 @@ export const Header: React.FC<HeaderProps> = ({
         return 'SKYCON FIELD RUNNER UNIT';
       case 'TESTBENCH':
         return 'FIELD OPS SIMULATOR & TESTBENCH';
+      case 'ERROR_MONITOR':
+        return 'LIVE ERROR & ISSUE MONITOR';
       default:
         return 'SKYCON MISSION SYSTEM (ADDC 2026)';
     }
@@ -83,6 +85,8 @@ export const Header: React.FC<HeaderProps> = ({
         return 'bg-amber-500/20 text-amber-400 border-amber-500/40';
       case 'RUNNER':
         return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40';
+      case 'ERROR_MONITOR':
+        return 'bg-rose-500/20 text-rose-400 border-rose-500/40';
       default:
         return 'bg-purple-500/20 text-purple-400 border-purple-500/40';
     }

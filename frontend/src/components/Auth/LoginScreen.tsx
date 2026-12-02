@@ -11,7 +11,8 @@ import {
   Eye, 
   EyeOff, 
   AlertCircle,
-  Loader2
+  Loader2,
+  ShieldAlert
 } from 'lucide-react';
 import { ThemeController } from '../common/ThemeController';
 
@@ -29,6 +30,11 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSelectInterface = (role: AppRole) => {
+    if (role === 'ERROR_MONITOR') {
+      authService.quickLogin('ERROR_MONITOR');
+      onLoginSuccess('ERROR_MONITOR');
+      return;
+    }
     setSelectedRole(role);
     setErrorMsg(null);
     setPasskey('');
@@ -89,6 +95,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
       desc: 'Tactical field unit receiving real-time decoded QR payloads, Pixhawk GPS coordinates, and reconnaissance intelligence.',
       icon: Smartphone,
       accent: 'sky'
+    },
+    {
+      id: 'ERROR_MONITOR' as AppRole,
+      title: 'ERROR MONITOR',
+      badge: 'LIVE ISSUES & DIAGNOSTICS',
+      desc: 'Real-time sortable error & issue dashboard aggregating Pixhawk, Geofence, Vision, Runtime, and Backend diagnostics.',
+      icon: ShieldAlert,
+      accent: 'rose'
     }
   ];
 

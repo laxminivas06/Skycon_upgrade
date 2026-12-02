@@ -701,7 +701,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         showNotification(`Waypoints uploaded & verified ✓ (${mission.waypoints.length} items)`);
         audioService.playBeep(980, 100);
       } else {
-        showNotification(`Upload failed: ${res.message}`);
+        const msg = res.message || 'Check MAVLink link';
+        showNotification(/^upload failed:/i.test(msg) ? msg : `Upload failed: ${msg}`);
       }
     } catch (err: any) {
       showNotification(`Upload error: ${err?.message || 'Check connection'}`);

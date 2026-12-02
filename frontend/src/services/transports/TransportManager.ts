@@ -114,6 +114,16 @@ export class TransportManager {
     return this.activeTransport.disconnect();
   }
 
+  public async disconnectAll(): Promise<void> {
+    for (const transport of this.transports.values()) {
+      if (transport.isConnected() || transport.isReady()) {
+        try {
+          await transport.disconnect();
+        } catch (e) {}
+      }
+    }
+  }
+
   public getConnectedTransport(): MavlinkTransport | null {
     if (this.activeTransport && this.activeTransport.isConnected()) {
       return this.activeTransport;
@@ -173,6 +183,7 @@ export class TransportManager {
   }
 
   public async connectPi(options?: PiWebSocketOptions): Promise<boolean> {
+    await this.disconnectAll();
     this.setTransport('pi_websocket');
     return this.activeTransport.connect(options);
   }
