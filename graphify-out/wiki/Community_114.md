@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Updates and persists geofence configuration.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L351) (0 connections)
+- [mission.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/mission.ts#L1) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\types\mission.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/mission.ts)
 
 ## Audit Trail
 

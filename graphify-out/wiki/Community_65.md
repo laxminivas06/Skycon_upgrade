@@ -1,27 +1,30 @@
 # Community 65
 
-> 6 nodes · cohesion 0.33
+> 9 nodes · cohesion 0.22
 
 ## Key Concepts
 
-- [geo_math.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L1) (3 connections)
-- [haversine_distance_m()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L9) (2 connections)
-- [point_in_polygon_test()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L22) (2 connections)
-- [SKYCON System — Geodesic & Navigation Math Utilities](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L1) (1 connections)
-- [Calculates geodesic distance between two coordinates in meters.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L10) (1 connections)
-- [Ray-casting test for point-in-polygon containment.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L23) (1 connections)
+- [FlightOperationsCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L1) (8 connections)
+- [[engineState, setEngineState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L33) (1 connections)
+- [handleUploadClick()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L52) (1 connections)
+- [[isUploading, setIsUploading]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L34) (1 connections)
+- [[mission, setMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L30) (1 connections)
+- [totalWps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L50) (1 connections)
+- [unsubEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L41) (1 connections)
+- [unsubMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L38) (1 connections)
+- [[uploadNotice, setUploadNotice]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L35) (1 connections)
 
 ## Relationships
 
-- [[Community 72]] (3 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [backend\geo_math.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py)
+- [frontend\src\features\dashboard\FlightOperationsCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Simulates realistic telemetry dynamics at 10 Hz.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1521) (0 connections)
+- [Encodes MAVLink v2 PARAM_SET (msg_id 23) frame.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L960) (0 connections)
 
 ## Relationships
 

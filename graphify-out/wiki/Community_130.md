@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Starts asynchronous background synchronization worker.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py#L72) (0 connections)
+- [Executes comprehensive multi-rule validation of a candidate flight plan.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L124) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\cloud_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py)
+- [backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
 
 ## Audit Trail
 

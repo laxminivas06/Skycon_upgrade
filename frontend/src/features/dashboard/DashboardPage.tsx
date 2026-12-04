@@ -20,7 +20,7 @@ import {
   Radio
 } from 'lucide-react';
 import { useDashboardTelemetry } from '../../hooks/useDashboardTelemetry';
-import { mavlinkService } from '../../services/mavlinkService';
+import { mavlinkService, CloudTelemetryState } from '../../services/mavlinkService';
 import { missionEngine } from '../../services/missionEngine';
 import { groundStationMissionService, computeDestination } from '../../services/groundStationMissionService';
 import { runnerCommService } from '../../services/runnerCommService';
@@ -65,6 +65,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   currentRole = 'GROUND_STATION',
 }) => {
   const telemetry = useDashboardTelemetry();
+  const [cloudState, setCloudState] = useState<CloudTelemetryState>(() => mavlinkService.getCloudState());
+
+  useEffect(() => {
+    const unsubCloud = mavlinkService.subscribeCloudState((cs) => {
+      setCloudState(cs);
+      groundStationMissionService.hydrateFromTelemetry(cs.latestUpload, cs.mode, cs.armed);
+    });
+    return () => unsubCloud();
+  }, []);
   // Section 3: Two Primary Mission Modes (MANUAL and AUTONOMOUS)
   const [missionMode, setMissionMode] = useState<'MANUAL' | 'AUTONOMOUS'>(
     () => (localStorage.getItem('sae_gcs_mission_mode') as 'MANUAL' | 'AUTONOMOUS') || 'AUTONOMOUS'
@@ -511,31 +520,24 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         return;
       }
     }
-    setShowPreflightModal(false);
-    showNotification(`Arming flight controller and starting ${missionMode} mission...`);
-    try {
-      const currentMission = groundStationMissionService.getCurrentMission();
-      let started = false;
-      let statusMsg = '';
 
-      if (currentMission && currentMission.waypoints && currentMission.waypoints.length > 0) {
-        const res = await groundStationMissionService.startGroundStationMission(forceBypass);
-        started = res.success;
-        statusMsg = res.message;
-      } else if (missionEngine?.startMission) {
-        started = missionEngine.startMission();
-        statusMsg = started ? `Autonomous ${missionMode} mission commenced` : 'Mission pre-flight checks rejected arming';
-      } else {
-        const armSuccess = await mavlinkService.sendArmCommand(forceBypass);
-        if (armSuccess) {
-          await mavlinkService.setFlightMode('GUIDED');
-          started = true;
-          statusMsg = 'Armed and switched to AUTO mode';
-        } else {
-          started = false;
-          statusMsg = 'Pixhawk rejected arm command';
-        }
-      }
+    const vState = groundStationMissionService.getVerificationState();
+    const uploadId = vState.verifiedUploadId || groundStationMissionService.getCurrentMission()?.verifiedUploadId;
+    if (vState.uploadState !== 'VERIFIED' || !uploadId) {
+      const errMsg = 'Cannot execute: mission must be uploaded & EEPROM-verified first.';
+      audioService.playBeep(300, 300, 'sawtooth');
+      showNotification(`❌ ${errMsg}`);
+      throw new Error(errMsg);
+    }
+
+    setShowPreflightModal(false);
+    showNotification('🚀 Dispatching atomic EXECUTE_MISSION to Cloud Relay...');
+    try {
+      const res = await groundStationMissionService.executeVerifiedMission(uploadId);
+      const started = res.ok;
+      const statusMsg = started
+        ? 'Atomic launch completed — Pixhawk executing mission in AUTO mode ✓'
+        : res.error || 'Execution rejected by Raspberry Pi 4 / Pixhawk';
 
       if (!started) {
         audioService.playBeep(300, 300, 'sawtooth');
@@ -595,80 +597,53 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   };
 
   const handleEmergencyRTL = async () => {
-    if (!rtlConfirmPending) {
-      // 1st Click: Prime RTL confirmation with 4-second auto-disarm timer
-      setRtlConfirmPending(true);
-      audioService.playBeep(450, 150);
-      showNotification('⚠️ CONFIRM RTL: Click the button a 2nd time within 4s to Return to Launch!');
-      if (rtlTimerRef.current) clearTimeout(rtlTimerRef.current);
-      rtlTimerRef.current = setTimeout(() => {
-        setRtlConfirmPending(false);
-      }, 4000);
-    } else {
-      // 2nd Click: Immediately execute Return to Launch without blocking modals
-      if (rtlTimerRef.current) {
-        clearTimeout(rtlTimerRef.current);
-        rtlTimerRef.current = null;
-      }
-      setRtlConfirmPending(false);
-      setShowRtlModal(false);
-      showNotification('🚨 EMERGENCY RTL EXECUTED — Aircraft Returning to Launch Site ✓');
-      audioService.playRtlAlert();
-      try {
-        await mavlinkService.commandRTL();
-        if (missionEngine?.triggerEmergencyRTL) {
-          missionEngine.triggerEmergencyRTL('Operator 2-Click Emergency RTL from Dashboard');
-        }
-      } catch (err: any) {
-        showNotification(`RTL failed: ${err?.message || 'Check MAVLink link'}`);
-      }
+    if (rtlTimerRef.current) {
+      clearTimeout(rtlTimerRef.current);
+      rtlTimerRef.current = null;
     }
-  };
-
-  const confirmEmergencyRTL = async () => {
-    setShowRtlModal(false);
     setRtlConfirmPending(false);
-    showNotification('🚨 EMERGENCY RTL EXECUTED — Aircraft Returning to Launch Site ✓');
+    setShowRtlModal(false);
+    showNotification('🚨 PRIORITY-1 RTL DISPATCHED — Aircraft Returning to Launch ✓');
     audioService.playRtlAlert();
     try {
-      await mavlinkService.commandRTL();
+      await mavlinkService.sendRtl('Operator Immediate Safety RTL');
       if (missionEngine?.triggerEmergencyRTL) {
         missionEngine.triggerEmergencyRTL('Operator Emergency RTL from Dashboard');
       }
     } catch (err: any) {
-      showNotification(`RTL failed: ${err?.message || 'Could not send mode'}`);
+      showNotification(`RTL failed: ${err?.message || 'Cloud Relay unreachable'}`);
     }
   };
 
+  const confirmEmergencyRTL = async () => {
+    await handleEmergencyRTL();
+  };
+
   const handleEmergencyLand = async () => {
-    if (!landConfirmPending) {
-      // 1st Click: Prime LAND confirmation with 4-second timeout
-      setLandConfirmPending(true);
-      audioService.playBeep(450, 150);
-      showNotification('⚠️ CONFIRM LAND: Click the button a 2nd time within 4s to land aircraft!');
-      if (landTimerRef.current) clearTimeout(landTimerRef.current);
-      landTimerRef.current = setTimeout(() => {
-        setLandConfirmPending(false);
-      }, 4000);
-    } else {
-      // 2nd Click: Immediately execute LAND
-      if (landTimerRef.current) {
-        clearTimeout(landTimerRef.current);
-        landTimerRef.current = null;
+    if (landTimerRef.current) {
+      clearTimeout(landTimerRef.current);
+      landTimerRef.current = null;
+    }
+    setLandConfirmPending(false);
+    showNotification('🛬 PRIORITY-1 LAND DISPATCHED — Vertical Touchdown Requested ✓');
+    audioService.playBeep(600, 150);
+    try {
+      await mavlinkService.sendLand();
+    } catch (err: any) {
+      showNotification(`LAND failed: ${err?.message || 'Cloud Relay unreachable'}`);
+    }
+  };
+
+  const handleLoiterHold = async () => {
+    audioService.playBeep(760, 100);
+    showNotification('⏸️ PRIORITY-1 LOITER DISPATCHED — Position Hold Requested...');
+    try {
+      const ok = await mavlinkService.setFlightMode('LOITER');
+      if (ok) {
+        showNotification('⏸️ Flight Mode LOITER queued for Pixhawk ✓');
       }
-      setLandConfirmPending(false);
-      showNotification('🛬 VERTICAL LAND DISPATCHED — Pixhawk Descending (Awaiting Confirmation) ✓');
-      audioService.playBeep(600, 150);
-      try {
-        const ok = await mavlinkService.setFlightMode('LAND');
-        if (ok) {
-          showNotification('🛬 Flight Mode switched to LAND (Awaiting Pixhawk Confirmation) ✓');
-        } else {
-          showNotification('LAND command rejected by Pixhawk — Check safety conditions');
-        }
-      } catch (err: any) {
-        showNotification(`LAND failed: ${err?.message || 'Check MAVLink link'}`);
-      }
+    } catch (err: any) {
+      showNotification(`LOITER failed: ${err?.message || 'Cloud Relay unreachable'}`);
     }
   };
 
@@ -687,11 +662,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
     }
   };
 
-  const handleUploadWaypoints = async () => {
+  const handleUploadWaypoints = async (): Promise<boolean> => {
     const mission = groundStationMissionService.getCurrentMission();
     if (!mission || mission.waypoints.length === 0) {
       showNotification('No waypoints to upload. Click map or select a pattern first.');
-      return;
+      return false;
     }
 
     showNotification(`Uploading ${mission.waypoints.length} waypoints to Pixhawk flight controller...`);
@@ -700,12 +675,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       if (res.success) {
         showNotification(`Waypoints uploaded & verified ✓ (${mission.waypoints.length} items)`);
         audioService.playBeep(980, 100);
+        return true;
       } else {
         const msg = res.message || 'Check MAVLink link';
         showNotification(/^upload failed:/i.test(msg) ? msg : `Upload failed: ${msg}`);
+        return false;
       }
     } catch (err: any) {
       showNotification(`Upload error: ${err?.message || 'Check connection'}`);
+      return false;
     }
   };
 
@@ -764,50 +742,33 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         isMissionWindowActive={isMissionWindowActive}
       />
 
-      {/* Alert Banners (Link Lost / Stale Heartbeat / Connecting) */}
-      {telemetry.isLinkLost && telemetry.rawConnectionState.lastHeartbeat > 0 && (
-        <div className="w-full bg-red-600/95 border-b border-red-500 text-white px-4 py-1.5 flex items-center justify-between z-30 shrink-0 shadow-lg">
+      {/* Alert Banners (Cloud Relay / Stale Telemetry) */}
+      {!cloudState.linkAlive && (
+        <div className="w-full bg-rose-900/95 border-b border-rose-500 text-white px-4 py-1.5 flex items-center justify-between z-30 shrink-0 shadow-lg">
           <div className="flex items-center gap-2 text-[12px] font-bold tracking-wide">
             <AlertTriangle className="w-4 h-4 animate-pulse text-amber-300" />
-            <span>CRITICAL LINK LOST: No MAVLink heartbeat from Pixhawk for &gt; 5 seconds. Use RC transmitter switch to RTL or LAND immediately.</span>
-          </div>
-          <button
-            type="button"
-            onClick={handleEmergencyRTL}
-            className={`px-3 py-0.5 font-bold text-[11px] rounded uppercase tracking-wider cursor-pointer ${
-              rtlConfirmPending ? 'bg-red-600 text-white animate-pulse border-2 border-white' : 'bg-white text-red-700 hover:bg-red-50'
-            }`}
-          >
-            {rtlConfirmPending ? 'Confirm RTL Now' : 'Force RTL'}
-          </button>
-        </div>
-      )}
-
-      {!telemetry.isLinkLost && telemetry.isStale && (
-        <div className="w-full bg-amber-600/90 border-b border-amber-500 text-white px-4 py-1 flex items-center gap-2 text-[12px] font-semibold z-30 shrink-0">
-          <AlertTriangle className="w-4 h-4 text-white" />
-          <span>STALE HEARTBEAT: Telemetry stream delayed (&gt; 2s). Check wireless signal strength or USB connection.</span>
-        </div>
-      )}
-
-      {telemetry.isConnecting && (
-        <div className="w-full bg-slate-900/95 border-b border-cyan-600/60 text-white px-4 py-1 flex items-center justify-between gap-2 text-[12px] font-semibold z-30 shrink-0">
-          <div className="flex items-center gap-2">
-            <div className="w-3.5 h-3.5 border-2 border-cyan-400 border-t-transparent rounded-full animate-spin shrink-0" />
-            <span className="font-mono text-cyan-200">
-              {telemetry.rawConnectionState.isUsbConnected
-                ? 'BRIDGE OPEN: Awaiting Pixhawk heartbeat over TELEM2 (Verify Pixhawk power & baud 57600)...'
-                : 'CONNECTING: Establishing MAVLink bridge to Pixhawk flight controller...'}
+            <span>
+              CLOUD / PI 4 LINK OFFLINE (Telemetry age:{' '}
+              {cloudState.telemetryAgeSec < 900 ? `${cloudState.telemetryAgeSec.toFixed(1)}s` : 'No Pi telemetry'} &gt; 5s).
+              Execute disabled until Raspberry Pi 4 telemetry resumes.
             </span>
           </div>
           <button
             type="button"
-            onClick={() => mavlinkService.switchToSimulationMode()}
-            className="px-2.5 py-0.5 rounded bg-cyan-950 border border-cyan-500/50 hover:bg-cyan-900 text-cyan-300 text-[10px] font-mono font-bold cursor-pointer transition shrink-0"
-            title="Switch to SITL Simulator to test dashboard features instantly without flight controller hardware"
+            onClick={handleEmergencyRTL}
+            className="px-3 py-0.5 font-bold text-[11px] rounded uppercase tracking-wider cursor-pointer bg-white text-red-700 hover:bg-red-50"
           >
-            ⚡ BENCH SITL MOCK
+            Priority RTL
           </button>
+        </div>
+      )}
+
+      {cloudState.linkAlive && cloudState.telemetryAgeSec > 2.5 && (
+        <div className="w-full bg-amber-600/90 border-b border-amber-500 text-white px-4 py-1 flex items-center gap-2 text-[12px] font-semibold z-30 shrink-0">
+          <AlertTriangle className="w-4 h-4 text-white" />
+          <span>
+            DELAYED TELEMETRY ({cloudState.telemetryAgeSec.toFixed(1)}s): Monitoring Raspberry Pi 4 4G/Wi-Fi Cloud Relay.
+          </span>
         </div>
       )}
 
@@ -940,53 +901,78 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                 </span>
               </div>
 
-              {/* BRAKE Control (Immediate electronic air brake to halt movement & hold position) */}
+              {/* Always-On Priority-1 Safety Bar: RTL, LAND, LOITER, DISARM */}
               <button
                 type="button"
+                disabled={!cloudState.linkAlive}
                 onClick={handleCommandBrake}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-[6px] border text-[11px] font-mono font-bold transition cursor-pointer shrink-0 active:scale-95 ${
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-[6px] border text-[11px] font-mono font-bold transition cursor-pointer shrink-0 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed ${
                   telemetry.flightMode === 'BRAKE'
                     ? 'bg-red-600 text-white border-white animate-pulse'
                     : 'bg-red-950/80 border-red-600/60 hover:bg-red-900 text-red-200'
                 }`}
-                title="Electronic Air Brake: Immediately halt all motion and loiter in place"
+                title="Electronic Air Brake: Immediately halt all motion"
               >
                 <Octagon className="w-3.5 h-3.5 text-red-400" />
                 <span>BRAKE</span>
               </button>
 
-              {/* RTL Control (Safety Confirmation Required) */}
               <button
                 type="button"
+                disabled={!cloudState.linkAlive}
+                onClick={handleLoiterHold}
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-[6px] border text-[11px] font-mono font-bold transition cursor-pointer shrink-0 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed ${
+                  telemetry.flightMode === 'LOITER'
+                    ? 'bg-sky-600 text-white border-sky-300'
+                    : 'bg-sky-950/80 border-sky-600/60 hover:bg-sky-900 text-sky-200'
+                }`}
+                title="Priority-1 Position Hold (LOITER) — always available when linkAlive"
+              >
+                <Pause className="w-3.5 h-3.5 text-sky-400" />
+                <span>LOITER</span>
+              </button>
+
+              {/* RTL Control (Priority 1 Immediate) */}
+              <button
+                type="button"
+                disabled={!cloudState.linkAlive}
                 onClick={handleEmergencyRTL}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-[6px] border text-[11px] font-mono font-bold transition cursor-pointer shrink-0 active:scale-95 ${
-                  rtlConfirmPending
-                    ? 'bg-amber-500 text-black border-white animate-pulse font-extrabold'
-                    : telemetry.flightMode === 'RTL'
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-[6px] border text-[11px] font-mono font-bold transition cursor-pointer shrink-0 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed ${
+                  telemetry.flightMode === 'RTL'
                     ? 'bg-amber-600 text-white border-amber-300 animate-pulse'
                     : 'bg-amber-950/80 border-amber-600/60 hover:bg-amber-900 text-amber-200'
                 }`}
-                title={rtlConfirmPending ? 'Click again within 4s to confirm Return to Launch' : 'Return To Launch (Safety Confirmed)'}
+                title="Priority-1 Return To Launch — always enabled while linkAlive"
               >
-                <Home className={`w-3.5 h-3.5 ${rtlConfirmPending ? 'text-black animate-spin' : 'text-amber-400'}`} />
-                <span>{rtlConfirmPending ? 'CONFIRM RTL' : 'RTL'}</span>
+                <Home className="w-3.5 h-3.5 text-amber-400" />
+                <span>RTL</span>
               </button>
 
-              {/* LAND Control (Safety Confirmation Required) */}
+              {/* LAND Control (Priority 1 Immediate) */}
               <button
                 type="button"
+                disabled={!cloudState.linkAlive}
                 onClick={handleEmergencyLand}
-                className={`flex items-center gap-1 px-2.5 py-1 rounded-[6px] border text-[11px] font-mono font-bold transition cursor-pointer shrink-0 active:scale-95 ${
-                  landConfirmPending
-                    ? 'bg-rose-500 text-white border-white animate-pulse font-extrabold'
-                    : telemetry.flightMode === 'LAND'
+                className={`flex items-center gap-1 px-2.5 py-1 rounded-[6px] border text-[11px] font-mono font-bold transition cursor-pointer shrink-0 active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed ${
+                  telemetry.flightMode === 'LAND'
                     ? 'bg-rose-600 text-white border-rose-300 animate-pulse'
                     : 'bg-rose-950/80 border-rose-600/60 hover:bg-rose-900 text-rose-200'
                 }`}
-                title={landConfirmPending ? 'Click again within 4s to confirm Landing' : 'Immediate Vertical Land (Safety Confirmed)'}
+                title="Priority-1 Immediate Vertical Land — always enabled while linkAlive"
               >
-                <PlaneLanding className={`w-3.5 h-3.5 ${landConfirmPending ? 'text-white animate-bounce' : 'text-rose-400'}`} />
-                <span>{landConfirmPending ? 'CONFIRM LAND' : 'LAND'}</span>
+                <PlaneLanding className="w-3.5 h-3.5 text-rose-400" />
+                <span>LAND</span>
+              </button>
+
+              {/* STABILIZE Quick Safety Mode */}
+              <button
+                type="button"
+                disabled={!cloudState.linkAlive}
+                onClick={() => mavlinkService.setFlightMode('STABILIZE').catch(() => {})}
+                className="flex items-center gap-1 px-2 py-1 rounded-[6px] border border-slate-700 bg-slate-900 hover:bg-slate-800 text-slate-200 text-[10.5px] font-mono font-bold transition cursor-pointer shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
+                title="Priority-1 STABILIZE mode switch"
+              >
+                <span>STABILIZE</span>
               </button>
 
               {/* RESET Mission Workflow Button (Preserved exactly as requested) */}
@@ -1014,6 +1000,45 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               </span>
             </div>
           </div>
+
+          {/* Dedicated Pixhawk Messages (STATUSTEXT) Live Strip — highlights severity <= 4 */}
+          {cloudState.statustextLog.length > 0 && (
+            <div className="shrink-0 bg-[#0A0D12] border-b border-slate-800 px-3 py-1.5 max-h-24 overflow-y-auto scrollbar-thin scrollbar-thumb-slate-800 font-mono text-[10.5px] space-y-1 z-20">
+              <div className="flex items-center justify-between text-[9.5px] text-slate-400 font-bold uppercase tracking-wider">
+                <span>PIXHAWK MESSAGES (STATUSTEXT)</span>
+                <span>{cloudState.statustextLog.length} messages</span>
+              </div>
+              {cloudState.statustextLog
+                .slice(-6)
+                .reverse()
+                .map((msg, i) => {
+                  const isCrit = msg.severity <= 3;
+                  const isWarn = msg.severity === 4;
+                  const dt = new Date(msg.ts > 1e12 ? msg.ts : msg.ts * 1000);
+                  const hhmmss = `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}:${String(dt.getSeconds()).padStart(2, '0')}`;
+                  return (
+                    <div
+                      key={`${msg.ts}_${i}`}
+                      className={`px-2 py-0.5 rounded border flex items-center justify-between gap-2 ${
+                        isCrit
+                          ? 'bg-rose-950/90 border-rose-500 text-rose-100 font-bold'
+                          : isWarn
+                            ? 'bg-amber-950/90 border-amber-500 text-amber-100 font-semibold'
+                            : 'bg-slate-900/70 border-slate-800 text-slate-300'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2 truncate">
+                        <span className="text-[9.5px] opacity-80 shrink-0">[{hhmmss}]</span>
+                        <span className="truncate">{msg.text}</span>
+                      </div>
+                      <span className="text-[9px] uppercase shrink-0 px-1 rounded bg-black/30">
+                        {isCrit ? 'ERR' : isWarn ? 'WARN' : 'INFO'}
+                      </span>
+                    </div>
+                  );
+                })}
+            </div>
+          )}
 
           {/* Central Map Canvas: Contained within available space, no vertical scrolling or overflow */}
           <div className="flex-1 min-h-0 w-full h-full relative overflow-hidden">
@@ -1050,6 +1075,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
                   onOpenPreflightModal={() => setShowPreflightModal(true)}
                   onUploadWaypoints={handleUploadWaypoints}
                   onEmergencyRTL={handleEmergencyRTL}
+                  onEmergencyLand={handleEmergencyLand}
+                  onLoiterHold={handleLoiterHold}
                   rtlConfirmPending={rtlConfirmPending}
                 />
 

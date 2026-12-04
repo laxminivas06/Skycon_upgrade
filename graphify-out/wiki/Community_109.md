@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Enforces valid state transitions and logs to atomic store.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L223) (0 connections)
+- [Backward compatibility property.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L121) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [backend\spatial_grid.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py)
 
 ## Audit Trail
 

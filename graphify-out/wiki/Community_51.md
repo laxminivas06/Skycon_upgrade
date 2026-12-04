@@ -1,51 +1,34 @@
 # Community 51
 
-> 12 nodes · cohesion 0.20
+> 13 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- [UdpTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L3) (11 connections)
-- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L69) (3 connections)
-- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L26) (2 connections)
-- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L47) (2 connections)
-- [UdpTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L1) (1 connections)
-- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L73) (1 connections)
-- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L14) (1 connections)
-- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L18) (1 connections)
-- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L22) (1 connections)
-- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L55) (1 connections)
-- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L59) (1 connections)
-- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L64) (1 connections)
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class UdpTransport {
-        +UdpTransport.ts()
-        +.isAvailable()
-        +.isConnected()
-        +.isReady()
-        +.connect()
-        +.disconnect()
-        +.send()
-        +.subscribeData()
-        +.subscribeState()
-        +.notifyState()
-    }
-```
+- [SKYCON — COMPETITION OPERATOR RUNBOOK](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L1) (12 connections)
+- [1.1 Team Operational Roles](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L9) (1 connections)
+- [1.2 Mission Timeline Summary](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L14) (1 connections)
+- [1. COMPETITION TIMELINE & ROLES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L7) (1 connections)
+- [2. PRE-FLIGHT CHECKLIST (T-30 TO T-0 MINUTES)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L22) (1 connections)
+- [3. IN-FLIGHT MISSION EXECUTION (12-STAGE ADDC WORKFLOW)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L56) (1 connections)
+- [4. FIELD RUNNER (GROUND OPERATIVE) PROTOCOL](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L75) (1 connections)
+- [5. POST-FLIGHT PROTOCOL & LOG ARCHIVAL](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L86) (1 connections)
+- [Field Operations, Pre-Flight Checklists, Mission Execution &](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L3) (1 connections)
+- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L2) (1 connections)
+- [T-15 Minutes: Electronics & Diagnostics Boot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L32) (1 connections)
+- [T-30 Minutes: Physical Inspection & Assembly](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L24) (1 connections)
+- [T-5 Minutes: Arena Geofence & Mission Validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md#L46) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 47]] (24 shared connections)
 
 ## Source Files
 
-- [frontend\src\services\transports\UdpTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts)
+- [docs\deployment\OPERATOR_RUNBOOK.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/OPERATOR_RUNBOOK.md)
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 24 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

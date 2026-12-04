@@ -1,44 +1,33 @@
 # Community 59
 
-> 9 nodes · cohesion 0.22
+> 11 nodes · cohesion 0.18
 
 ## Key Concepts
 
-- [TestGeofenceValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L21) (6 connections)
-- [.test_01_circular_geofence_containment()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L27) (3 connections)
-- [.test_02_altitude_ceiling_enforcement()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L43) (3 connections)
-- [test_geofence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L1) (2 connections)
-- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L1) (1 connections)
-- [Validates spatial geofence enclosure, boundary ray-casting, altitude limits, and](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L22) (1 connections)
-- [Verify points inside 50m radius circular geofence pass and exterior points are r](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L28) (1 connections)
-- [Verify altitude exceeding 25m ceiling triggers geofence breach.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L44) (1 connections)
-- [.setUp()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py#L24) (1 connections)
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class TestGeofenceValidation {
-        +test_geofence.py()
-        +.setUp()
-        +.test_01_circular_geofence_containment()
-        +.test_02_altitude_ceiling_enforcement()
-        +.test_03_braking_buffer_warning()
-    }
-```
+- [MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L1) (10 connections)
+- [displayProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L77) (1 connections)
+- [displayStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L75) (1 connections)
+- [displayWpProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L76) (1 connections)
+- [[distToNextWp, setDistToNextWp]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L41) (1 connections)
+- [[engineProgress, setEngineProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L40) (1 connections)
+- [[engineState, setEngineState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L39) (1 connections)
+- [[mission, setMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L36) (1 connections)
+- [totalWaypoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L74) (1 connections)
+- [unsubEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L48) (1 connections)
+- [unsubMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L44) (1 connections)
 
 ## Relationships
 
-- [[Community 2]] (4 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [tests\validation\test_geofence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_geofence.py)
+- [frontend\src\features\dashboard\MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 17 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 20 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

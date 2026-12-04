@@ -911,7 +911,7 @@ export const CameraFeed: React.FC<CameraFeedProps> = ({
             </div>
 
             <p className="text-[10px] text-slate-400 font-mono leading-relaxed">
-              Target GPS verified from QR payload. Mission controller movement request uses Pixhawk GUIDED mode (MAV_CMD_DO_REPOSITION) maintaining safe 10–15m altitude.
+              Target GPS verified from QR payload. Target approach uses Cloud Relay navigation maintaining safe 10–15m altitude.
             </p>
           </div>
 

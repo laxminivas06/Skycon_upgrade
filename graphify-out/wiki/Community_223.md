@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Encodes MAVLink v2 MISSION_SET_CURRENT frame (msg_id 41).](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1090) (0 connections)
+- [Alias for reset_mission() to maintain compatibility with legacy routes.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L345) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
 
 ## Audit Trail
 

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [r"""         Processes validated 2-digit QR detection and executes configured m](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L601) (0 connections)
+- [r"""         Processes validated 2-digit QR detection and executes configured m](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L608) (0 connections)
 
 ## Relationships
 

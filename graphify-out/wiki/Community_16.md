@@ -1,77 +1,105 @@
 # Community 16
 
-> 100 nodes · cohesion 0.02
+> 97 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [SKYCON Phase 3 Completion Report](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_3_COMPLETION_REPORT.md#L1) (50 connections)
-- [PiWebSocketTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L41) (26 connections)
-- [SKYCON Phase 3 Pre-Implementation Report](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_3_PRE_IMPLEMENTATION_REPORT.md#L1) (17 connections)
-- [Pixhawk 2.4.8 & ArduCopter Pre-Arm Safety Checks & Diagnostic Matrix](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/PRE_ARM_SAFETY_CHECKS.md#L1) (10 connections)
-- [PiWebSocketTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L1) (8 connections)
-- [main()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/load_params_to_pixhawk.py#L37) (7 connections)
-- [Live Autopilot Interface backed by MavlinkMultiplexer.     Translates high-leve](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L119) (6 connections)
-- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L145) (5 connections)
-- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L85) (5 connections)
-- [.isPiOnline()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L93) (5 connections)
-- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L284) (4 connections)
-- [.cleanupSocket()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L298) (3 connections)
-- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L241) (3 connections)
-- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L270) (3 connections)
-- [.getResolvedUrl()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L134) (3 connections)
-- [transport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/transport.ts#L1) (2 connections)
-- [load_params_file()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/load_params_to_pixhawk.py#L20) (2 connections)
-- [.isConnectorOnline()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L102) (2 connections)
-- [.isEsp32Online()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L98) (2 connections)
-- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L89) (2 connections)
-- [.scheduleReconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L319) (2 connections)
-- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L248) (2 connections)
-- [.startHeartbeat()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts#L328) (2 connections)
-- [load_params_to_pixhawk.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/load_params_to_pixhawk.py#L1) (2 connections)
-- [1. Scope & Objective](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/PRE_ARM_SAFETY_CHECKS.md#L3) (1 connections)
-- *... and 75 more nodes in this community*
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts#L20) (26 connections)
+- [Header.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/Header.tsx#L1) (25 connections)
+- [.start()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L252) (24 connections)
+- [QrVisionTelemetryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L1) (21 connections)
+- [WebUsbTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts#L3) (13 connections)
+- [GCSConnectionService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L36) (11 connections)
+- [IntelligenceRepository](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L27) (8 connections)
+- [MissionRepository](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L25) (8 connections)
+- [.notify()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L324) (7 connections)
+- [playDualToneChime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L82) (6 connections)
+- [.evaluateTelemetry()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L106) (5 connections)
+- [.verifyNetwork()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L199) (5 connections)
+- [.evaluateConnection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L168) (4 connections)
+- [.getState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L93) (4 connections)
+- [.initListeners()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts#L60) (4 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L498) (4 connections)
+- [.subscribeConnection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L998) (4 connections)
+- [.load_active_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L132) (4 connections)
+- [registerDetection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L115) (4 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts#L111) (4 connections)
+- [._init_sqlite()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L43) (3 connections)
+- [._init_sqlite()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L41) (3 connections)
+- [.save_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L73) (3 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts#L16) (3 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts#L125) (3 connections)
+- *... and 72 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class PiWebSocketTransport {
-        +PiWebSocketTransport.ts()
+    class GCSConnectionService {
+        +gcsConnectionService.ts()
         +.constructor()
+        +.initListeners()
+        +.getState()
+        +.subscribe()
+        +.evaluateTelemetry()
+        +.evaluateConnection()
+        +.verifyNetwork()
+        +.start()
+        +.reset()
+    }
+    class IntelligenceRepository {
+        +intelligence_repository.py()
+        +.__init__()
+        +._init_sqlite()
+        +.save_target()
+        +.save_spatial_cells_batch()
+        +.log_packet()
+        +.get_all_targets()
+    }
+    class MissionRepository {
+        +mission_repository.py()
+        +.__init__()
+        +._init_sqlite()
+        +.save_mission()
+        +.log_stage_event()
+        +.load_active_mission()
+        +._save_atomic_json()
+    }
+    class WebUsbTransport {
+        +WebUsbTransport.ts()
         +.isAvailable()
+        +.connect()
+        +.startReader()
+        +.disconnect()
         +.isConnected()
         +.isReady()
-        +.isPiOnline()
-        +.isEsp32Online()
-        +.isConnectorOnline()
-        +.getRelayToken()
-        +.getProtocolMode()
+        +.send()
+        +.subscribeData()
+        +.subscribeState()
     }
 ```
 
 ## Relationships
 
-- [[Community 11]] (100 shared connections)
-- [[Community 2]] (35 shared connections)
-- [[Community 6]] (3 shared connections)
-- [[Community 7]] (2 shared connections)
-- [[Community 4]] (1 shared connections)
-- [[Community 10]] (1 shared connections)
+- [[Barcode Scanning]] (5 shared connections)
+- [[Community 11]] (1 shared connections)
 
 ## Source Files
 
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\features\dashboard\Header.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/Header.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\gcsConnectionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/gcsConnectionService.ts)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts)
 - [backend\autopilot.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py)
-- [docs\hardware\PRE_ARM_SAFETY_CHECKS.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/PRE_ARM_SAFETY_CHECKS.md)
-- [docs\reports\PHASE_3_COMPLETION_REPORT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_3_COMPLETION_REPORT.md)
-- [docs\reports\PHASE_3_PRE_IMPLEMENTATION_REPORT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_3_PRE_IMPLEMENTATION_REPORT.md)
-- [frontend\src\services\transports\PiWebSocketTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/PiWebSocketTransport.ts)
-- [frontend\src\types\transport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/transport.ts)
-- [scripts\load_params_to_pixhawk.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/load_params_to_pixhawk.py)
+- [backend\intelligence_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py)
+- [backend\mission_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py)
+- [frontend\src\components\Drone\PixhawkConnectionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx)
+- [frontend\src\features\dashboard\QrVisionTelemetryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx)
+- [frontend\src\services\transports\WebUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 215 (86%)
-- INFERRED: 34 (14%)
+- EXTRACTED: 227 (74%)
+- INFERRED: 79 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

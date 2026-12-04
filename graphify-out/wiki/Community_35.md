@@ -1,12 +1,10 @@
 # Community 35
 
-> 21 nodes · cohesion 0.10
+> 19 nodes · cohesion 0.11
 
 ## Key Concepts
 
 - [ManualControlDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Manual/ManualControlDashboard.tsx#L1) (20 connections)
-- [handleArm()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Manual/ManualControlDashboard.tsx#L60) (3 connections)
-- [handleDisarm()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Manual/ManualControlDashboard.tsx#L73) (3 connections)
 - [render()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Manual/ManualControlDashboard.tsx#L128) (2 connections)
 - [activatePath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Manual/ManualControlDashboard.tsx#L113) (1 connections)
 - [addCurrentPosition](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Manual/ManualControlDashboard.tsx#L89) (1 connections)
@@ -36,8 +34,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 40 (89%)
-- INFERRED: 5 (11%)
+- EXTRACTED: 38 (97%)
+- INFERRED: 1 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

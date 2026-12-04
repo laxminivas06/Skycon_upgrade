@@ -1,23 +1,24 @@
 # Community 92
 
-> 2 nodes · cohesion 1.00
+> 3 nodes · cohesion 0.67
 
 ## Key Concepts
 
-- [ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L1) (1 connections)
-- [Qű=3nܫYcǣϧDOfYA9ǒǉ+|](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L3633) (1 connections)
+- [VehicleFleetList.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L1) (2 connections)
+- [isSelected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L124) (1 connections)
+- [VehicleFleetList](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L26) (1 connections)
 
 ## Relationships
 
-- [[Community 101]] (2 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\addc-rules\ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf)
+- [frontend\src\components\GroundStation\VehicleFleetList.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

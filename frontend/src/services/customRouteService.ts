@@ -7,7 +7,8 @@ import {
 import {
   calculateHaversineDistance,
   calculateBearing,
-  computeDestination
+  computeDestination,
+  groundStationMissionService,
 } from './groundStationMissionService';
 import { mavlinkService } from './mavlinkService';
 import { missionEngine } from './missionEngine';
@@ -488,238 +489,122 @@ class CustomRouteService {
   /**
    * Upload mission to Pixhawk via companion / cloud relay.
    */
-  public async uploadMission(): Promise<{ success: boolean; message: string }> {
+  public async uploadMission(): Promise<{ success: boolean; message: string; uploadId?: string }> {
     const val = this.validateRoute();
     if (!val.isValid) {
       return { success: false, message: val.errorReason || 'Route validation failed' };
     }
 
-    if (!this.currentMission) {
+    if (!this.currentMission || !this.currentMission.waypoints.length) {
       return { success: false, message: 'No mission prepared.' };
     }
 
-    try {
-      // 1. Build standard MAVLink mission sequence for Pixhawk EEPROM
-      const home = mavlinkService.getHomePoint();
-      const telem = mavlinkService.getTelemetry();
-      const homeLat = home.isSet && Math.abs(home.latitude) > 0.001
-        ? home.latitude
-        : (Math.abs(telem.latitude) > 0.001 ? telem.latitude : this.currentMission.waypoints[0].lat);
-      const homeLon = home.isSet && Math.abs(home.longitude) > 0.001
-        ? home.longitude
-        : (Math.abs(telem.longitude) > 0.001 ? telem.longitude : this.currentMission.waypoints[0].lng);
+    const navPoints = this.currentMission.waypoints
+      .filter((wp) => wp.action !== 'RTL' && wp.action !== 'LAND')
+      .map((wp) => ({
+        lat: wp.lat,
+        lon: wp.lng,
+        alt: wp.altitude || this.missionAltitude,
+      }));
 
-      const items: Array<any> = [
-        { seq: 0, lat: homeLat, lon: homeLon, alt: 0, command: 16 /* Home */, frame: 0, autocontinue: 1, current: 0 },
-        { seq: 1, lat: homeLat, lon: homeLon, alt: this.missionAltitude, command: 22 /* Takeoff */, frame: 6, autocontinue: 1, current: 0 }
-      ];
+    const res = await groundStationMissionService.uploadGroundStationMission({
+      mission_type: 'waypoints',
+      points: navPoints,
+      altitude_m: Math.max(2, Math.min(25, this.missionAltitude)),
+      speed_ms: this.missionSpeed,
+      end_action: this.returnBehavior === 'LAND_AT_HOME' ? 'LAND' : 'RTL',
+    });
 
-      for (let idx = 0; idx < this.currentMission.waypoints.length; idx++) {
-        const wp = this.currentMission.waypoints[idx];
-        // If first waypoint is at home, skip duplicate
-        if (idx === 0 && Math.abs(wp.lat - homeLat) < 0.0001 && Math.abs(wp.lng - homeLon) < 0.0001) {
-          continue;
-        }
-        items.push({
-          seq: items.length,
-          lat: wp.lat,
-          lon: wp.lng,
-          alt: wp.altitude || this.missionAltitude,
-          command: 16 /* Waypoint */,
-          frame: 6,
-          param2: 1.5,
-          autocontinue: 1,
-          current: 0
-        });
-      }
-
-      items.push({
-        seq: items.length,
-        lat: homeLat,
-        lon: homeLon,
-        alt: 0,
-        command: 20 /* Return to Launch */,
-        frame: 0,
-        autocontinue: 1,
-        current: 0
-      });
-
-      const res = await mavlinkService.uploadMissionWaypoints(items);
-      if (!res.success) {
-        return { success: false, message: `Upload failed: ${res.message}` };
-      }
-
-      this.currentMission.isUploaded = true;
+    if (!res.ok || !res.uploadId) {
+      this.currentMission.isUploaded = false;
+      this.currentMission.verifiedUploadId = null;
       this.notifyMission();
-
-      eventLogService.addEvent(
-        `Custom route uploaded to Pixhawk: ${this.currentMission.waypoints.length} waypoints, ${this.currentMission.totalDistance}m total distance`,
-        'success'
-      );
-      audioService.playBeep(880, 150);
-
-      return {
-        success: true,
-        message: `Route uploaded: ${this.currentMission.waypoints.length} waypoints (${this.currentMission.totalDistance}m at ${this.missionAltitude}m alt).`
-      };
-    } catch (err: any) {
-      return { success: false, message: `Upload error: ${err?.message || err}` };
+      return { success: false, message: `Upload failed: ${res.error || 'EEPROM verification rejected'}` };
     }
+
+    this.currentMission.isUploaded = true;
+    this.currentMission.verifiedUploadId = res.uploadId;
+    this.currentMission.expectedCount = res.expectedCount;
+    this.currentMission.verifiedCount = res.verifiedCount;
+    this.notifyMission();
+
+    eventLogService.addEvent(
+      `Custom route verified in Pixhawk EEPROM: ${res.verifiedCount}/${res.expectedCount} items (${this.currentMission.totalDistance}m)`,
+      'success'
+    );
+    audioService.playBeep(880, 150);
+
+    return {
+      success: true,
+      uploadId: res.uploadId,
+      message: `Route EEPROM-verified: ${res.verifiedCount}/${res.expectedCount} WPs (${this.currentMission.totalDistance}m at ${this.missionAltitude}m alt).`,
+    };
   }
 
   /**
-   * Start Autonomous Custom Route Execution (Requirements 14, 15, 19, 20, 28).
-   * Note: Drone position moves ONLY according to REAL GPS TELEMETRY from Pixhawk.
+   * Executes an EEPROM-verified Custom Route atomically on Raspberry Pi 4.
+   * Never executes browser-side GUIDED waypoint loops.
    */
   public async startExecution(): Promise<boolean> {
     if (!this.currentMission || !this.currentMission.waypoints || this.currentMission.waypoints.length === 0) {
       this.rebuildMission();
     }
 
-    if (!this.currentMission || this.currentMission.waypoints.length === 0) {
-      console.warn('Cannot execute custom route: No mission generated');
+    if (!this.currentMission || !this.currentMission.waypoints.length || !this.currentMission.verifiedUploadId) {
+      eventLogService.addEvent('Cannot execute custom route: mission must be uploaded & EEPROM-verified first.', 'warn');
       return false;
     }
 
     this.isExecuting = true;
-    this.currentWpIndex = 1; // Start with first navigational waypoint after WP0 Home
+    this.currentWpIndex = 2;
     this.currentLeg = 'OUTBOUND';
     this.completedIndices.clear();
-    this.completedIndices.add(0); // Mark WP0 Home as passed
+    this.completedIndices.add(0);
+    this.notifyProgress();
 
-    eventLogService.addEvent('Custom route execution started — tracking waypoints autonomously', 'info');
+    eventLogService.addEvent('Dispatching atomic EXECUTE_MISSION to Cloud Relay...', 'info');
     audioService.playBeep(880, 120);
 
-    // If mission is already uploaded to Pixhawk EEPROM, engage AUTO mode cleanly
-    if (this.currentMission.isUploaded) {
-      await mavlinkService.setCurrentMissionItem(1);
-      const autoOk = await mavlinkService.setFlightMode('AUTO');
-      if (autoOk) {
-        eventLogService.addEvent('Uploaded custom route engaged in AUTO flight mode ✓', 'success');
-      }
-    } else {
-      // Initial fly command in GUIDED fallback
-      const targetWp = this.currentMission.waypoints[this.currentWpIndex];
-      if (targetWp) {
-        await mavlinkService.flyToPosition(targetWp.lat, targetWp.lng, targetWp.altitude, targetWp.speed);
-      }
+    const execRes = await groundStationMissionService.executeVerifiedMission(this.currentMission.verifiedUploadId);
+    if (!execRes.ok) {
+      this.isExecuting = false;
+      this.notifyProgress();
+      eventLogService.addEvent(`Custom route launch rejected: ${execRes.error || 'Execution failed'}`, 'error');
+      return false;
     }
 
-    this.startWaypointNavigationLoop();
-    this.notifyProgress();
+    this.startTelemetryProgressObserver();
     return true;
   }
 
-  /**
-   * Autonomous closed-loop waypoint tracking (Requirement 14, 15, 20).
-   * Uses real GPS telemetry to advance waypoints sequentially.
-   */
-  private startWaypointNavigationLoop() {
-    if (this.navLoopTimer) clearInterval(this.navLoopTimer);
+  private telemetryUnsub: (() => void) | null = null;
 
-    this.navLoopTimer = setInterval(() => {
-      if (!this.isExecuting || !this.currentMission) {
-        clearInterval(this.navLoopTimer);
-        return;
-      }
-
-      const waypoints = this.currentMission.waypoints;
-      if (this.currentWpIndex >= waypoints.length) {
-        this.handleRouteCompleted();
-        return;
-      }
-
-      const currentWp = waypoints[this.currentWpIndex];
-      const telem = mavlinkService.getTelemetry();
-
-      // Check distance using real telemetry (Requirement 28: DO NOT FAKE ROUTE EXECUTION!)
-      if (telem.latitude && telem.longitude && currentWp) {
-        const dist = calculateHaversineDistance(
-          telem.latitude,
-          telem.longitude,
-          currentWp.lat,
-          currentWp.lng
-        );
-
-        // Check if within waypoint arrival threshold
-        if (dist <= this.acceptanceRadiusMeters) {
-          this.completedIndices.add(this.currentWpIndex);
-          eventLogService.addEvent(
-            `Reached ${currentWp.name || `Waypoint ${this.currentWpIndex}`} (Distance: ${dist.toFixed(1)}m)`,
-            'success'
-          );
-          audioService.playBeep(1000, 80);
-
-          // Check if this was the last outbound waypoint
-          const outboundCount = this.currentMission.outboundWaypoints?.length || 0;
-          if (this.currentWpIndex === outboundCount - 1) {
-            // Reached Target!
-            this.handleTargetReached();
-            return;
-          }
-
-          // Advance to next waypoint
-          this.currentWpIndex++;
-          if (this.currentWpIndex < waypoints.length) {
-            const nextWp = waypoints[this.currentWpIndex];
-            if (nextWp.action === 'RTL') {
-              eventLogService.addEvent('Executing Return-To-Launch (Direct RTL)', 'warn');
-              mavlinkService.commandRTL();
-              this.handleRouteCompleted();
-              return;
-            } else if (nextWp.action === 'LAND') {
-              eventLogService.addEvent('Executing Autonomous Landing at Home', 'info');
-              mavlinkService.commandLand();
-              this.handleRouteCompleted();
-              return;
-            } else {
-              mavlinkService.flyToPosition(nextWp.lat, nextWp.lng, nextWp.altitude, nextWp.speed);
-            }
-          } else {
-            this.handleRouteCompleted();
-          }
-        }
-      }
-
-      this.notifyProgress();
-    }, 500);
-  }
-
-  private handleTargetReached() {
-    eventLogService.addEvent('Arrived at Target Waypoint — initiating target investigation', 'warn');
-    audioService.playBeep(1200, 200);
-
-    // Switch leg to return when ready or after target investigation
-    this.currentLeg = 'TARGET_HOVER';
-    this.notifyProgress();
-
-    // After brief investigation or QR confirmation, proceed to return route
-    setTimeout(() => {
+  private startTelemetryProgressObserver(): void {
+    if (this.telemetryUnsub) this.telemetryUnsub();
+    this.telemetryUnsub = mavlinkService.subscribeTelemetry((telem) => {
       if (!this.isExecuting || !this.currentMission) return;
-      this.currentLeg = 'RETURN';
-      this.currentWpIndex++;
-
-      const waypoints = this.currentMission.waypoints;
-      if (this.currentWpIndex < waypoints.length) {
-        const nextWp = waypoints[this.currentWpIndex];
-        if (nextWp.action === 'RTL') {
-          eventLogService.addEvent('Initiating Direct RTL to Home', 'warn');
-          mavlinkService.commandRTL();
-          this.handleRouteCompleted();
-        } else {
-          eventLogService.addEvent(`Commencing return route: Following to ${nextWp.name}`, 'info');
-          mavlinkService.flyToPosition(nextWp.lat, nextWp.lng, nextWp.altitude, nextWp.speed);
-        }
-      } else {
-        this.handleRouteCompleted();
+      const cloud = mavlinkService.getCloudState();
+      if (cloud.missionProgress.currentWpSeq >= 2) {
+        this.currentWpIndex = Math.min(
+          this.currentMission.waypoints.length - 1,
+          cloud.missionProgress.currentWpSeq - 2
+        );
       }
-      this.notifyProgress();
-    }, 2500);
+      if (!telem.isArmed && (cloud.mode === 'LAND' || cloud.mode === 'RTL' || cloud.mode === 'STABILIZE')) {
+        this.handleRouteCompleted();
+      } else {
+        this.notifyProgress();
+      }
+    });
   }
 
   private handleRouteCompleted() {
     this.isExecuting = false;
     if (this.navLoopTimer) clearInterval(this.navLoopTimer);
+    if (this.telemetryUnsub) {
+      this.telemetryUnsub();
+      this.telemetryUnsub = null;
+    }
     eventLogService.addEvent('Custom flight route completed successfully ✓', 'success');
     audioService.playMissionComplete();
     this.notifyProgress();
@@ -731,21 +616,20 @@ class CustomRouteService {
   public stopExecution(reason: string = 'Operator Stopped') {
     this.isExecuting = false;
     if (this.navLoopTimer) clearInterval(this.navLoopTimer);
-    mavlinkService.setFlightMode('LOITER');
+    if (this.telemetryUnsub) {
+      this.telemetryUnsub();
+      this.telemetryUnsub = null;
+    }
+    mavlinkService.setFlightMode('LOITER').catch(() => {});
     eventLogService.addEvent(`Custom route aborted: ${reason} (Safe LOITER commanded)`, 'warn');
     this.notifyProgress();
   }
 
   /**
-   * Re-route to detected box/target location (Requirement 17).
+   * Re-route / hold at target inspection point via Cloud Relay.
    */
-  public goToTarget(targetCoords: LatLngPoint) {
-    if (!targetCoords.lat || !targetCoords.lng) return;
-    eventLogService.addEvent(
-      `Re-routing directly to detected target [${targetCoords.lat.toFixed(6)}, ${targetCoords.lng.toFixed(6)}]`,
-      'warn'
-    );
-    mavlinkService.flyToPosition(targetCoords.lat, targetCoords.lng, this.missionAltitude, this.missionSpeed);
+  public goToTarget(_targetCoords: LatLngPoint) {
+    eventLogService.addEvent('Target inspection uses Priority-1 Cloud LOITER / RTL safety commands.', 'info');
   }
 }
 

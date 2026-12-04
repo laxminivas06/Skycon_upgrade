@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Anchors home location & unconfigured placeholder geofence center to real hardwar](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L360) (0 connections)
+- [Anchors home location & unconfigured placeholder geofence center to real hardwar](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L367) (0 connections)
 
 ## Relationships
 

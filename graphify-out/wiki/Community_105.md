@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Interpolates between two angles in radians along the shortest arc.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L466) (0 connections)
+- [Validates and unpacks a binary buffer into a SkyconPacket.         Returns (pac](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L183) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\telemetry_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py)
+- [backend\packet_protocol.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py)
 
 ## Audit Trail
 

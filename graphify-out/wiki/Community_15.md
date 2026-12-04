@@ -1,75 +1,83 @@
 # Community 15
 
-> 105 nodes · cohesion 0.03
+> 99 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [PixhawkConnectionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx#L1) (37 connections)
-- [TransportManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L11) (22 connections)
-- [UsbHostService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L7) (20 connections)
-- [AndroidUsbTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L41) (16 connections)
-- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L56) (8 connections)
-- [.connectHardware()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L1268) (7 connections)
-- [PixhawkMonitor.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkMonitor.tsx#L1) (6 connections)
-- [.bindActiveTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L73) (6 connections)
-- [.autoConnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L103) (5 connections)
-- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L142) (4 connections)
-- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L235) (4 connections)
-- [.connectPi()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L175) (4 connections)
-- [.setTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L98) (4 connections)
-- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L185) (3 connections)
-- [.initPluginListeners()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L60) (3 connections)
-- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L197) (3 connections)
-- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L201) (3 connections)
-- [.requestUsbPermission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L123) (3 connections)
-- [.scanDevices()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L112) (3 connections)
-- [handleScan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx#L129) (3 connections)
-- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L23) (3 connections)
-- [.getConnectedTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L117) (3 connections)
-- [.scanUsbDevices()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L157) (3 connections)
-- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L145) (3 connections)
-- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L13) (3 connections)
-- *... and 80 more nodes in this community*
+- [MissionMapDrawer.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L1) (28 connections)
+- [SearchEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L49) (21 connections)
+- [.notify()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L487) (13 connections)
+- [TelemetryLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryLog.tsx#L1) (11 connections)
+- [calculateGroundCoverage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L28) (10 connections)
+- [EventLogService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L17) (10 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts#L15) (10 connections)
+- [BaseSearchAlgorithm.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L1) (9 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/PerimeterSearch.ts#L15) (9 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/TangentialSearch.ts#L21) (9 connections)
+- [.generatePath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L183) (8 connections)
+- [getDistanceMeters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L88) (7 connections)
+- [.setupListeners()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L105) (7 connections)
+- [metersToLatLng()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L69) (6 connections)
+- [.handleInspectionQRNotFound()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L448) (6 connections)
+- [.updateConfig()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L148) (6 connections)
+- [.generateSearchPath()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SpiralSearch.ts#L15) (6 connections)
+- [clampWaypointsToPolygon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L141) (5 connections)
+- [GridSearch](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts#L10) (5 connections)
+- [render()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx#L172) (5 connections)
+- [.startSearch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts#L215) (5 connections)
+- [calculatePolygonAreaMeters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L110) (4 connections)
+- [getPolygonCentroid()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts#L123) (4 connections)
+- [.subscribeBox()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts#L30) (4 connections)
+- [.initDefaultLogs()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L85) (4 connections)
+- *... and 74 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class AndroidUsbTransport {
-        +AndroidUsbTransport.ts()
+    class EventLogService {
+        +eventLogService.ts()
         +.constructor()
-        +.isAvailable()
-        +.initPluginListeners()
-        +.scanDevices()
-        +.requestUsbPermission()
-        +.connect()
-        +.disconnect()
-        +.isConnected()
-        +.isReady()
+        +.formatTime()
+        +.addEvent()
+        +.getEvents()
+        +.subscribeEvents()
+        +.clearEvents()
+        +.notify()
+        +.initDefaultLogs()
+        +.setupListeners()
     }
-    class TransportManager {
-        +TransportManager.ts()
-        +.constructor()
-        +.getPiTransport()
-        +.bindActiveTransport()
-        +.getActiveTransport()
-        +.getAvailableTransports()
-        +.getAllTransports()
-        +.setTransport()
-        +.connect()
-        +.disconnect()
+    class GridSearch {
+        +GridSearch.ts()
+        +.generateSearchPath()
+        +.generateCrossGridSearchPath()
+        +.generateMultiDirectionalSearchPath()
+        +.getFallbackEmptyPath()
     }
-    class UsbHostService {
-        +usbHostService.ts()
+    class PerimeterSearch {
+        +PerimeterSearch.ts()
+        +.generateSearchPath()
+        +.getFallbackEmptyPath()
+    }
+    class SearchEngine {
+        +SearchEngine.ts()
         +.constructor()
-        +.mapPhase()
-        +.mapDriverType()
-        +.subscribeData()
-        +.subscribeState()
-        +.connect()
-        +.autoConnect()
-        +.connectPi()
-        +.connectEsp32()
+        +.subscribe()
+        +.getStatus()
+        +.getConfig()
+        +.updateConfig()
+        +.getAlgorithm()
+        +.generatePath()
+        +.getActivePath()
+        +.startSearch()
+    }
+    class SpiralSearch {
+        +SpiralSearch.ts()
+        +.generateSearchPath()
+    }
+    class TangentialSearch {
+        +TangentialSearch.ts()
+        +.generateSearchPath()
     }
 ```
 
@@ -79,18 +87,22 @@ classDiagram
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts)
-- [frontend\src\components\Drone\PixhawkConnectionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx)
-- [frontend\src\components\Drone\PixhawkMonitor.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkMonitor.tsx)
-- [frontend\src\services\transports\AndroidUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts)
-- [frontend\src\services\transports\TransportManager.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts)
-- [frontend\src\services\transports\WebUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts)
-- [frontend\src\services\usbHostService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts)
+- [frontend\src\components\Mission\MissionMapDrawer.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/MissionMapDrawer.tsx)
+- [frontend\src\features\dashboard\TelemetryLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryLog.tsx)
+- [frontend\src\services\boxDetectionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/boxDetectionService.ts)
+- [frontend\src\services\eventLogService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts)
+- [frontend\src\services\searchEngine\BaseSearchAlgorithm.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/BaseSearchAlgorithm.ts)
+- [frontend\src\services\searchEngine\GridSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/GridSearch.ts)
+- [frontend\src\services\searchEngine\PerimeterSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/PerimeterSearch.ts)
+- [frontend\src\services\searchEngine\SearchEngine.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SearchEngine.ts)
+- [frontend\src\services\searchEngine\SpiralSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/SpiralSearch.ts)
+- [frontend\src\services\searchEngine\TangentialSearch.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/TangentialSearch.ts)
+- [frontend\src\services\visionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 264 (92%)
-- INFERRED: 23 (8%)
+- EXTRACTED: 250 (70%)
+- INFERRED: 107 (30%)
 - AMBIGUOUS: 0 (0%)
 
 ---

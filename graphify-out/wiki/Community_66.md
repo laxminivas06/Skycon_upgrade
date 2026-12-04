@@ -1,15 +1,17 @@
 # Community 66
 
-> 6 nodes · cohesion 0.33
+> 8 nodes · cohesion 0.25
 
 ## Key Concepts
 
-- [MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L1) (5 connections)
-- [formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L35) (1 connections)
-- [getPhaseLabel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L42) (1 connections)
-- [isQrDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L80) (1 connections)
-- [isTargetDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L79) (1 connections)
-- [[liveProgress, setLiveProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L25) (1 connections)
+- [StatRow.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L1) (3 connections)
+- [getCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L18) (3 connections)
+- [CockpitInstrumentsPanel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx#L14) (2 connections)
+- [MissionProfileElevationDock()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx#L14) (2 connections)
+- [CockpitInstrumentsPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx#L1) (1 connections)
+- [MissionProfileElevationDock.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx#L1) (1 connections)
+- [isArmed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L31) (1 connections)
+- [modeColor](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx#L33) (1 connections)
 
 ## Relationships
 
@@ -17,12 +19,14 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\features\dashboard\StatRow.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/StatRow.tsx)
+- [frontend\src\components\GroundStation\CockpitInstrumentsPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CockpitInstrumentsPanel.tsx)
+- [frontend\src\components\GroundStation\MissionProfileElevationDock.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionProfileElevationDock.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 10 (71%)
+- INFERRED: 4 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

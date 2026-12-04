@@ -1,71 +1,45 @@
 # Community 33
 
-> 24 nodes · cohesion 0.10
+> 23 nodes · cohesion 0.09
 
 ## Key Concepts
 
-- [AuthService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L17) (9 connections)
-- [TestSystemStartupValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L28) (7 connections)
-- [.authenticate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L55) (5 connections)
-- [._initialize_users()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L44) (5 connections)
-- [._hash_password()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L34) (4 connections)
-- [.validate_token()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L76) (4 connections)
-- [.test_03_authentication_and_token_validation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L62) (4 connections)
-- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L28) (2 connections)
-- [.logout()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L93) (2 connections)
-- [auth_service.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L1) (2 connections)
-- [.test_01_environment_configuration_loading()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L35) (2 connections)
-- [test_system_startup.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L1) (2 connections)
-- [SKYCON System — Authentication & Access Control Service PBKDF2/SHA-256 Salted P](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L1) (1 connections)
-- [Manages secure authentication, token generation, and role-based permissions.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L18) (1 connections)
-- [Derives a secure 256-bit key using PBKDF2 with 100,000 SHA-256 iterations.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L35) (1 connections)
-- [Initializes default hashed user credentials in memory.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L45) (1 connections)
-- [Verifies credentials and returns user profile if valid.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L56) (1 connections)
-- [Validates an active session token and checks expiration.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L77) (1 connections)
-- [Invalidates an active session token.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py#L94) (1 connections)
-- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L1) (1 connections)
-- [Validates cold startup, configuration parameters, and health monitoring.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L29) (1 connections)
-- [Verify settings load required base paths, ports, and safety defaults.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L36) (1 connections)
-- [Verify authentication service issues and validates session tokens.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L63) (1 connections)
-- [.setUp()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py#L31) (1 connections)
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class AuthService {
-        +auth_service.py()
-        +.__init__()
-        +._hash_password()
-        +._initialize_users()
-        +.authenticate()
-        +.validate_token()
-        +.logout()
-        +.list_roles()
-    }
-    class TestSystemStartupValidation {
-        +test_system_startup.py()
-        +.setUp()
-        +.test_01_environment_configuration_loading()
-        +.test_02_storage_integrity_and_checksum()
-        +.test_03_authentication_and_token_validation()
-        +.test_04_health_endpoints_and_probes()
-    }
-```
+- [SKYCON System — REST API & Telemetry Reference](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L1) (22 connections)
+- [1. System & Health](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L9) (1 connections)
+- [2. Telemetry & Commands](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L43) (1 connections)
+- [3. Mission Management & 5-Minute Competition Timeline](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L89) (1 connections)
+- [4. Geofence & Boundary Enforcement](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L105) (1 connections)
+- [5. Vision & Target QR Detections](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L115) (1 connections)
+- [Base URL](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L3) (1 connections)
+- [DELETE /api/missions/active](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L100) (1 connections)
+- [GET /api/geofence](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L107) (1 connections)
+- [GET /api/missions](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L91) (1 connections)
+- [GET /api/missions/active](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L97) (1 connections)
+- [GET /api/recon/detections](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L117) (1 connections)
+- [GET /api/system/health](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L26) (1 connections)
+- [GET /api/telemetry](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L45) (1 connections)
+- [GET /health](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L11) (1 connections)
+- [POST /api/camera/frame](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L124) (1 connections)
+- [POST /api/command/arm](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L72) (1 connections)
+- [POST /api/command/emergencyrtl](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L84) (1 connections)
+- [POST /api/command/mode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L76) (1 connections)
+- [POST /api/command/takeoff](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L80) (1 connections)
+- [POST /api/geofence/sync](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L110) (1 connections)
+- [POST /api/missions](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L94) (1 connections)
+- [POST /api/recon/detections](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L120) (1 connections)
 
 ## Relationships
 
-- [[Community 11]] (11 shared connections)
+- [[Community 34]] (44 shared connections)
 
 ## Source Files
 
-- [backend\auth_service.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/auth_service.py)
-- [tests\validation\test_system_startup.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_system_startup.py)
+- [docs\api\API_REFERENCE.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md)
 
 ## Audit Trail
 
-- EXTRACTED: 53 (88%)
-- INFERRED: 7 (12%)
+- EXTRACTED: 44 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

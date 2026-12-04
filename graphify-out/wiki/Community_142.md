@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Detects mobile hotspot Wi-Fi, cellular interface, and internet reachability.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L349) (0 connections)
+- [Anchors home location & unconfigured placeholder geofence center to real hardwar](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L360) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
 
 ## Audit Trail
 

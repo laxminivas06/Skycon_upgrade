@@ -7,6 +7,7 @@ export type MissionDrawingTool =
   | 'point'
   | 'path'
   | 'polygon'
+  | 'rectangle'
   | 'circle'
   | 'concentric_circle'
   | 'draw'
@@ -15,6 +16,7 @@ export type MissionDrawingTool =
 export type MissionType =
   | 'WAYPOINTS'
   | 'PATH'
+  | 'RECTANGLE'
   | 'POLYGON_GRID'
   | 'CIRCLE'
   | 'CONCENTRIC_CIRCLE'
@@ -62,13 +64,18 @@ export interface GroundStationMission {
   totalDistance: number;          // Total route distance in meters
   estimatedDuration: number;      // Total estimated duration in seconds
   geometry?: {
-    type: 'point' | 'path' | 'polygon' | 'circle';
+    type: 'point' | 'path' | 'polygon' | 'rectangle' | 'circle';
     coordinates?: LatLngPoint[];
     circleCenter?: LatLngPoint;
     circleRadiusMeters?: number;
+    circleDirection?: 'CW' | 'CCW';
+    laps?: number;
     areaSquareMeters?: number;
     returnCoordinates?: LatLngPoint[];
   };
+  verifiedUploadId?: string | null;
+  expectedCount?: number;
+  verifiedCount?: number;
   isUploaded: boolean;
   createdAt: number;
 }

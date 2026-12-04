@@ -1,43 +1,26 @@
 # Community 39
 
-> 16 nodes · cohesion 0.15
+> 17 nodes · cohesion 0.14
 
 ## Key Concepts
 
-- [CommunicationMonitor](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L20) (12 connections)
-- [.get_diagnostic_report()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L125) (4 connections)
-- [.get_health_status()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L104) (4 connections)
-- [.get_loss_rate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L98) (3 connections)
-- [communication_monitor.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L1) (2 connections)
-- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L25) (1 connections)
-- [.record_ack()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L68) (1 connections)
-- [.record_packet_drop()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L82) (1 connections)
-- [.record_retry()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L79) (1 connections)
-- [.record_rx()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L64) (1 connections)
-- [.record_tx()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L60) (1 connections)
-- [.update_hardware_status()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L85) (1 connections)
-- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L1) (1 connections)
-- [Determines qualitative connection health state:         HEALTHY, DEGRADED, CRIT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L105) (1 connections)
-- [Produces full diagnostic payload matching Frontend Diagnostics Panel.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L126) (1 connections)
-- [Monitors bidirectional wireless link performance between companion computer,](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py#L21) (1 connections)
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class CommunicationMonitor {
-        +communication_monitor.py()
-        +.__init__()
-        +.record_tx()
-        +.record_rx()
-        +.record_ack()
-        +.record_retry()
-        +.record_packet_drop()
-        +.update_hardware_status()
-        +.get_loss_rate()
-        +.get_health_status()
-    }
-```
+- [LawnmowerGridUploader.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L1) (11 connections)
+- [lawnmowerGridService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L1) (6 connections)
+- [generateLawnmowerGrid()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L99) (6 connections)
+- [handleGenerateGrid()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L53) (3 connections)
+- [getLineIntersectionX()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L81) (2 connections)
+- [getLineIntersectionY()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L69) (2 connections)
+- [localNedToLatLon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L59) (2 connections)
+- [latLonToLocalNed()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L47) (1 connections)
+- [WGS84_A](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts#L41) (1 connections)
+- [[altitudeMeters, setAltitudeMeters]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L43) (1 connections)
+- [[gridResult, setGridResult]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L44) (1 connections)
+- [[isUploading, setIsUploading]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L46) (1 connections)
+- [[missionArmed, setMissionArmed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L49) (1 connections)
+- [[spacingMeters, setSpacingMeters]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L42) (1 connections)
+- [[statusMessage, setStatusMessage]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L50) (1 connections)
+- [[uploadProgress, setUploadProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L47) (1 connections)
+- [[uploadSuccess, setUploadSuccess]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx#L48) (1 connections)
 
 ## Relationships
 
@@ -45,12 +28,13 @@ classDiagram
 
 ## Source Files
 
-- [backend\communication_monitor.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/communication_monitor.py)
+- [frontend\src\components\Mission\LawnmowerGridUploader.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LawnmowerGridUploader.tsx)
+- [frontend\src\services\lawnmowerGridService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/lawnmowerGridService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 38 (90%)
+- INFERRED: 4 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

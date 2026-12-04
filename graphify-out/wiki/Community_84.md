@@ -1,24 +1,26 @@
 # Community 84
 
-> 3 nodes · cohesion 0.67
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- [ReturnBehaviorCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L1) (2 connections)
-- [isSelected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L90) (1 connections)
-- [options](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx#L32) (1 connections)
+- [SAE INDIA MAVLink Relay Server (Backend)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L1) (4 connections)
+- [Deployment on Render](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L11) (1 connections)
+- [Endpoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L35) (1 connections)
+- [Method 1: Render Blueprint (Recommended)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L13) (1 connections)
+- [Method 2: Manual Web Service](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md#L19) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 77]] (8 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\ReturnBehaviorCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/ReturnBehaviorCard.tsx)
+- [backend\README.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/README.md)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

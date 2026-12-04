@@ -2,17 +2,12 @@
   "hotspots": [
     {
       "label": "MAVLinkService",
-      "risk": 0.711,
-      "type": "CLASS"
-    },
-    {
-      "label": "GroundStationMissionService",
-      "risk": 0.224,
+      "risk": 0.697,
       "type": "CLASS"
     },
     {
       "label": "SKYCON Compatibility Shim: drone_core Redirects all legacy imports to the unifi",
-      "risk": 0.222,
+      "risk": 0.219,
       "type": "UNKNOWN"
     },
     {
@@ -21,16 +16,21 @@
       "type": "CLASS"
     },
     {
-      "label": "TargetDetectionEngine",
-      "risk": 0.217,
+      "label": "GroundStationMissionService",
+      "risk": 0.219,
       "type": "CLASS"
+    },
+    {
+      "label": "\ud83d\udef8 SKYCON \u2014 Autonomous Drone Rescue & Mission System (ADDC 2026)",
+      "risk": 0.215,
+      "type": "UNKNOWN"
     }
   ],
   "blast_radius": {
-    "CoveragePlanner": 196,
-    "QRCandidateState": 157,
-    "Graph Report - .  (2026-10-26)": 145,
-    "now": 137,
-    "Georeferencer": 128
+    "CoveragePlanner": 224,
+    "QRCandidateState": 185,
+    "Georeferencer": 156,
+    "CameraIntrinsics3D": 155,
+    "Graph Report - .  (2026-10-26)": 145
   }
 }

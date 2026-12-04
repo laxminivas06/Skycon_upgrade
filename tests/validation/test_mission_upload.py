@@ -80,6 +80,8 @@ class TestMissionUploadValidation(unittest.TestCase):
 
     def test_06_pythonanywhere_cloud_upload_and_commands_relay(self):
         """Verify full PythonAnywhere Cloud Relay -> RPi 4 queue -> status callback upload flow."""
+        import tempfile
+        from backend.cloud_db import cloud_db
         from backend.main import app as flask_app
         from backend.mission_engine import mission_engine
         from backend.cloud_sync import CloudSyncService
@@ -90,17 +92,19 @@ class TestMissionUploadValidation(unittest.TestCase):
         orig_gf = dict(mission_engine.geofence)
         orig_home = dict(mission_engine.home_location)
         orig_manual_gf = mission_engine.geofence_manually_configured
-        orig_pending = json_store.load("cloud_pending_commands", fallback=[])
-        orig_last_telem = json_store.load("cloud_last_telemetry", fallback={})
-        orig_uploads = json_store.load("cloud_mission_uploads", fallback={})
+        orig_db_env = os.environ.get("SKYCON_CLOUD_DB_PATH")
+        tmpdir = tempfile.TemporaryDirectory()
+        temp_db_path = os.path.join(tmpdir.name, "test_06_cloud.db")
 
         try:
+            os.environ["SKYCON_CLOUD_DB_PATH"] = temp_db_path
+            cloud_db.reset_db_path(temp_db_path)
+
             # Simulate PythonAnywhere cloud WSGI process (no local serial port attached)
             self.mux.is_connected = False
             self.mux.is_simulation = False
             mission_engine.geofence_manually_configured = False
             mission_engine.geofence["center"] = {"lat": 13.0827, "lon": 80.2707}
-            json_store.save("cloud_pending_commands", [])
             client = flask_app.test_client()
 
             # 1. RPi syncs live telemetry from a non-Chennai field ground (e.g. Hyderabad)
@@ -163,7 +167,8 @@ class TestMissionUploadValidation(unittest.TestCase):
             st_res = client.get("/api/mission/upload-status/up_test_pa_01")
             self.assertEqual(st_res.status_code, 200)
             st_data = st_res.get_json()["data"]
-            self.assertEqual(st_data["status"], "COMPLETED")
+            self.assertEqual(st_data["status"], "VERIFIED")
+            self.assertTrue(st_data["verified"])
             self.assertTrue(st_data["success"])
         finally:
             self.mux.is_connected = orig_conn
@@ -171,9 +176,12 @@ class TestMissionUploadValidation(unittest.TestCase):
             mission_engine.geofence = orig_gf
             mission_engine.home_location = orig_home
             mission_engine.geofence_manually_configured = orig_manual_gf
-            json_store.save("cloud_pending_commands", orig_pending)
-            json_store.save("cloud_last_telemetry", orig_last_telem)
-            json_store.save("cloud_mission_uploads", orig_uploads)
+            if orig_db_env is None:
+                os.environ.pop("SKYCON_CLOUD_DB_PATH", None)
+            else:
+                os.environ["SKYCON_CLOUD_DB_PATH"] = orig_db_env
+            cloud_db.reset_db_path(None)
+            tmpdir.cleanup()
 
 
 if __name__ == "__main__":

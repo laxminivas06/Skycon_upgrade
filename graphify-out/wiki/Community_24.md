@@ -1,69 +1,68 @@
 # Community 24
 
-> 62 nodes · cohesion 0.05
+> 54 nodes · cohesion 0.04
 
 ## Key Concepts
 
-- [S500DiagnosticEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L40) (24 connections)
-- [.execute_complete_diagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L1002) (19 connections)
-- [.add_check()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L112) (14 connections)
-- [.run_section_7_arming()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L656) (6 connections)
-- [.run_section_8_geofence()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L711) (6 connections)
-- [.run_section_10_backend_frontend()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L856) (5 connections)
-- [.run_section_11_error_logs()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L889) (5 connections)
-- [.run_section_1_fc_overview()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L306) (5 connections)
-- [.run_section_2_mavlink()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L365) (5 connections)
-- [.run_section_3_gps()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L408) (5 connections)
-- [.run_section_4_compass()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L482) (5 connections)
-- [.run_section_5_imu_ekf()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L543) (5 connections)
-- [.run_section_6_flight_mode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L608) (5 connections)
-- [.run_section_9_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L811) (5 connections)
-- [.collect_live_telemetry()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L204) (4 connections)
-- [.compute_summary_health()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L984) (4 connections)
-- [.export_csv()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L1054) (4 connections)
-- [.query_key_parameters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L269) (4 connections)
-- [.scan_and_connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L160) (4 connections)
-- [.synthesize_core_answers()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L906) (4 connections)
-- [.export_json()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L1048) (3 connections)
-- [Execute all 12 diagnostic sections and return the complete report.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L1003) (2 connections)
-- [Export checks table to CSV.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py#L1055) (2 connections)
-- [diagnostic_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/diagnostic_engine.py#L1) (1 connections)
-- [Execute all 12 diagnostic sections and return the complete report.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/diagnostic_engine.py#L1021) (1 connections)
-- *... and 37 more nodes in this community*
+- [App.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L1) (29 connections)
+- [AuthService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L56) (11 connections)
+- [LoginScreen.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Auth/LoginScreen.tsx#L1) (11 connections)
+- [.login()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L86) (5 connections)
+- [.logout()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L144) (4 connections)
+- [.notify()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L160) (4 connections)
+- [.saveSession()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L152) (4 connections)
+- [.quickLogin()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L120) (3 connections)
+- [.switchRole()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L131) (3 connections)
+- [authService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L1) (3 connections)
+- [handleEmergencyRTL()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L116) (2 connections)
+- [handleLogout()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L131) (2 connections)
+- [handleResetMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L120) (2 connections)
+- [handleStartMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L112) (2 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L60) (2 connections)
+- [.restoreSession()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts#L64) (2 connections)
+- [handleLoginSubmit()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Auth/LoginScreen.tsx#L52) (2 connections)
+- [handleSelectInterface()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Auth/LoginScreen.tsx#L32) (2 connections)
+- [[decodedQR, setDecodedQR]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L39) (1 connections)
+- [[droneViewMode, setDroneViewMode]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L29) (1 connections)
+- [[elapsedSeconds, setElapsedSeconds]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L38) (1 connections)
+- [handleQRDetected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L126) (1 connections)
+- [[historyOpen, setHistoryOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L28) (1 connections)
+- [[homePoint, setHomePoint]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L33) (1 connections)
+- [isDirectErrorMonitorUrl](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx#L139) (1 connections)
+- *... and 29 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class S500DiagnosticEngine {
-        +diagnostic_engine.py()
-        +.__init__()
-        +.add_check()
-        +.scan_and_connect()
-        +.collect_live_telemetry()
-        +.query_key_parameters()
-        +.run_section_1_fc_overview()
-        +.run_section_2_mavlink()
-        +.run_section_3_gps()
-        +.run_section_4_compass()
+    class AuthService {
+        +authService.ts()
+        +.constructor()
+        +.restoreSession()
+        +.subscribeSession()
+        +.getSession()
+        +.login()
+        +.quickLogin()
+        +.switchRole()
+        +.logout()
+        +.saveSession()
     }
 ```
 
 ## Relationships
 
-- [[Flight Control Systems]] (37 shared connections)
-- [[Community 17]] (2 shared connections)
-- [[Community 2]] (1 shared connections)
+- [[Community 3]] (1 shared connections)
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\diagnostic_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/diagnostic_engine.py)
-- [scripts\diagnostic_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/scripts/diagnostic_engine.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\App.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/App.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\components\Auth\LoginScreen.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Auth/LoginScreen.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\authService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/authService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 178 (97%)
-- INFERRED: 6 (3%)
+- EXTRACTED: 116 (90%)
+- INFERRED: 13 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

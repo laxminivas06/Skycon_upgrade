@@ -1,48 +1,66 @@
 # Community 31
 
-> 27 nodes · cohesion 0.08
+> 27 nodes · cohesion 0.11
 
 ## Key Concepts
 
-- [FlightParams.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L1) (28 connections)
-- [handleExecuteVerticalAlt()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L146) (4 connections)
-- [handleNudgeAltitude()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L161) (3 connections)
-- [[altitude, setAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L19) (1 connections)
-- [[autoContinue, setAutoContinue]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L23) (1 connections)
-- [[circleRadius, setCircleRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L26) (1 connections)
-- [[climbFirst, setClimbFirst]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L57) (1 connections)
-- [[climbRate, setClimbRate]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L49) (1 connections)
-- [[criticalVoltage, setCriticalVoltage]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L61) (1 connections)
-- [[descentRate, setDescentRate]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L50) (1 connections)
-- [[faceWaypoint, setFaceWaypoint]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L22) (1 connections)
-- [[isExecutingVertical, setIsExecutingVertical]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L45) (1 connections)
-- [[isSaving, setIsSaving]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L31) (1 connections)
-- [[linkTimeoutSec, setLinkTimeoutSec]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L62) (1 connections)
-- [[loiterRadius, setLoiterRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L51) (1 connections)
-- [[lowBatteryVoltage, setLowBatteryVoltage]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L60) (1 connections)
-- [[navAcceleration, setNavAcceleration]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L52) (1 connections)
-- [[rtlAltitude, setRtlAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L55) (1 connections)
-- [[rtlDelay, setRtlDelay]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L56) (1 connections)
-- [[saveStatus, setSaveStatus]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L32) (1 connections)
-- [[speed, setSpeed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L21) (1 connections)
-- [[tab, setTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L16) (1 connections)
-- [unsubAlt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L35) (1 connections)
-- [unsubRadius](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L37) (1 connections)
-- [unsubSpeed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx#L36) (1 connections)
+- [SpatialIntelligenceService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L184) (26 connections)
+- [.notifyDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L497) (5 connections)
+- [.notifyStage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L491) (5 connections)
+- [.configureMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L270) (4 connections)
+- [.fetchDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L361) (4 connections)
+- [.fetchHeatmap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L345) (4 connections)
+- [.fetchStatus()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L334) (4 connections)
+- [.handleInboundSkyconPacket()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L398) (4 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L235) (3 connections)
+- [.fetchNetworkDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L356) (3 connections)
+- [.notifySpatial()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L485) (3 connections)
+- [.startStageA()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L298) (3 connections)
+- [.startStageB()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L316) (3 connections)
+- [.initSocketListener()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L380) (2 connections)
+- [.startPolling()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L372) (2 connections)
+- [spatialIntelligenceService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L1) (1 connections)
+- [.configureHotspot()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L437) (1 connections)
+- [.deleteHotspot()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L450) (1 connections)
+- [.fetchCoverageTracker()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L459) (1 connections)
+- [.fetchHotspots()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L426) (1 connections)
+- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L266) (1 connections)
+- [.getSpatialData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L258) (1 connections)
+- [.getStageStatus()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L262) (1 connections)
+- [.subscribeDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L252) (1 connections)
+- [.subscribeSpatial()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts#L240) (1 connections)
 - *... and 2 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class SpatialIntelligenceService {
+        +spatialIntelligenceService.ts()
+        +.constructor()
+        +.subscribeSpatial()
+        +.subscribeStage()
+        +.subscribeDiagnostics()
+        +.getSpatialData()
+        +.getStageStatus()
+        +.getDiagnostics()
+        +.configureMission()
+        +.startStageA()
+    }
+```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 3]] (2 shared connections)
 
 ## Source Files
 
-- [frontend\src\features\dashboard\FlightParams.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightParams.tsx)
+- [frontend\src\services\spatialIntelligenceService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spatialIntelligenceService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 56 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 78 (90%)
+- INFERRED: 9 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

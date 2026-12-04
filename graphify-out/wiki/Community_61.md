@@ -1,29 +1,31 @@
 # Community 61
 
-> 8 nodes · cohesion 0.25
+> 10 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- [SAE India Autonomous Drone Rescue Mission — Knowledge Base & Memory](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L1) (7 connections)
-- [Competition Mission Sequence (24-Step Automation Flow)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L14) (1 connections)
-- [Hardware Pinout Reference](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L56) (1 connections)
-- [iPhone Onboard Camera Stream](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L70) (1 connections)
-- [MultiLink V1.0 ↔ Pixhawk 2.4.8 (RC IN) [SAFETY CRITICAL]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L64) (1 connections)
-- [Pixhawk / ArduPilot Essential Parameters](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L43) (1 connections)
-- [Raspberry Pi 4 Model B ↔ Pixhawk 2.4.8 (TELEM1) [CONFIRMED]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L58) (1 connections)
-- [Verified Hardware Inventory](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md#L3) (1 connections)
+- [RouteSummaryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L1) (9 connections)
+- [formatDuration()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L47) (1 connections)
+- [handleSaveRoute()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L66) (1 connections)
+- [maxDurationSec](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L45) (1 connections)
+- [outboundWaypointsCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L53) (1 connections)
+- [returnLabel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L57) (1 connections)
+- [returnWaypointsCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L54) (1 connections)
+- [[saveStatus, setSaveStatus]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L42) (1 connections)
+- [totalWaypointsCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L55) (1 connections)
+- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx#L44) (1 connections)
 
 ## Relationships
 
-- [[Community 68]] (14 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [PROJECT_KNOWLEDGE_BASE.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/PROJECT_KNOWLEDGE_BASE.md)
+- [frontend\src\components\GroundStation\RouteSummaryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/RouteSummaryCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 14 (100%)
+- EXTRACTED: 18 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

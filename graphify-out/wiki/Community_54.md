@@ -1,20 +1,39 @@
 # Community 54
 
-> 11 nodes · cohesion 0.18
+> 12 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- [MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L1) (10 connections)
-- [displayProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L77) (1 connections)
-- [displayStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L75) (1 connections)
-- [displayWpProgress](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L76) (1 connections)
-- [[distToNextWp, setDistToNextWp]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L41) (1 connections)
-- [[engineProgress, setEngineProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L40) (1 connections)
-- [[engineState, setEngineState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L39) (1 connections)
-- [[mission, setMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L36) (1 connections)
-- [totalWaypoints](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L74) (1 connections)
-- [unsubEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L48) (1 connections)
-- [unsubMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx#L44) (1 connections)
+- [SimulatorTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L3) (11 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L60) (3 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L24) (2 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L38) (2 connections)
+- [SimulatorTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L1) (1 connections)
+- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L64) (1 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L12) (1 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L16) (1 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L20) (1 connections)
+- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L46) (1 connections)
+- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L50) (1 connections)
+- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L55) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class SimulatorTransport {
+        +SimulatorTransport.ts()
+        +.isAvailable()
+        +.isConnected()
+        +.isReady()
+        +.connect()
+        +.disconnect()
+        +.send()
+        +.subscribeData()
+        +.subscribeState()
+        +.notifyState()
+    }
+```
 
 ## Relationships
 
@@ -22,11 +41,11 @@
 
 ## Source Files
 
-- [frontend\src\features\dashboard\MissionStatus.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/MissionStatus.tsx)
+- [frontend\src\services\transports\SimulatorTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

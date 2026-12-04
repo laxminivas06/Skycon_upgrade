@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Alias for reset_mission() to maintain compatibility with legacy routes.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L347) (0 connections)
+- [Computes distance in meters between two coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py#L696) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [backend\vision_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py)
 
 ## Audit Trail
 

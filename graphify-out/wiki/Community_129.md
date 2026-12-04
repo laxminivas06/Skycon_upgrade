@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Marks spatial grid cells within camera optical footprint as SCANNED.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L775) (0 connections)
+- [Marks spatial grid cells within camera optical footprint as SCANNED.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L782) (0 connections)
 
 ## Relationships
 

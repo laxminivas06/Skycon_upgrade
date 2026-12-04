@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Periodic worker pushing telemetry & draining offline spool.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py#L115) (0 connections)
+- [Calculates spherical surface area of polygon in square metres.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L481) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\cloud_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
 
 ## Audit Trail
 

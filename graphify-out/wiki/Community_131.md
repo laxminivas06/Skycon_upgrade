@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Stops synchronization worker.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py#L84) (0 connections)
+- [Validates a search boundary (CIRCLE, RECTANGLE, POLYGON) against the active geof](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L335) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\cloud_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
 
 ## Audit Trail
 

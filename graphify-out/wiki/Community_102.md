@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Backward compatibility property.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L121) (0 connections)
+- [Calculates WGS84 meridian M(phi) and prime vertical N(phi) radii of curvature.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L249) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\spatial_grid.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py)
+- [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py)
 
 ## Audit Trail
 

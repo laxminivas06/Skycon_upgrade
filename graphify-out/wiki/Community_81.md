@@ -1,13 +1,14 @@
 # Community 81
 
-> 4 nodes · cohesion 0.50
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- [GroundStationOperationsBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L1) (3 connections)
-- [formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L31) (1 connections)
-- [getStatusBadge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L38) (1 connections)
-- [statusBadge](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx#L74) (1 connections)
+- [TrafficViewRadar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L1) (4 connections)
+- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L18) (1 connections)
+- [heading](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L17) (1 connections)
+- [[isCollapsed, setIsCollapsed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L15) (1 connections)
+- [trafficNodes](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L21) (1 connections)
 
 ## Relationships
 
@@ -15,11 +16,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\GroundStationOperationsBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GroundStationOperationsBar.tsx)
+- [frontend\src\components\GroundStation\TrafficViewRadar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

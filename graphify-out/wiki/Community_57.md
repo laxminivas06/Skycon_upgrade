@@ -1,31 +1,35 @@
 # Community 57
 
-> 9 nodes · cohesion 0.22
+> 12 nodes · cohesion 0.17
 
 ## Key Concepts
 
-- [PhoneDroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1) (8 connections)
-- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1125) (1 connections)
-- [armCheck](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L484) (1 connections)
-- [liveTelem](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L483) (1 connections)
-- [next](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1073) (1 connections)
-- [PhoneDroneDashboard](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L69) (1 connections)
-- [r](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1095) (1 connections)
-- [s](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1110) (1 connections)
-- [spd](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1140) (1 connections)
+- [SKYCON Phase 4 Test Plan](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L1) (12 connections)
+- [1. Test Strategy Overview](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L10) (1 connections)
+- [2. Test Suite Categories](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L29) (1 connections)
+- [3. Test Execution Target](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L97) (1 connections)
+- [A. Camera Pipeline & Freshest-Frame Ingestion Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L31) (1 connections)
+- [B. QR Detection & Strict Two-Digit Validation Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L40) (1 connections)
+- [C. Camera-to-Pixhawk Time Synchronization Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L54) (1 connections)
+- [D. Camera Calibration & 3D Georeferencing Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L61) (1 connections)
+- [E. Three-Layer Mapping & Heatmap Engine Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L71) (1 connections)
+- [F. Mission FSM & Safety Interlock Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L85) (1 connections)
+- [G. Full Regression Suite](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L92) (1 connections)
+- [Testing Honesty Tiers](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L14) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 53]] (22 shared connections)
+- [[Flight Control & Georeferencing]] (1 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\PhoneMission\PhoneDroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx)
+- [docs\reports\PHASE_4_TEST_PLAN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md)
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 22 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

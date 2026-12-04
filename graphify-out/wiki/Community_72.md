@@ -1,26 +1,27 @@
 # Community 72
 
-> 5 nodes · cohesion 0.40
+> 6 nodes · cohesion 0.33
 
 ## Key Concepts
 
-- [CollapsibleEventLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L1) (4 connections)
-- [[events, setEvents]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L13) (1 connections)
-- [[isExpanded, setIsExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L12) (1 connections)
-- [latestEvent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L22) (1 connections)
-- [unsub](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx#L16) (1 connections)
+- [geo_math.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L1) (3 connections)
+- [haversine_distance_m()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L9) (2 connections)
+- [point_in_polygon_test()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L22) (2 connections)
+- [SKYCON System — Geodesic & Navigation Math Utilities](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L1) (1 connections)
+- [Calculates geodesic distance between two coordinates in meters.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L10) (1 connections)
+- [Ray-casting test for point-in-polygon containment.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py#L23) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 65]] (3 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\CollapsibleEventLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CollapsibleEventLog.tsx)
+- [backend\geo_math.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/geo_math.py)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -19,6 +19,7 @@ import {
   Home,
   Pencil,
   Circle as CircleIcon,
+  Square,
   Disc,
   ArrowUp,
   ArrowDown,
@@ -98,6 +99,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({
   // Advanced Interactive Mission Tools
   const [isDrawingFreehand, setIsDrawingFreehand] = useState<boolean>(false);
   const [isPlacingCircle, setIsPlacingCircle] = useState<boolean>(false);
+  const [isPlacingRectangle, setIsPlacingRectangle] = useState<boolean>(false);
   const [isPlacingConcentric, setIsPlacingConcentric] = useState<boolean>(false);
   const [isPlacingGeofence, setIsPlacingGeofence] = useState<boolean>(false);
   const [circleRadius, setCircleRadius] = useState<number>(() =>
@@ -146,6 +148,11 @@ export const MapPanel: React.FC<MapPanelProps> = ({
   const isPlacingCircleRef = useRef<boolean>(isPlacingCircle);
   isPlacingCircleRef.current = isPlacingCircle;
 
+  const isPlacingRectangleRef = useRef<boolean>(isPlacingRectangle);
+  isPlacingRectangleRef.current = isPlacingRectangle;
+  const rectangleCornersRef = useRef<LatLngPoint[]>([]);
+  const circlePreviewLayerRef = useRef<L.Circle | null>(null);
+
   const isPlacingConcentricRef = useRef<boolean>(isPlacingConcentric);
   isPlacingConcentricRef.current = isPlacingConcentric;
 
@@ -180,6 +187,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({
       if (tool === 'draw') {
         setIsDrawingFreehand(true);
         setIsPlacingCircle(false);
+        setIsPlacingRectangle(false);
         setIsPlacingConcentric(false);
         setIsPinningWp(false);
         setIsMeasuring(false);
@@ -187,15 +195,27 @@ export const MapPanel: React.FC<MapPanelProps> = ({
         audioService.playBeep(920, 80);
       } else if (tool === 'circle') {
         setIsPlacingCircle(true);
+        setIsPlacingRectangle(false);
         setIsPlacingConcentric(false);
         setIsDrawingFreehand(false);
         setIsPinningWp(false);
         setIsMeasuring(false);
-        showTemporaryNotice('⭕ Click on map to place 15m Circle Orbit');
+        showTemporaryNotice('⭕ Click on map to place Circle center');
+        audioService.playBeep(920, 80);
+      } else if (tool === 'rectangle') {
+        setIsPlacingRectangle(true);
+        setIsPlacingCircle(false);
+        setIsPlacingConcentric(false);
+        setIsDrawingFreehand(false);
+        setIsPinningWp(false);
+        setIsMeasuring(false);
+        rectangleCornersRef.current = [];
+        showTemporaryNotice('▭ Click 2 opposite corners on map to draw Rectangle mission');
         audioService.playBeep(920, 80);
       } else if (tool === 'concentric_circle') {
         setIsPlacingConcentric(true);
         setIsPlacingCircle(false);
+        setIsPlacingRectangle(false);
         setIsDrawingFreehand(false);
         setIsPinningWp(false);
         setIsMeasuring(false);
@@ -203,6 +223,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({
         audioService.playBeep(920, 80);
       } else if (tool === 'point') {
         setIsPinningWp(true);
+        setIsPlacingRectangle(false);
         setIsDrawingFreehand(false);
         setIsPlacingCircle(false);
         setIsPlacingConcentric(false);
@@ -210,6 +231,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({
       } else if (tool === 'polygon') {
         setIsDrawingPolygonGeofence(true);
         setIsPlacingCircle(false);
+        setIsPlacingRectangle(false);
         setIsPlacingConcentric(false);
         setIsDrawingFreehand(false);
         setIsPinningWp(false);
@@ -218,6 +240,12 @@ export const MapPanel: React.FC<MapPanelProps> = ({
         setPolygonGeofenceCount(0);
         showTemporaryNotice('🛡️ Draw Polygon Boundary: Click map to place vertices (minimum 3 points)');
         audioService.playBeep(920, 80);
+      } else {
+        setIsDrawingFreehand(false);
+        setIsPlacingCircle(false);
+        setIsPlacingRectangle(false);
+        setIsPlacingConcentric(false);
+        setIsPinningWp(false);
       }
     });
 
@@ -410,39 +438,65 @@ export const MapPanel: React.FC<MapPanelProps> = ({
         return;
       }
 
-      // 2. Interactive Circle Tool: Click map to place circle orbit with configured radius
+      // 2. Interactive Circle Tool: Click map to place circle center with configured radius, laps & direction
       if (isPlacingCircleRef.current) {
         const currentHome = mavlinkService.getHomePoint();
         const currentRadius = groundStationMissionService.getCircleRadius();
-        const targetAlt = groundStationMissionService.getCurrentMission()?.altitude || 5.0;
+        const targetAlt = groundStationMissionService.getDefaultAltitude();
+        const targetSpeed = groundStationMissionService.getDefaultSpeed();
+        const laps = groundStationMissionService.getCircleLaps();
+        const dir = groundStationMissionService.getCircleDirection();
 
-        // Requirement 2 & 3: Validate selected boundary against configured geofence
         const validation = geofenceService.validateSearchBoundary({
           type: 'CIRCLE',
           circleCenter: { lat, lng },
           circleRadiusMeters: currentRadius,
-          altitude: targetAlt
+          altitude: targetAlt,
         });
 
-        // Requirement 4: Do not automatically change the user's selected boundary
         groundStationMissionService.generateCircleMission(
           { lat, lng },
           currentRadius,
           currentHome,
           targetAlt,
-          4.0,
-          'CW'
+          targetSpeed,
+          dir,
+          true,
+          laps
         );
 
         if (!validation.isValid) {
           audioService.playBeep(350, 200);
-          showTemporaryNotice(`❌ Geofence Validation Error: ${validation.reason}`);
+          showTemporaryNotice(`⚠️ Circle placed (Geofence Warning: ${validation.reason})`);
         } else {
           audioService.playBeep(980, 80);
-          showTemporaryNotice(`${currentRadius}m Circle Search Boundary placed at (${lat.toFixed(5)}, ${lng.toFixed(5)}) ✓ Bounded within geofence. Ready for Autonomous Mission.`);
+          showTemporaryNotice(
+            `${currentRadius}m Circle (${laps} lap, ${dir}) placed at (${lat.toFixed(5)}, ${lng.toFixed(5)}) — Click UPLOAD to verify`
+          );
         }
 
         setIsPlacingCircle(false);
+        groundStationMissionService.setDrawingTool('select');
+        return;
+      }
+
+      // 2b. Interactive Rectangle Tool: Click 2 opposite corners on map
+      if (isPlacingRectangleRef.current) {
+        rectangleCornersRef.current.push({ lat, lng });
+        if (rectangleCornersRef.current.length === 1) {
+          audioService.playBeep(820, 60);
+          showTemporaryNotice('Corner 1 pinned ✓ Click opposite diagonal corner on map to finish Rectangle.');
+          return;
+        }
+        const corners = rectangleCornersRef.current.slice(0, 2);
+        rectangleCornersRef.current = [];
+        const currentHome = mavlinkService.getHomePoint();
+        const targetAlt = groundStationMissionService.getDefaultAltitude();
+        const targetSpeed = groundStationMissionService.getDefaultSpeed();
+        groundStationMissionService.generateRectangleMission(corners, currentHome, targetAlt, targetSpeed);
+        audioService.playBeep(980, 90);
+        showTemporaryNotice('4-Corner Rectangle placed ✓ Drag corner pins if needed, then UPLOAD to Pixhawk.');
+        setIsPlacingRectangle(false);
         groundStationMissionService.setDrawingTool('select');
         return;
       }
@@ -490,13 +544,18 @@ export const MapPanel: React.FC<MapPanelProps> = ({
       // 4. Pin Waypoint Tool: Click map to add individual waypoints
       if (isPinningWpRef.current) {
         const curr = groundStationMissionService.getCurrentMission();
-        const existingPts = curr ? curr.waypoints.map((w) => ({ lat: w.lat, lng: w.lng })) : [];
+        const existingPts =
+          curr && curr.missionType === 'WAYPOINTS'
+            ? curr.waypoints.filter((w) => w.action !== 'RTL' && w.action !== 'LAND').map((w) => ({ lat: w.lat, lng: w.lng }))
+            : [];
         const newPts = [...existingPts, { lat, lng }];
         groundStationMissionService.generateWaypointMission(
           newPts,
-          { latitude: initialLat, longitude: initialLon, altitude: 0, timestamp: Date.now(), isSet: true },
-          30,
-          5.0
+          mavlinkService.getHomePoint().isSet
+            ? mavlinkService.getHomePoint()
+            : { latitude: initialLat, longitude: initialLon, altitude: 0, timestamp: Date.now(), isSet: true },
+          groundStationMissionService.getDefaultAltitude(),
+          groundStationMissionService.getDefaultSpeed()
         );
         onWaypointAdded?.(lat, lng);
         audioService.playBeep(880, 80);
@@ -880,6 +939,10 @@ export const MapPanel: React.FC<MapPanelProps> = ({
       if (!map || !wpGroup || !polyline) return;
 
       wpGroup.clearLayers();
+      if (circlePreviewLayerRef.current && map.hasLayer(circlePreviewLayerRef.current)) {
+        map.removeLayer(circlePreviewLayerRef.current);
+        circlePreviewLayerRef.current = null;
+      }
 
       if (!mission || mission.waypoints.length === 0) {
         polyline.setLatLngs([]);
@@ -890,37 +953,107 @@ export const MapPanel: React.FC<MapPanelProps> = ({
         return;
       }
 
-      const latlngs: L.LatLngExpression[] = mission.waypoints.map((wp) => [wp.lat, wp.lng]);
+      const navWps = mission.waypoints.filter((w) => w.action !== 'RTL' && w.action !== 'LAND');
+      const latlngs: L.LatLngExpression[] = navWps.map((wp) => [wp.lat, wp.lng]);
       polyline.setLatLngs(latlngs);
-      polyline.bindTooltip('SEARCH PATTERN TRAJECTORY', {
+      polyline.bindTooltip(`${mission.missionType} FLIGHT PATH`, {
         direction: 'top',
         className: 'bg-slate-900 text-emerald-300 font-mono text-[9.5px] px-2 py-0.5 rounded border border-emerald-500/50'
       });
 
-      // Render Search Boundary Vector Polygon (Requirement R4 & Phase 3)
+      // Exact Circle ring preview & draggable center marker
+      if (mission.missionType === 'CIRCLE' && mission.geometry?.circleCenter) {
+        const c = mission.geometry.circleCenter;
+        const r = mission.geometry.circleRadiusMeters || groundStationMissionService.getCircleRadius();
+        const circleLayer = L.circle([c.lat, c.lng], {
+          radius: r,
+          color: '#10b981',
+          weight: 2.5,
+          fillColor: '#10b981',
+          fillOpacity: 0.12,
+          interactive: false,
+        }).addTo(map);
+        circlePreviewLayerRef.current = circleLayer;
+
+        const centerMarker = L.marker([c.lat, c.lng], {
+          draggable: true,
+          icon: L.divIcon({
+            className: 'circle-center-handle',
+            html: `<div style="width:20px;height:20px;margin-left:-10px;margin-top:-10px;border-radius:50%;background:#10b981;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;color:#022c22;font-weight:900;font-size:10px;cursor:grab;">C</div>`,
+            iconSize: [20, 20],
+            iconAnchor: [10, 10],
+          }),
+        }).bindTooltip(`Circle Center (Drag to reposition · R=${r}m)`, { direction: 'top' });
+        centerMarker.on('dragend', (ev: L.DragEndEvent) => {
+          const p = (ev.target as L.Marker).getLatLng();
+          groundStationMissionService.generateCircleMission(
+            { lat: p.lat, lng: p.lng },
+            r,
+            mavlinkService.getHomePoint(),
+            mission.altitude,
+            mission.speed,
+            mission.geometry?.circleDirection || 'CW',
+            true,
+            mission.geometry?.laps || 1
+          );
+        });
+        wpGroup.addLayer(centerMarker);
+      }
+
+      // Render Search Boundary Vector Polygon
       if (searchBoundaryPolygonRef.current && map.hasLayer(searchBoundaryPolygonRef.current)) {
         map.removeLayer(searchBoundaryPolygonRef.current);
         searchBoundaryPolygonRef.current = null;
       }
 
-      if (showReconBoundary && mission.geometry?.coordinates && mission.geometry.coordinates.length >= 3) {
+      if (showReconBoundary && mission.geometry?.coordinates && mission.geometry.coordinates.length >= 3 && mission.missionType !== 'CIRCLE') {
         const boundaryPts = mission.geometry.coordinates.map((c) => [c.lat, c.lng] as [number, number]);
         const boundaryPoly = L.polygon(boundaryPts, {
-          color: '#06b6d4',
+          color: mission.missionType === 'RECTANGLE' ? '#38bdf8' : '#06b6d4',
           weight: 2.5,
           opacity: 0.9,
-          fillColor: '#06b6d4',
-          fillOpacity: 0.08,
-          dashArray: '6, 4'
+          fillColor: mission.missionType === 'RECTANGLE' ? '#38bdf8' : '#06b6d4',
+          fillOpacity: 0.1,
+          dashArray: mission.missionType === 'RECTANGLE' ? undefined : '6, 4'
         }).addTo(map);
 
         const areaStr = mission.geometry.areaSquareMeters ? `${Math.round(mission.geometry.areaSquareMeters)} m²` : '';
-        boundaryPoly.bindTooltip(`📐 SEARCH BOUNDARY [${areaStr}]`, {
+        boundaryPoly.bindTooltip(`📐 ${mission.missionType} [${areaStr}]`, {
           direction: 'top',
           className: 'bg-slate-900 text-cyan-300 font-mono text-[10px] px-2 py-0.5 rounded border border-cyan-500/50'
         });
         searchBoundaryPolygonRef.current = boundaryPoly;
       }
+
+      // Numbered Draggable Markers for Rectangle corners (1..4) and Waypoints (1..K)
+      const markerPoints =
+        mission.missionType === 'RECTANGLE' && mission.geometry?.coordinates
+          ? mission.geometry.coordinates
+          : mission.missionType === 'WAYPOINTS' || mission.missionType === 'PATH'
+            ? navWps
+            : [];
+
+      markerPoints.forEach((pt, idx) => {
+        const marker = L.marker([pt.lat, pt.lng], {
+          draggable: true,
+          icon: L.divIcon({
+            className: 'mission-wp-badge',
+            html: `<div style="width:22px;height:22px;margin-left:-11px;margin-top:-11px;border-radius:50%;background:${
+              mission.missionType === 'RECTANGLE' ? '#0284c7' : '#f43f5e'
+            };border:2px solid #ffffff;color:#ffffff;font-family:monospace;font-size:10px;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,0.75);cursor:grab;">${idx + 1}</div>`,
+            iconSize: [22, 22],
+            iconAnchor: [11, 11],
+          }),
+        }).bindTooltip(
+          `${mission.missionType === 'RECTANGLE' ? 'Corner' : 'WP'} #${idx + 1} (Drag to edit & re-verify)`,
+          { direction: 'top' }
+        );
+        marker.on('dragend', (ev: L.DragEndEvent) => {
+          const pos = (ev.target as L.Marker).getLatLng();
+          groundStationMissionService.updateWaypointPosition(idx, pos.lat, pos.lng);
+        });
+        wpGroup.addLayer(marker);
+      });
     });
 
     return () => unsub();
@@ -980,6 +1113,26 @@ export const MapPanel: React.FC<MapPanelProps> = ({
         setIsMeasuring(false);
         groundStationMissionService.setDrawingTool('draw');
         showTemporaryNotice('✏️ Freehand Draw Mode Active: Drag cursor across map to sketch flight path');
+      } else {
+        groundStationMissionService.setDrawingTool('select');
+      }
+      audioService.playBeep(next ? 880 : 500, 60);
+      return next;
+    });
+  };
+
+  const handleToggleRectangleTool = () => {
+    setIsPlacingRectangle((prev) => {
+      const next = !prev;
+      if (next) {
+        setIsDrawingFreehand(false);
+        setIsPlacingCircle(false);
+        setIsPlacingConcentric(false);
+        setIsPinningWp(false);
+        setIsMeasuring(false);
+        rectangleCornersRef.current = [];
+        groundStationMissionService.setDrawingTool('rectangle');
+        showTemporaryNotice('▭ Rectangle Tool Active: Click 2 opposite corners on map');
       } else {
         groundStationMissionService.setDrawingTool('select');
       }
@@ -1105,7 +1258,7 @@ export const MapPanel: React.FC<MapPanelProps> = ({
     Math.abs(telemetry.longitude) <= 180
   );
 
-  const isAnyToolActive = isDrawingFreehand || isPlacingCircle || isPlacingConcentric || isPinningWp || isPlacingGeofence;
+  const isAnyToolActive = isDrawingFreehand || isPlacingCircle || isPlacingRectangle || isPlacingConcentric || isPinningWp || isPlacingGeofence;
 
   return (
     <div
@@ -1425,9 +1578,23 @@ export const MapPanel: React.FC<MapPanelProps> = ({
                 ? 'bg-emerald-600 text-white shadow-lg animate-pulse'
                 : 'hover:bg-[#21262D] text-[var(--uav-muted)] hover:text-emerald-300'
             }`}
-            title="Circle Mission: Click map to place 15m orbit waypoints"
+            title="Circle Mission: Click map to place orbit center"
           >
             <CircleIcon className="w-3.5 h-3.5" />
+          </button>
+
+          {/* Interactive Rectangle Tool */}
+          <button
+            type="button"
+            onClick={handleToggleRectangleTool}
+            className={`w-7 h-7 rounded-[6px] flex items-center justify-center transition cursor-pointer ${
+              isPlacingRectangle
+                ? 'bg-sky-600 text-white shadow-lg animate-pulse'
+                : 'hover:bg-[#21262D] text-[var(--uav-muted)] hover:text-sky-300'
+            }`}
+            title="Rectangle Mission: Click 2 opposite corners on map"
+          >
+            <Square className="w-3.5 h-3.5" />
           </button>
 
           {/* Interactive Concentric Circles Tool */}

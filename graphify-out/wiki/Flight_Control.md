@@ -1,21 +1,22 @@
 # Flight Control
 
-> 12 nodes · cohesion 0.17
+> 13 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- [InstrumentColumn.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L1) (11 connections)
-- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L25) (1 connections)
-- [altOffset](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L31) (1 connections)
-- [altPercent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L30) (1 connections)
-- [arcCircumference](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L29) (1 connections)
-- [getHeadingCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L9) (1 connections)
-- [heading](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L24) (1 connections)
-- [pitch](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L23) (1 connections)
-- [roll](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L22) (1 connections)
-- [spd](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L26) (1 connections)
-- [spdOffset](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L34) (1 connections)
-- [spdPercent](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx#L33) (1 connections)
+- [ComprehensiveDiagnosticDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L1) (12 connections)
+- [handleRunDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L70) (2 connections)
+- [checks](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L293) (1 connections)
+- [existing](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L62) (1 connections)
+- [[expandedSections, setExpandedSections]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L44) (1 connections)
+- [getSectionIcon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L115) (1 connections)
+- [getStatusBadge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L86) (1 connections)
+- [isExpanded](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L294) (1 connections)
+- [[isRunning, setIsRunning]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L42) (1 connections)
+- [isYes](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L261) (1 connections)
+- [[report, setReport]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L41) (1 connections)
+- [[selectedSection, setSelectedSection]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L43) (1 connections)
+- [toggleSection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx#L82) (1 connections)
 
 ## Relationships
 
@@ -23,12 +24,12 @@
 
 ## Source Files
 
-- [frontend\src\features\dashboard\instruments\InstrumentColumn.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/instruments/InstrumentColumn.tsx)
+- [frontend\src\components\Drone\ComprehensiveDiagnosticDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/ComprehensiveDiagnosticDashboard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 22 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (96%)
+- INFERRED: 1 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

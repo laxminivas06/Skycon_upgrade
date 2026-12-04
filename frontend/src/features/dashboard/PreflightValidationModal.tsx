@@ -23,8 +23,12 @@ import {
 } from 'lucide-react';
 import { DashboardTelemetryData } from '../../hooks/useDashboardTelemetry';
 import { gcsConnectionService, GCSConnectionState } from '../../services/gcsConnectionService';
-import { mavlinkService } from '../../services/mavlinkService';
-import { groundStationMissionService, calculateHaversineDistance } from '../../services/groundStationMissionService';
+import { mavlinkService, CloudTelemetryState } from '../../services/mavlinkService';
+import {
+  groundStationMissionService,
+  calculateHaversineDistance,
+  MissionVerificationState,
+} from '../../services/groundStationMissionService';
 import { runnerCommService } from '../../services/runnerCommService';
 import { geofenceService } from '../../services/geofenceService';
 import { visionHeatmapService } from '../../services/visionHeatmapService';
@@ -55,37 +59,43 @@ export const PreflightValidationModal: React.FC<PreflightValidationModalProps> =
   mode,
 }) => {
   const [connState, setConnState] = useState<GCSConnectionState>(() => gcsConnectionService.getState());
+  const [cloudState, setCloudState] = useState<CloudTelemetryState>(() => mavlinkService.getCloudState());
+  const [verification, setVerification] = useState<MissionVerificationState>(() =>
+    groundStationMissionService.getVerificationState()
+  );
   const [isLaunching, setIsLaunching] = useState<boolean>(false);
   const [bypassPrearm, setBypassPrearm] = useState<boolean>(false);
   const [launchError, setLaunchError] = useState<string | null>(null);
 
   useEffect(() => {
-    const unsub = gcsConnectionService.subscribe(setConnState);
-    return () => unsub();
+    const unsubConn = gcsConnectionService.subscribe(setConnState);
+    const unsubCloud = mavlinkService.subscribeCloudState(setCloudState);
+    const unsubVerify = groundStationMissionService.subscribeVerification(setVerification);
+    return () => {
+      unsubConn();
+      unsubCloud();
+      unsubVerify();
+    };
   }, []);
 
   if (!isOpen) return null;
 
   const currentMission = groundStationMissionService.getCurrentMission();
   const home = mavlinkService.getHomePoint();
-  const isSimulated = telemetry.rawConnectionState.connectionType === 'SIMULATED';
+  const isSimulated = false;
   const isManualMode = mode === 'MANUAL';
 
-  // STEP 1: Check Pixhawk connection
-  const pixhawkConnPassed = Boolean(
-    isSimulated ||
-    telemetry.isConnected ||
-    telemetry.rawTelemetry?.pixhawkConnected ||
-    telemetry.rawConnectionState.isConnected ||
-    telemetry.rawConnectionState.isUsbConnected
-  );
+  // STEP 1: Check Pixhawk connection over HTTPS Cloud Relay (<5s)
+  const pixhawkConnPassed = Boolean(cloudState.linkAlive && cloudState.connected);
 
-  // STEP 2: Check MAVLink heartbeat
-  const mavlinkHeartbeatPassed = Boolean(
-    isSimulated ||
-    bypassPrearm ||
-    (telemetry.isConnected && !telemetry.isLinkLost)
+  // STEP 2: Check Cloud Relay Heartbeat & Mission EEPROM Read-Back Verification
+  const eepromVerified = Boolean(
+    verification.uploadState === 'VERIFIED' &&
+      verification.verifiedUploadId &&
+      verification.expectedCount > 0 &&
+      verification.verifiedCount === verification.expectedCount
   );
+  const mavlinkHeartbeatPassed = Boolean(cloudState.linkAlive && eepromVerified);
 
   // STEP 3: Check GPS position and GPS accuracy
   const satsCount = telemetry.satellites || telemetry.rawTelemetry?.satellitesVisible || connState.satellites || 0;
@@ -196,10 +206,10 @@ export const PreflightValidationModal: React.FC<PreflightValidationModalProps> =
     {
       id: 'step1_pixhawk_conn',
       stepNumber: 1,
-      label: 'STEP 1: Pixhawk Connection',
+      label: 'STEP 1: Cloud / Raspberry Pi 4 Link',
       detail: pixhawkConnPassed
-        ? 'Verified physical telemetry link with Pixhawk (SysID: 1, CompID: 1)'
-        : 'Pixhawk hardware communication offline or transport not open',
+        ? `Cloud Relay Online (${cloudState.telemetryAgeSec.toFixed(1)}s age, Mode: ${cloudState.mode})`
+        : `Cloud / Pi 4 telemetry link offline or stale (${cloudState.telemetryAgeSec.toFixed(1)}s > 5.0s)`,
       passed: pixhawkConnPassed,
       isCritical: true,
       icon: <Radio className="w-4 h-4" />
@@ -207,11 +217,11 @@ export const PreflightValidationModal: React.FC<PreflightValidationModalProps> =
     {
       id: 'step2_mavlink_heartbeat',
       stepNumber: 2,
-      label: 'STEP 2: MAVLink Heartbeat',
-      detail: mavlinkHeartbeatPassed
-        ? `Active heartbeat received (< 8000ms, Mode: ${telemetry.flightMode || 'GUIDED'})`
-        : 'Pixhawk heartbeat lost (> 8000ms timeout)',
-      passed: mavlinkHeartbeatPassed,
+      label: 'STEP 2: Pixhawk EEPROM Mission Verification',
+      detail: eepromVerified
+        ? `✓ EEPROM Verified (${verification.verifiedCount}/${verification.expectedCount} WPs, ID: ${verification.verifiedUploadId})`
+        : 'Mission has not been uploaded & verified in Pixhawk EEPROM. Re-upload before launching.',
+      passed: eepromVerified,
       isCritical: true,
       icon: <Flame className="w-4 h-4" />
     },
@@ -330,11 +340,12 @@ export const PreflightValidationModal: React.FC<PreflightValidationModalProps> =
     },
   ];
 
+  const canLaunchVerified = pixhawkConnPassed && eepromVerified;
   const criticalFailed = checks.filter((c) => c.isCritical && !c.passed);
-  const allCriticalPassed = criticalFailed.length === 0;
+  const allCriticalPassed = criticalFailed.length === 0 && canLaunchVerified;
 
   const handleLaunch = async () => {
-    if (!allCriticalPassed && !bypassPrearm) return;
+    if (!canLaunchVerified || (!allCriticalPassed && !bypassPrearm)) return;
     setIsLaunching(true);
     setLaunchError(null);
     try {
@@ -495,23 +506,9 @@ export const PreflightValidationModal: React.FC<PreflightValidationModalProps> =
 
         {/* Footer Actions */}
         <div className="px-5 py-3.5 border-t border-slate-800 bg-[#11161F] flex items-center justify-between gap-3 shrink-0">
-          {!isSimulated ? (
-            <button
-              type="button"
-              onClick={() => {
-                mavlinkService.switchToSimulationMode();
-              }}
-              className="px-3 py-1.5 rounded-lg border border-cyan-500/50 bg-cyan-950/40 hover:bg-cyan-900/60 text-cyan-300 text-[11px] font-mono font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
-              title="Activate SITL Bench Simulator with virtual GPS, LiPo battery, and MAVLink for bench testing"
-            >
-              <span>⚡</span>
-              <span>ENABLE BENCH SITL</span>
-            </button>
-          ) : (
-            <span className="text-[11px] font-mono text-cyan-400 bg-cyan-950/60 border border-cyan-500/40 px-2.5 py-1 rounded-md font-semibold">
-              ⚡ BENCH SITL ACTIVE
-            </span>
-          )}
+          <span className="text-[11px] font-mono text-emerald-400 bg-emerald-950/50 border border-emerald-500/40 px-2.5 py-1 rounded-md font-semibold">
+            ☁️ CLOUD RELAY ({cloudState.linkAlive ? 'ONLINE' : 'OFFLINE'})
+          </span>
 
           <div className="flex items-center gap-2.5 ml-auto">
             <button
@@ -524,9 +521,9 @@ export const PreflightValidationModal: React.FC<PreflightValidationModalProps> =
             <button
               type="button"
               onClick={handleLaunch}
-              disabled={(!allCriticalPassed && !bypassPrearm) || isLaunching}
+              disabled={!canLaunchVerified || (!allCriticalPassed && !bypassPrearm) || isLaunching}
               className={`flex items-center gap-2 px-5 py-2 rounded-lg font-bold text-[12px] tracking-wider uppercase transition shadow-lg cursor-pointer ${
-                (allCriticalPassed || bypassPrearm) && !isLaunching
+                canLaunchVerified && (allCriticalPassed || bypassPrearm) && !isLaunching
                   ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/50 ring-1 ring-emerald-400'
                   : 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
               }`}

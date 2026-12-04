@@ -297,7 +297,7 @@ class CircleTestService {
         id: 'fc_connection',
         label: 'Flight Controller MAVLink Connected',
         passed: isConn,
-        reason: isConn ? 'Link active' : 'Flight controller is offline. Check WebSocket / USB link.'
+        reason: isConn ? 'Link active' : 'Flight controller is offline. Check Raspberry Pi Cloud Relay link.'
       },
       {
         id: 'fc_telemetry',
@@ -428,49 +428,14 @@ class CircleTestService {
     this.circleWaypoints = waypoints;
     this.currentWpIdx = 0;
 
-    // Upload MAVLink mission containing takeoff, multi-lap circular perimeter waypoints, return to center, and land
     this.missionUploadedForAuto = false;
-    try {
-      const multiLapWaypoints: Array<{ seq: number; lat: number; lon: number; alt: number; command: number; frame: number; param2: number; autocontinue: number; current: number }> = [];
-      const maxLapsFit = Math.max(1, Math.min(this.config.laps || 1, Math.floor(140 / waypoints.length)));
-      for (let lap = 0; lap < maxLapsFit; lap++) {
-        for (const wp of waypoints) {
-          multiLapWaypoints.push({
-            seq: 2 + multiLapWaypoints.length,
-            lat: wp.lat,
-            lon: wp.lon,
-            alt: wp.alt,
-            command: 16 /* Waypoint */,
-            frame: 6,
-            param2: 2.0,
-            autocontinue: 1,
-            current: 0
-          });
-        }
-      }
-      const missionPayload = [
-        { seq: 0, lat: centerLat, lon: centerLon, alt: 0, command: 16 /* Home */, frame: 0, autocontinue: 1, current: 0 },
-        { seq: 1, lat: centerLat, lon: centerLon, alt: targetAlt, command: 22 /* Takeoff */, frame: 6, autocontinue: 1, current: 0 },
-        ...multiLapWaypoints,
-        { seq: 2 + multiLapWaypoints.length, lat: centerLat, lon: centerLon, alt: targetAlt, command: 16, frame: 6, param2: 2.0, autocontinue: 1, current: 0 },
-        { seq: 3 + multiLapWaypoints.length, lat: centerLat, lon: centerLon, alt: 0, command: 21 /* Land */, frame: 0, autocontinue: 1, current: 0 }
-      ];
-      const uploadRes = await mavlinkService.uploadMissionWaypoints(missionPayload);
-      this.missionUploadedForAuto = Boolean(uploadRes.success);
-      if (!uploadRes.success) {
-        console.warn('[CIRCLE_TEST] MAVLink mission upload warning:', uploadRes.message);
-      }
-    } catch (e) {
-      console.warn('[CIRCLE_TEST] MAVLink mission upload notice:', e);
-    }
-
     this.clearAllTimers();
     this.totalDegreesTraveled = 0;
     this.startOrbitAngle = 0;
 
     this.state = {
       step: 'ARMING',
-      stepMessage: `[1/6] Arming Pixhawk FC in GUIDED mode (Target Alt: ${targetAlt}m, Diameter: ${this.config.circleDiameterMeters}m, ${numberOfPoints} waypoints)...`,
+      stepMessage: `[1/6] Uploading & verifying Circle Mission in Pixhawk EEPROM (Dia: ${this.config.circleDiameterMeters}m, R: ${radiusMeters}m, Alt: ${targetAlt}m)...`,
       isExecuting: true,
       currentAltitude: telemetry.altitude,
       targetAltitude: targetAlt,
@@ -483,81 +448,70 @@ class CircleTestService {
       flightSpeedMps: this.config.flightSpeedMps,
       direction: this.config.direction,
       startTime: Date.now(),
-      elapsedSeconds: 0
+      elapsedSeconds: 0,
     };
     this.notifyState();
     audioService.playBeep(784, 150);
 
-    // Step 1: Switch to GUIDED flight mode and Arm motors
     try {
-      await mavlinkService.setFlightMode('GUIDED');
-      if (!telemetry.isArmed) {
-        await mavlinkService.sendArmCommand(forceOverride);
+      const uploadAck = await mavlinkService.uploadMission({
+        mission_type: 'circle',
+        center: { lat: centerLat, lon: centerLon },
+        radius_m: radiusMeters,
+        laps: this.config.laps,
+        altitude_m: targetAlt,
+        speed_ms: this.config.flightSpeedMps,
+        direction: this.config.direction,
+        end_action: 'LAND',
+      });
+
+      const settledUpload = await mavlinkService.pollUploadUntilSettled(uploadAck.uploadId, {
+        intervalMs: 500,
+        timeoutMs: 40000,
+        onProgress: (st) => {
+          this.state.stepMessage = `[2/6] EEPROM Verification: ${st.status} (${st.verified_count}/${st.expected_count} WPs)`;
+          this.notifyState();
+        },
+      });
+
+      if (
+        settledUpload.status !== 'VERIFIED' ||
+        !settledUpload.verified ||
+        settledUpload.verified_count !== settledUpload.expected_count
+      ) {
+        const msg = settledUpload.error_message || 'Circle mission EEPROM read-back failed.';
+        this.abort(msg);
+        return { success: false, error: msg };
       }
-    } catch (e: any) {
-      this.abort(`Arming failed: ${e?.message || e}`);
-      return { success: false, error: `Arming failed: ${e?.message || e}` };
-    }
 
-    // Arming timeout watchdog (8s)
-    this.armingWatchdog = setTimeout(() => {
-      if (this.state.step === 'ARMING') {
-        const telem = mavlinkService.getTelemetry();
-        const conn = mavlinkService.getConnectionState();
-        if (!telem.isArmed) {
-          const detail = conn.preArmFailReason
-            ? `Pixhawk PreArm: ${conn.preArmFailReason}`
-            : 'Pixhawk FC did not arm motors within 8 seconds. Verify Safety Switch / Compass.';
-          this.abort(detail);
-        }
-      }
-    }, 8000);
-
-    // Bind telemetry stream watcher for climb, orbit navigation, return, and landing
-    this.bindTelemetryWatch();
-
-    // If already armed on ground, immediately climb
-    if (telemetry.isArmed) {
-      this.initiateClimb();
-    }
-
-    return { success: true };
-  }
-
-  private initiateClimb(): void {
-    if (this.armingWatchdog) clearTimeout(this.armingWatchdog);
-    this.state.step = 'TAKEOFF_CLIMB';
-    const alt = this.config.targetAltitudeMeters;
-    this.state.stepMessage = `[2/6] Motors Armed ✓. Autonomous vertical takeoff to ${alt}m AGL...`;
-    this.notifyState();
-
-    audioService.playBeep(880, 100);
-
-    // If vehicle is already airborne and leveled near target altitude, transition directly to orbit
-    const curTelem = mavlinkService.getTelemetry();
-    if (curTelem.isArmed && curTelem.altitude >= (alt - 1.0)) {
-      this.state.stepMessage = `Aircraft already airborne at ${curTelem.altitude.toFixed(1)}m ✓. Commencing circular orbit directly...`;
+      this.missionUploadedForAuto = true;
+      this.state.step = 'TAKEOFF_CLIMB';
+      this.state.stepMessage = '[3/6] Verified ✓ Executing atomic launch sequence on Raspberry Pi 4...';
       this.notifyState();
-      this.startCircularOrbit();
-      return;
-    }
 
-    // Command Takeoff to target altitude
-    mavlinkService.commandTakeoff(alt);
+      this.bindTelemetryWatch();
 
-    // Climb watchdog: if aircraft is safely airborne and leveled off, smoothly proceed to orbit
-    if (this.climbWatchdog) clearTimeout(this.climbWatchdog);
-    this.climbWatchdog = setTimeout(() => {
-      if (this.state.step === 'TAKEOFF_CLIMB') {
-        const cur = mavlinkService.getTelemetry();
-        if (cur.altitude >= Math.max(1.5, alt * 0.60)) {
-          console.warn(`[CIRCLE_TEST] Climb watchdog timer expired, but aircraft is airborne at ${cur.altitude.toFixed(1)}m. Commencing orbit.`);
-          this.startCircularOrbit();
-        } else {
-          this.abort(`Takeoff timeout: Did not reach ${alt}m within 25 seconds.`);
-        }
+      const execAck = await mavlinkService.executeMission(settledUpload.upload_id);
+      const execResult = await mavlinkService.pollCommandUntilSettled(execAck.cmdId, {
+        intervalMs: 500,
+        timeoutMs: 45000,
+      });
+
+      if (execResult.status !== 'COMPLETED') {
+        const errMsg = execResult.error_message || `Circle execution ${execResult.status}`;
+        this.abort(errMsg);
+        return { success: false, error: errMsg };
       }
-    }, 25000);
+
+      this.state.step = 'ORBITING';
+      this.state.stepMessage = `[4/6] Pixhawk executing verified Circle Mission in AUTO mode (R: ${radiusMeters}m, ${this.config.laps} lap)...`;
+      this.notifyState();
+      return { success: true };
+    } catch (e: any) {
+      const msg = e?.message || String(e);
+      this.abort(msg);
+      return { success: false, error: msg };
+    }
   }
 
   private bindTelemetryWatch(): void {
@@ -567,283 +521,38 @@ class CircleTestService {
       if (!this.state.isExecuting) return;
 
       this.state.currentAltitude = telem.altitude;
+      const cloud = mavlinkService.getCloudState();
 
-      // 1. Arming Confirmed -> Start Climb
-      if (this.state.step === 'ARMING' && telem.isArmed) {
-        this.initiateClimb();
+      if (cloud.mode === 'GUIDED' && cloud.armed && cloud.altitude.relativeAlt < this.config.targetAltitudeMeters - 1.0) {
+        this.state.step = 'TAKEOFF_CLIMB';
+        this.state.stepMessage = `[3/6] Climbing to ${this.config.targetAltitudeMeters}m (${cloud.altitude.relativeAlt.toFixed(1)}m)...`;
+        this.notifyState();
+      } else if (cloud.mode === 'AUTO' && cloud.armed) {
+        this.state.step = 'ORBITING';
+        this.state.progressPercent = Math.min(95, Math.max(this.state.progressPercent, (cloud.missionProgress.currentWpSeq || 2) * 5));
+        this.state.stepMessage = `[4/6] AUTO Orbit WP #${cloud.missionProgress.currentWpSeq || 2} (Alt: ${cloud.altitude.relativeAlt.toFixed(1)}m)`;
+        this.notifyState();
+      } else if (cloud.mode === 'LAND' || cloud.mode === 'RTL') {
+        this.state.step = 'DESCENDING';
+        this.state.stepMessage = `[6/6] Returning & descending (${cloud.mode}, Alt: ${cloud.altitude.relativeAlt.toFixed(1)}m)...`;
+        this.notifyState();
       }
 
-      // 2. Altitude Reached or Climb Leveled Off -> Start Circle Waypoints Orbit
-      if (this.state.step === 'TAKEOFF_CLIMB') {
-        const targetAlt = this.config.targetAltitudeMeters;
-        const margin = Math.max(1.0, this.config.altitudeTolerance || 1.0);
-        const altReached = telem.altitude >= (targetAlt - margin);
-        // Barometer level-off check: reached at least 65% of target altitude and vertical speed leveled off
-        const climbLeveledOff = telem.altitude >= Math.max(1.5, targetAlt * 0.65) && Math.abs(telem.verticalSpeed) < 0.25;
-
-        if (altReached || climbLeveledOff) {
-          if (this.climbWatchdog) clearTimeout(this.climbWatchdog);
-          this.startCircularOrbit();
-        }
-      }
-
-      // 3. Landing touchdown detection -> Disarm only when safely on ground
-      if (this.state.step === 'DESCENDING' || this.state.step === 'LANDING') {
-        if (!telem.isArmed) {
-          // ArduPilot natively detected touchdown and disarmed
-          if (this.descentWatchdog) clearTimeout(this.descentWatchdog);
-          this.disarmAndComplete();
-        } else if (telem.altitude <= 0.20 && Math.abs(telem.verticalSpeed) <= 0.15) {
-          // Sustained stationary contact on ground
-          if (this.descentWatchdog) clearTimeout(this.descentWatchdog);
-          setTimeout(() => {
-            const cur = mavlinkService.getTelemetry();
-            if (!cur.isArmed || cur.altitude <= 0.20) {
-              this.disarmAndComplete();
-            }
-          }, 1500);
-        }
+      if ((this.state.step === 'ORBITING' || this.state.step === 'DESCENDING' || this.state.step === 'LANDING') && !telem.isArmed && telem.altitude <= 0.3) {
+        this.disarmAndComplete();
       }
     });
   }
 
-  /**
-   * Executes the circular flight by guiding the drone sequentially through
-   * the 16 geodesic GPS waypoints using Pixhawk's onboard position controller.
-   */
-  private async startCircularOrbit(): Promise<void> {
-    if (!this.centerRef || this.circleWaypoints.length === 0) return;
-
-    this.state.step = 'ORBITING';
-    const radius = this.state.circleRadiusMeters;
-    const speed = this.config.flightSpeedMps;
-    const alt = this.config.targetAltitudeMeters;
-    const totalWaypoints = this.circleWaypoints.length;
-
-    this.state.stepMessage = `[4/6] Executing Circle Flight: Diameter ${this.config.circleDiameterMeters}m (Radius: ${radius}m) at ${speed}m/s [${this.config.direction}]...`;
-    this.notifyState();
-
-    audioService.playBeep(1046, 150);
-
-    this.currentWpIdx = 0;
-    this.currentWpStartTime = Date.now();
-
-    // If the mission was uploaded to Pixhawk EEPROM, engage AUTO mode starting at WP #2 (first circle point)
-    // so Pixhawk executes the entire circular trajectory onboard at 400Hz with zero cloud relay lag!
-    let runningNativeAuto = false;
-    if (this.missionUploadedForAuto) {
-      try {
-        await mavlinkService.setCurrentMissionItem(2);
-        const autoOk = await mavlinkService.setFlightMode('AUTO');
-        if (autoOk) {
-          runningNativeAuto = true;
-          this.state.stepMessage = `[4/6] Flying Uploaded Circle Mission in AUTO Mode (Diameter: ${this.config.circleDiameterMeters}m, Radius: ${radius}m)...`;
-          this.notifyState();
-        }
-      } catch (e) {
-        console.warn('[CIRCLE_TEST] AUTO switch note:', e);
-      }
-    }
-
-    if (!runningNativeAuto) {
-      // Guided Fallback: Command the first circle waypoint + native MAV_CMD_DO_ORBIT
-      const initialWp = this.circleWaypoints[0];
-      await mavlinkService.flyToPosition(initialWp.lat, initialWp.lon, alt, speed);
-
-      const orbitRadiusSign = this.config.direction === 'CCW' ? -radius : radius;
-      mavlinkService.commandOrbit(orbitRadiusSign, speed, this.centerRef.lat, this.centerRef.lon, alt);
-    }
-
-    // Calculate arc distance between consecutive circle waypoints: (2 * PI * R) / totalWaypoints
-    const arcLengthMeters = (2 * Math.PI * radius) / totalWaypoints;
-    const estimatedTimePerWpSec = Math.max(2.0, arcLengthMeters / speed);
-    // Scaled waypoint timeout: 5 to 10 seconds per waypoint (prevents 25s deadlocks on single arc points)
-    const maxTimeoutPerWpMs = Math.max(5000, Math.min(10000, Math.round((estimatedTimePerWpSec * 2 + 3) * 1000)));
-
-    if (this.waypointsTicker) clearInterval(this.waypointsTicker);
-
-    let lastRepositionSendTime = Date.now();
-
-    this.waypointsTicker = setInterval(async () => {
-      if (this.state.step !== 'ORBITING') {
-        clearInterval(this.waypointsTicker);
-        return;
-      }
-
-      const telem = mavlinkService.getTelemetry();
-      // If Pixhawk landed or switched to LAND/RTL on its own while in AUTO mode, transition cleanly
-      if (runningNativeAuto && (!telem.isArmed || telem.flightMode === 'LAND' || telem.flightMode === 'RTL')) {
-        clearInterval(this.waypointsTicker);
-        if (!telem.isArmed) {
-          this.disarmAndComplete();
-        } else {
-          this.state.step = 'DESCENDING';
-          this.notifyState();
-        }
-        return;
-      }
-
-      const currentTarget = this.circleWaypoints[this.currentWpIdx];
-      if (!currentTarget) {
-        clearInterval(this.waypointsTicker);
-        if (!runningNativeAuto) {
-          this.returnToCenterTakeoffPoint();
-        }
-        return;
-      }
-
-      // Check distance from current drone GPS to active circle waypoint
-      const dist = this.calculateDistanceMeters(
-        telem.latitude,
-        telem.longitude,
-        currentTarget.lat,
-        currentTarget.lon
-      );
-
-      const elapsedOnWpMs = Date.now() - this.currentWpStartTime;
-      // GPS acceptance radius: 2.2m to 3.8m accommodates real-world Pixhawk non-RTK GPS accuracy
-      const dynamicAcceptanceRadius = Math.max(2.2, Math.min(3.8, arcLengthMeters * 0.95));
-      const waypointReached = runningNativeAuto
-        ? dist <= dynamicAcceptanceRadius
-        : (dist <= dynamicAcceptanceRadius || elapsedOnWpMs >= maxTimeoutPerWpMs);
-
-      // Only send GUIDED reposition updates when NOT executing onboard AUTO mission
-      if (!runningNativeAuto && Date.now() - lastRepositionSendTime >= 2500) {
-        lastRepositionSendTime = Date.now();
-        mavlinkService.flyToPosition(currentTarget.lat, currentTarget.lon, alt, speed);
-      }
-
-      if (waypointReached) {
-        this.currentWpIdx++;
-        this.currentWpStartTime = Date.now();
-        lastRepositionSendTime = Date.now();
-
-        // Check if lap or all laps complete
-        if (this.currentWpIdx >= totalWaypoints) {
-          if (this.state.currentLap < this.config.laps) {
-            this.state.currentLap++;
-            this.currentWpIdx = 0;
-            if (!runningNativeAuto) {
-              const nextWp = this.circleWaypoints[0];
-              await mavlinkService.flyToPosition(nextWp.lat, nextWp.lon, alt, speed);
-            }
-          } else {
-            // All laps finished!
-            clearInterval(this.waypointsTicker);
-            this.returnToCenterTakeoffPoint();
-            return;
-          }
-        } else if (!runningNativeAuto) {
-          // Progress to next waypoint along circle in GUIDED mode
-          const nextWp = this.circleWaypoints[this.currentWpIdx];
-          await mavlinkService.flyToPosition(nextWp.lat, nextWp.lon, alt, speed);
-        }
-      }
-
-      // Update progress metrics
-      const activeWp = this.circleWaypoints[Math.min(this.currentWpIdx, totalWaypoints - 1)];
-      const totalPoints = totalWaypoints * this.config.laps;
-      const completedPoints = (this.state.currentLap - 1) * totalWaypoints + this.currentWpIdx;
-      const progress = Math.min(99, Math.round((completedPoints / totalPoints) * 100));
-
-      this.state.currentAngleDeg = activeWp.angleDeg;
-      this.state.progressPercent = progress;
-      this.state.stepMessage = `[4/6] Flying Circle Waypoint ${this.currentWpIdx + 1}/${totalWaypoints} (${activeWp.angleDeg}°) — Lap ${this.state.currentLap}/${this.config.laps}, D: ${this.config.circleDiameterMeters}m, Alt: ${telem.altitude.toFixed(1)}m.`;
-      this.notifyState();
-    }, 400);
-  }
-
-  private async returnToCenterTakeoffPoint(): Promise<void> {
-    if (!this.centerRef) return;
-
-    this.state.step = 'RETURNING_TO_CENTER';
-    const alt = this.config.targetAltitudeMeters;
-    this.state.stepMessage = `[5/6] ${this.config.laps} lap(s) complete! Repositioning back to Home position (${this.centerRef.lat.toFixed(5)}, ${this.centerRef.lon.toFixed(5)})...`;
-    this.notifyState();
-
-    audioService.playBeep(784, 150);
-
-    // Fly back to takeoff center coordinate
-    await mavlinkService.flyToPosition(
-      this.centerRef.lat,
-      this.centerRef.lon,
-      alt,
-      this.config.flightSpeedMps
-    );
-
-    const returnTimeoutMs = Math.max(4000, Math.min(15000, Math.round((this.state.circleRadiusMeters / this.config.flightSpeedMps) * 1000) + 2500));
-    const returnStartTime = Date.now();
-
-    const returnInterval = setInterval(() => {
-      if (this.state.step !== 'RETURNING_TO_CENTER') {
-        clearInterval(returnInterval);
-        return;
-      }
-      const telem = mavlinkService.getTelemetry();
-      const dist = this.calculateDistanceMeters(telem.latitude, telem.longitude, this.centerRef!.lat, this.centerRef!.lon);
-      const elapsed = Date.now() - returnStartTime;
-      if (dist <= 1.8 || elapsed >= returnTimeoutMs) {
-        clearInterval(returnInterval);
-        this.beginDescentAndLand();
-      }
-    }, 300);
-  }
-
-  private beginDescentAndLand(): void {
-    this.state.step = 'DESCENDING';
-    this.state.stepMessage = `[6/6] Over Home reference. Initiating controlled vertical descent & landing...`;
-    this.notifyState();
-
-    audioService.playBeep(659, 150);
-
-    // Command Landing
-    mavlinkService.commandLand();
-
-    setTimeout(() => {
-      if (this.state.step === 'DESCENDING') {
-        this.state.step = 'LANDING';
-        this.state.stepMessage = `[6/6] Final descent to touchdown at Home position.`;
-        this.notifyState();
-      }
-    }, 1500);
-
-    // Descent watchdog (50s) - allow ample time for safe landing and ArduPilot native touchdown disarm
-    if (this.descentWatchdog) clearTimeout(this.descentWatchdog);
-    this.descentWatchdog = setTimeout(() => {
-      if (this.state.step === 'DESCENDING' || this.state.step === 'LANDING') {
-        const cur = mavlinkService.getTelemetry();
-        if (!cur.isArmed || cur.altitude <= 0.25) {
-          this.disarmAndComplete();
-        } else {
-          this.abort('Descent timeout: Drone did not touchdown within 50 seconds.');
-        }
-      }
-    }, 50000);
-  }
-
   private async disarmAndComplete(): Promise<void> {
     this.clearAllTimers();
-
-    this.state.step = 'DISARMING';
-    this.state.stepMessage = `Touchdown confirmed. Motors disarmed.`;
+    this.state.step = 'COMPLETED';
+    this.state.stepMessage = `AUTONOMOUS CIRCLE TEST complete!`;
+    this.state.isExecuting = false;
+    this.state.progressPercent = 100;
     this.notifyState();
-
-    if (mavlinkService.getTelemetry().isArmed) {
-      try {
-        await mavlinkService.sendDisarmCommand(false); // SAFE NON-FORCED DISARM
-      } catch (e) {}
-    }
-
-    setTimeout(() => {
-      this.state.step = 'COMPLETED';
-      this.state.stepMessage = `AUTONOMOUS CIRCLE TEST complete! Successfully executed: Takeoff (${this.config.targetAltitudeMeters}m) ➔ Diameter ${this.config.circleDiameterMeters}m Orbit (${this.config.laps} lap, ${this.config.direction}) ➔ Return to Center ➔ Touchdown ➔ Disarmed.`;
-      this.state.isExecuting = false;
-      this.state.progressPercent = 100;
-      this.notifyState();
-
-      audioService.playBeep(1046, 250);
-      this.cleanup();
-    }, 1500);
+    audioService.playBeep(1046, 250);
+    this.cleanup();
   }
 
   public abort(reason: string = 'Operator Aborted'): void {

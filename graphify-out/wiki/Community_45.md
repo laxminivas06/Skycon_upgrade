@@ -1,23 +1,42 @@
 # Community 45
 
-> 14 nodes · cohesion 0.14
+> 15 nodes · cohesion 0.21
 
 ## Key Concepts
 
-- [AutonomousMissionStatusBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L1) (13 connections)
-- [handleQuickAltitudeChange()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L70) (2 connections)
-- [[altError, setAltError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L49) (1 connections)
-- [config](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L47) (1 connections)
-- [[isAdvancedExpanded, setIsAdvancedExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L51) (1 connections)
-- [isGpsLocked](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L68) (1 connections)
-- [isHeartbeatHealthy](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L63) (1 connections)
-- [isMavlinkConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L60) (1 connections)
-- [isQrActive](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L83) (1 connections)
-- [[isQuickAltOpen, setIsQuickAltOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L48) (1 connections)
-- [isSearching](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L81) (1 connections)
-- [isTargetDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L82) (1 connections)
-- [[searchStatus, setSearchStatus]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L50) (1 connections)
-- [unsubscribe](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx#L54) (1 connections)
+- [WebSerialTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L3) (14 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L39) (4 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L35) (3 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L153) (3 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L182) (3 connections)
+- [.startReader()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L99) (3 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L17) (2 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L122) (2 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L149) (2 connections)
+- [.notifyData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L178) (2 connections)
+- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L157) (2 connections)
+- [WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L1) (1 connections)
+- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L186) (1 connections)
+- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L168) (1 connections)
+- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L173) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class WebSerialTransport {
+        +WebSerialTransport.ts()
+        +.constructor()
+        +.isAvailable()
+        +.connect()
+        +.startReader()
+        +.disconnect()
+        +.isConnected()
+        +.isReady()
+        +.send()
+        +.subscribeData()
+    }
+```
 
 ## Relationships
 
@@ -25,12 +44,12 @@
 
 ## Source Files
 
-- [frontend\src\components\Mission\AutonomousMissionStatusBar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionStatusBar.tsx)
+- [frontend\src\services\transports\WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 26 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 44 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

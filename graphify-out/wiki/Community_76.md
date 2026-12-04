@@ -1,26 +1,27 @@
 # Community 76
 
-> 5 nodes · cohesion 0.40
+> 6 nodes · cohesion 0.33
 
 ## Key Concepts
 
-- [MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L1) (4 connections)
-- [[activeTab, setActiveTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L61) (1 connections)
-- [Icon](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L147) (1 connections)
-- [isSel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L148) (1 connections)
-- [scenarioSteps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L63) (1 connections)
+- [SKYCON System — Master System Architecture](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L1) (5 connections)
+- [1. System Overview](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L3) (1 connections)
+- [2. Hardware Architecture & Hardware Invariants](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L12) (1 connections)
+- [3. Communication Pipeline](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L28) (1 connections)
+- [4. Flight Safety & Air-Gap Principles](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L66) (1 connections)
+- [Elimination of ESP32-S3](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md#L23) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Geodesic Math]] (10 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\Testbench\MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx)
+- [docs\architecture\SYSTEM_ARCHITECTURE.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/SYSTEM_ARCHITECTURE.md)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

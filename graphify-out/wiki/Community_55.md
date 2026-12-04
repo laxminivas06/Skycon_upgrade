@@ -1,32 +1,51 @@
 # Community 55
 
-> 11 nodes · cohesion 0.18
+> 12 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- [SKYCON — HARDWARE-IN-THE-LOOP (HIL) TEST PLAN & ARCHITECTURAL ASSESSMENT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L1) (10 connections)
-- [1. EXECUTIVE ASSESSMENT & STATUS DETERMINATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L7) (1 connections)
-- [2. HIL SYSTEM ARCHITECTURE (THEORETICAL DESIGN)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L19) (1 connections)
-- [3.1 Hardware Components](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L62) (1 connections)
-- [3.2 Firmware & Protocol Specifications](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L69) (1 connections)
-- [3. PHYSICAL INTERFACE & RIG REQUIREMENTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L58) (1 connections)
-- [4. HIL TEST MATRIX & VERIFICATION PROTOCOL (LABORATORY RIG)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L80) (1 connections)
-- [5. RISK MITIGATION IN THE ABSENCE OF PHYSICAL HIL RIG](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L95) (1 connections)
-- [6. CONCLUSION & READINESS RECOMMENDATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L106) (1 connections)
-- [Environmental Assessment, Physical Interface Requirements & ](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L3) (1 connections)
-- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md#L2) (1 connections)
+- [UdpTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L3) (11 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L69) (3 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L26) (2 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L47) (2 connections)
+- [UdpTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L1) (1 connections)
+- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L73) (1 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L14) (1 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L18) (1 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L22) (1 connections)
+- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L55) (1 connections)
+- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L59) (1 connections)
+- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts#L64) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class UdpTransport {
+        +UdpTransport.ts()
+        +.isAvailable()
+        +.isConnected()
+        +.isReady()
+        +.connect()
+        +.disconnect()
+        +.send()
+        +.subscribeData()
+        +.subscribeState()
+        +.notifyState()
+    }
+```
 
 ## Relationships
 
-- [[Community 60]] (20 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\testing\HIL_TEST_PLAN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/testing/HIL_TEST_PLAN.md)
+- [frontend\src\services\transports\UdpTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/UdpTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,12 +1,14 @@
 # Community 83
 
-> 3 nodes · cohesion 0.67
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- [DisarmSafetyConfirmModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L1) (2 connections)
-- [altitudeDisplay](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L29) (1 connections)
-- [[overrideAcknowledged, setOverrideAcknowledged]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx#L25) (1 connections)
+- [MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L1) (4 connections)
+- [[activeTab, setActiveTab]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L61) (1 connections)
+- [Icon](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L147) (1 connections)
+- [isSel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L148) (1 connections)
+- [scenarioSteps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx#L63) (1 connections)
 
 ## Relationships
 
@@ -14,11 +16,11 @@
 
 ## Source Files
 
-- [frontend\src\components\common\DisarmSafetyConfirmModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DisarmSafetyConfirmModal.tsx)
+- [frontend\src\components\Testbench\MultiRoleSimBench.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Testbench/MultiRoleSimBench.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

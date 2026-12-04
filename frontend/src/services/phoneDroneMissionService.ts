@@ -16,7 +16,6 @@
  */
 
 import { mavlinkService } from './mavlinkService';
-import { usbHostService } from './usbHostService';
 import { audioService } from './audioService';
 import {
   targetDetectionEngine,
@@ -455,19 +454,17 @@ export class PhoneDroneMissionService {
    * Connects to Pixhawk via selected MAVLink transport
    */
   public async connectDrone(): Promise<boolean> {
-    this.transitionTo('CONNECTING', 'Connecting to Pixhawk telemetry interface (WebSerial / Wi-Fi bridge)...');
+    this.transitionTo('CONNECTING', 'Checking Pixhawk telemetry via HTTPS Cloud Relay...');
     try {
-      const ok = await usbHostService.connect();
+      const ok = await mavlinkService.syncTelemetry();
       if (ok) {
-        // Wait for valid telemetry before declaring connected
-        await new Promise(r => setTimeout(r, 1000));
         const telem = mavlinkService.getTelemetry();
-        if (this.lastHeartbeatTime > 0 && Date.now() - this.lastHeartbeatTime < 3000) {
+        if (telem.pixhawkConnected) {
           this.transitionTo('IDLE', `Connected! Telemetry active: Mode ${telem.flightMode}, GPS ${telem.gps.fixType}`);
           return true;
         }
       }
-      this.transitionTo('IDLE', 'Transport opened. Awaiting telemetry heartbeat from Pixhawk...');
+      this.transitionTo('IDLE', 'Cloud Relay active. Awaiting telemetry heartbeat from Pixhawk...');
       return false;
     } catch (e: any) {
       this.transitionTo('FAIL_CONNECTION_LOST', `Connection failed: ${e.message}`);
@@ -642,7 +639,7 @@ export class PhoneDroneMissionService {
     const targetLon = img.estimatedGroundLon;
     const revisitAlt = this.config.revisitAltitudeMeters;
 
-    // Dispatch MAV_CMD_DO_REPOSITION
+    // Dispatch cloud reposition command
     await mavlinkService.flyToPosition(targetLat, targetLon, revisitAlt);
 
     // Watch for arrival within 1.0m horizontal radius

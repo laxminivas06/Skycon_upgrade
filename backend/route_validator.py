@@ -95,9 +95,456 @@ class RouteValidator:
     vehicle kinematics, and the SAE India ADDC 300-second competition budget.
     """
 
+    def normalize_mission(
+        self,
+        body: Dict[str, Any],
+        home_location: Optional[Dict[str, Any]] = None,
+        geofence: Optional[Dict[str, Any]] = None,
+    ) -> Dict[str, Any]:
+        """
+        Normalizes explicit ArduPilot item arrays or high-level shapes
+        (circle, rectangle, waypoints) into a deterministic ArduPilot mission
+        table with Seq 0 Home, Seq 1 Takeoff, Seq 2..N-1 Shape WPs, Seq N RTL/LAND.
+        Raises ValueError on invalid parameters or validation errors.
+        """
+        if not isinstance(body, dict):
+            raise ValueError("Mission payload must be a JSON object.")
+
+        gf = geofence or {}
+        max_alt = float(gf.get("alt_max", self.max_altitude_m) or self.max_altitude_m)
+        min_alt = 2.0
+
+        home = home_location or {}
+        try:
+            h_lat = float(home.get("lat", 0.0) or 0.0)
+            h_lon = float(home.get("lon", 0.0) or 0.0)
+        except (TypeError, ValueError):
+            h_lat, h_lon = 0.0, 0.0
+        has_valid_home = abs(h_lat) > 0.001 and abs(h_lon) > 0.001
+
+        def _valid_coord(lat_v: float, lon_v: float) -> bool:
+            if math.isnan(lat_v) or math.isnan(lon_v):
+                return False
+            if abs(lat_v) < 0.001 and abs(lon_v) < 0.001:
+                return False
+            return -90.0 <= lat_v <= 90.0 and -180.0 <= lon_v <= 180.0
+
+        def _make_item(
+            seq: int,
+            command: int,
+            lat: float,
+            lon: float,
+            alt: float,
+            action: str,
+            frame: int = 3,
+            param1: float = 0.0,
+            param2: float = 2.0,
+            param3: float = 0.0,
+            param4: float = 0.0,
+            speed: Optional[float] = None,
+        ) -> Dict[str, Any]:
+            item: Dict[str, Any] = {
+                "seq": seq,
+                "frame": frame,
+                "command": command,
+                "current": 1 if seq == 0 else 0,
+                "autocontinue": 1,
+                "param1": float(param1),
+                "param2": float(param2),
+                "param3": float(param3),
+                "param4": float(param4),
+                "lat": float(lat),
+                "lon": float(lon),
+                "alt": float(alt),
+                "action": action,
+            }
+            if speed is not None:
+                item["speed"] = float(speed)
+            return item
+
+        raw_type = str(body.get("mission_type") or body.get("type") or "").strip().lower()
+        explicit_raw = body.get("items") if isinstance(body.get("items"), list) else body.get("waypoints")
+
+        is_circle = (
+            raw_type == "circle"
+            or (
+                raw_type == ""
+                and (body.get("center") is not None or body.get("radius_m") is not None)
+                and not explicit_raw
+            )
+        )
+
+        # Detect explicit ArduPilot table: [Seq 0 Home, Seq 1 Takeoff (cmd 22), ..., Seq N RTL/LAND]
+        is_explicit_ardupilot = False
+        if isinstance(explicit_raw, list) and len(explicit_raw) >= 3 and not is_circle:
+            first = explicit_raw[0] if isinstance(explicit_raw[0], dict) else {}
+            second = explicit_raw[1] if isinstance(explicit_raw[1], dict) else {}
+            first_act = str(first.get("action", "")).upper()
+            try:
+                first_alt = float(first.get("alt", -1.0))
+            except (TypeError, ValueError):
+                first_alt = -1.0
+            try:
+                second_cmd = int(second.get("command", 0) or 0)
+            except (TypeError, ValueError):
+                second_cmd = 0
+            second_act = str(second.get("action", "")).upper()
+            if (first_act == "HOME" or first.get("seq") == 0 or abs(first_alt) < 1e-6) and (
+                second_cmd == 22 or second_act == "TAKEOFF"
+            ):
+                is_explicit_ardupilot = True
+
+        items: List[Dict[str, Any]] = []
+        mission_meta: Dict[str, Any] = {}
+
+        if is_circle and not is_explicit_ardupilot:
+            center = body.get("center") if isinstance(body.get("center"), dict) else {}
+            c_lat = float(center.get("lat", body.get("center_lat", body.get("lat", 0.0))))
+            c_lon = float(center.get("lon", body.get("center_lon", body.get("lon", 0.0))))
+            if not _valid_coord(c_lat, c_lon):
+                raise ValueError(f"Invalid circle center coordinates ({c_lat}, {c_lon}).")
+
+            radius_m = float(body.get("radius_m", body.get("radius", 0.0)))
+            if radius_m <= 0.0:
+                raise ValueError("Circle radius_m must be greater than 0.")
+            gf_radius = float(gf.get("radius", gf.get("radius_m", 150.0)) or 150.0)
+            if radius_m > gf_radius:
+                raise ValueError(f"Circle radius {radius_m}m exceeds geofence radius {gf_radius}m.")
+
+            laps = int(body.get("laps", 1) or 1)
+            if laps < 1:
+                raise ValueError("Circle laps must be at least 1.")
+
+            alt_m = float(body.get("altitude_m", body.get("altitude", body.get("alt", 10.0))))
+            if alt_m < min_alt or alt_m > max_alt:
+                raise ValueError(
+                    f"Circle altitude {alt_m:.1f}m must be between {min_alt:.1f}m and {max_alt:.1f}m."
+                )
+
+            speed_ms = float(body.get("speed_ms", body.get("speed", 3.0)) or 3.0)
+            if speed_ms <= 0.0:
+                raise ValueError("Mission speed_ms must be greater than 0.")
+
+            direction = str(body.get("direction", "CW")).upper()
+            if direction not in ("CW", "CCW"):
+                direction = "CW"
+
+            pts_per_lap = max(4, min(36, int(body.get("num_points", body.get("points_per_lap", 12)) or 12)))
+
+            takeoff_lat = h_lat if has_valid_home else c_lat
+            takeoff_lon = h_lon if has_valid_home else c_lon
+            home_lat = h_lat if has_valid_home else 0.0
+            home_lon = h_lon if has_valid_home else 0.0
+
+            items.append(_make_item(0, 16, home_lat, home_lon, 0.0, "HOME", frame=0, param2=0.0))
+            items.append(_make_item(1, 22, takeoff_lat, takeoff_lon, alt_m, "TAKEOFF", frame=3, param1=0.0, param2=0.0))
+
+            lat_deg_per_m = 1.0 / 111320.0
+            lon_deg_per_m = 1.0 / (111320.0 * max(0.1, math.cos(math.radians(c_lat))))
+            seq = 2
+            for _lap in range(laps):
+                for idx in range(pts_per_lap):
+                    theta = (2.0 * math.pi * idx) / pts_per_lap
+                    if direction == "CCW":
+                        theta = -theta
+                    wp_lat = round(c_lat + radius_m * math.cos(theta) * lat_deg_per_m, 7)
+                    wp_lon = round(c_lon + radius_m * math.sin(theta) * lon_deg_per_m, 7)
+                    items.append(
+                        _make_item(
+                            seq,
+                            16,
+                            wp_lat,
+                            wp_lon,
+                            alt_m,
+                            "WAYPOINT",
+                            frame=3,
+                            param1=0.0,
+                            param2=2.0,
+                            speed=speed_ms,
+                        )
+                    )
+                    seq += 1
+
+            end_action = str(body.get("end_action", "RTL")).upper()
+            end_cmd = 21 if end_action == "LAND" else 20
+            end_act = "LAND" if end_cmd == 21 else "RTL"
+            items.append(_make_item(seq, end_cmd, 0.0, 0.0, 0.0, end_act, frame=3, param2=0.0))
+
+            mission_type = "circle"
+            takeoff_alt = alt_m
+            mission_meta = {
+                "center": {"lat": c_lat, "lon": c_lon},
+                "radius_m": radius_m,
+                "laps": laps,
+                "altitude_m": alt_m,
+                "speed_ms": speed_ms,
+                "direction": direction,
+            }
+
+        elif is_explicit_ardupilot:
+            mission_type = raw_type if raw_type in ("circle", "rectangle", "waypoints", "custom") else "custom"
+            for idx, raw_it in enumerate(explicit_raw):
+                if not isinstance(raw_it, dict):
+                    raise ValueError(f"Mission item #{idx} must be an object.")
+                cmd = int(raw_it.get("command", 16) or 16)
+                act = str(raw_it.get("action", "")).upper()
+                if not act:
+                    if idx == 0:
+                        act = "HOME"
+                    elif cmd == 22:
+                        act = "TAKEOFF"
+                    elif cmd == 20:
+                        act = "RTL"
+                    elif cmd == 21:
+                        act = "LAND"
+                    else:
+                        act = "WAYPOINT"
+                lat = float(raw_it.get("lat", 0.0))
+                lon = float(raw_it.get("lon", 0.0))
+                alt = float(raw_it.get("alt", raw_it.get("altitude", 0.0)))
+                frame = int(raw_it.get("frame", 0 if idx == 0 else 3))
+
+                is_seq0 = idx == 0
+                is_rtl_land = cmd in (20, 21) or act in ("RTL", "LAND")
+                if not (is_seq0 or is_rtl_land):
+                    if not _valid_coord(lat, lon):
+                        raise ValueError(f"Waypoint #{idx} has invalid or null coordinates ({lat}, {lon}).")
+                    if cmd in (16, 18, 22, 82) and (alt < min_alt or alt > max_alt):
+                        raise ValueError(
+                            f"Waypoint #{idx} altitude {alt:.1f}m must be between {min_alt:.1f}m and {max_alt:.1f}m."
+                        )
+                    elif alt < min_alt or alt > max_alt:
+                        raise ValueError(
+                            f"Waypoint #{idx} altitude {alt:.1f}m out of allowed bounds [{min_alt:.1f}m, {max_alt:.1f}m]."
+                        )
+                elif abs(alt) > max_alt:
+                    raise ValueError(f"Waypoint #{idx} altitude {alt:.1f}m exceeds ceiling {max_alt:.1f}m.")
+
+                items.append(
+                    _make_item(
+                        idx,
+                        cmd,
+                        lat,
+                        lon,
+                        alt,
+                        act,
+                        frame=frame,
+                        param1=float(raw_it.get("param1", 0.0) or 0.0),
+                        param2=float(raw_it.get("param2", 0.0 if is_seq0 or is_rtl_land or cmd == 22 else 2.0) or 0.0),
+                        param3=float(raw_it.get("param3", 0.0) or 0.0),
+                        param4=float(raw_it.get("param4", 0.0) or 0.0),
+                        speed=float(raw_it["speed"]) if raw_it.get("speed") is not None else None,
+                    )
+                )
+
+            takeoff_alt = float(items[1]["alt"])
+            if takeoff_alt < min_alt or takeoff_alt > max_alt:
+                raise ValueError(
+                    f"Takeoff altitude {takeoff_alt:.1f}m must be between {min_alt:.1f}m and {max_alt:.1f}m."
+                )
+            if len(items) < 3:
+                raise ValueError("Explicit ArduPilot mission must contain at least 3 items.")
+            mission_meta = {"speed_ms": float(body.get("speed_ms", body.get("speed", 3.0)) or 3.0)}
+
+        else:
+            raw_points = (
+                body.get("points")
+                if isinstance(body.get("points"), list)
+                else body.get("coordinates")
+                if isinstance(body.get("coordinates"), list)
+                else body.get("vertices")
+                if isinstance(body.get("vertices"), list)
+                else explicit_raw
+            )
+            if not isinstance(raw_points, list) or not raw_points:
+                raise ValueError("No waypoints or shape points provided for mission upload.")
+
+            default_alt = body.get("altitude_m", body.get("altitude", body.get("alt")))
+            default_alt_f = float(default_alt) if default_alt is not None else None
+            if default_alt_f is not None and (default_alt_f < min_alt or default_alt_f > max_alt):
+                raise ValueError(
+                    f"Mission altitude {default_alt_f:.1f}m must be between {min_alt:.1f}m and {max_alt:.1f}m."
+                )
+
+            speed_ms = float(body.get("speed_ms", body.get("speed", 3.0)) or 3.0)
+            if speed_ms <= 0.0:
+                raise ValueError("Mission speed_ms must be greater than 0.")
+
+            parsed_wps: List[Dict[str, Any]] = []
+            trailing_end: Optional[Dict[str, Any]] = None
+            for idx, pt in enumerate(raw_points):
+                if isinstance(pt, (list, tuple)) and len(pt) >= 2:
+                    lat = float(pt[0])
+                    lon = float(pt[1])
+                    alt = float(pt[2]) if len(pt) >= 3 and pt[2] is not None else (default_alt_f if default_alt_f is not None else 10.0)
+                    cmd = 16
+                    act = "WAYPOINT"
+                    param1, param2, param3, param4 = 0.0, 2.0, 0.0, 0.0
+                elif isinstance(pt, dict):
+                    cmd = int(pt.get("command", 16) or 16)
+                    act = str(pt.get("action", "WAYPOINT")).upper()
+                    lat = float(pt.get("lat", 0.0))
+                    lon = float(pt.get("lon", 0.0))
+                    raw_pt_alt = pt.get("alt", pt.get("altitude", pt.get("altitude_m")))
+                    alt = float(raw_pt_alt) if raw_pt_alt is not None else (default_alt_f if default_alt_f is not None else 10.0)
+                    param1 = float(pt.get("param1", 0.0) or 0.0)
+                    param2 = float(pt.get("param2", 2.0) or 2.0)
+                    param3 = float(pt.get("param3", 0.0) or 0.0)
+                    param4 = float(pt.get("param4", 0.0) or 0.0)
+                else:
+                    raise ValueError(f"Waypoint #{idx} format is invalid.")
+
+                if cmd in (20, 21) or act in ("RTL", "LAND"):
+                    end_cmd = 21 if (cmd == 21 or act == "LAND") else 20
+                    trailing_end = {
+                        "command": end_cmd,
+                        "action": "LAND" if end_cmd == 21 else "RTL",
+                        "lat": 0.0,
+                        "lon": 0.0,
+                        "alt": 0.0,
+                    }
+                    continue
+
+                if not _valid_coord(lat, lon):
+                    raise ValueError(f"Waypoint #{idx} has invalid or null coordinates ({lat}, {lon}).")
+                if alt < min_alt or alt > max_alt:
+                    raise ValueError(
+                        f"Waypoint #{idx} altitude {alt:.1f}m must be between {min_alt:.1f}m and {max_alt:.1f}m."
+                    )
+
+                parsed_wps.append(
+                    {
+                        "command": cmd if cmd in (16, 18, 82) else 16,
+                        "action": act or "WAYPOINT",
+                        "lat": lat,
+                        "lon": lon,
+                        "alt": alt,
+                        "param1": param1,
+                        "param2": param2,
+                        "param3": param3,
+                        "param4": param4,
+                    }
+                )
+
+            if not parsed_wps:
+                raise ValueError("Mission must contain at least one valid navigation waypoint.")
+
+            # If rectangle specified as 2 diagonal corners, expand deterministically to 4 corners
+            if raw_type == "rectangle" and len(parsed_wps) == 2:
+                p0, p1 = parsed_wps[0], parsed_wps[1]
+                r_alt = p0["alt"]
+                parsed_wps = [
+                    {**p0, "lat": p0["lat"], "lon": p0["lon"], "alt": r_alt},
+                    {**p0, "lat": p0["lat"], "lon": p1["lon"], "alt": r_alt},
+                    {**p0, "lat": p1["lat"], "lon": p1["lon"], "alt": r_alt},
+                    {**p0, "lat": p1["lat"], "lon": p0["lon"], "alt": r_alt},
+                ]
+
+            takeoff_alt = float(default_alt_f if default_alt_f is not None else parsed_wps[0]["alt"])
+            if takeoff_alt < min_alt or takeoff_alt > max_alt:
+                raise ValueError(
+                    f"Takeoff altitude {takeoff_alt:.1f}m must be between {min_alt:.1f}m and {max_alt:.1f}m."
+                )
+
+            home_lat = h_lat if has_valid_home else 0.0
+            home_lon = h_lon if has_valid_home else 0.0
+            takeoff_lat = h_lat if has_valid_home else parsed_wps[0]["lat"]
+            takeoff_lon = h_lon if has_valid_home else parsed_wps[0]["lon"]
+
+            items.append(_make_item(0, 16, home_lat, home_lon, 0.0, "HOME", frame=0, param2=0.0))
+            items.append(_make_item(1, 22, takeoff_lat, takeoff_lon, takeoff_alt, "TAKEOFF", frame=3, param1=0.0, param2=0.0))
+
+            seq = 2
+            for w in parsed_wps:
+                items.append(
+                    _make_item(
+                        seq,
+                        w["command"],
+                        w["lat"],
+                        w["lon"],
+                        w["alt"],
+                        w["action"],
+                        frame=3,
+                        param1=w["param1"],
+                        param2=w["param2"],
+                        param3=w["param3"],
+                        param4=w["param4"],
+                        speed=speed_ms,
+                    )
+                )
+                seq += 1
+
+            end_cfg = trailing_end or {
+                "command": 21 if str(body.get("end_action", "RTL")).upper() == "LAND" else 20,
+                "action": "LAND" if str(body.get("end_action", "RTL")).upper() == "LAND" else "RTL",
+                "lat": 0.0,
+                "lon": 0.0,
+                "alt": 0.0,
+            }
+            items.append(_make_item(seq, end_cfg["command"], 0.0, 0.0, 0.0, end_cfg["action"], frame=3, param2=0.0))
+
+            if raw_type in ("rectangle", "waypoints", "custom"):
+                mission_type = raw_type
+            elif raw_type == "polygon":
+                mission_type = "rectangle"
+            else:
+                mission_type = "waypoints"
+
+            mission_meta = {
+                "altitude_m": takeoff_alt,
+                "speed_ms": speed_ms,
+                "nav_waypoint_count": len(parsed_wps),
+            }
+
+        # Run full RouteValidator geometric/safety verification on normalized items
+        validator = self
+        if abs(max_alt - self.max_altitude_m) > 1e-6 or abs(self.min_altitude_m - 2.0) > 1e-6:
+            validator = RouteValidator(
+                min_altitude_m=2.0,
+                max_altitude_m=max_alt,
+                max_speed_mps=self.max_speed_mps,
+                max_climb_rate_mps=self.max_climb_rate_mps,
+                turn_penalty_s=self.turn_penalty_s,
+                max_duration_s=self.max_duration_s,
+                battery_capacity_mah=self.battery_capacity_mah,
+                avg_current_draw_a=self.avg_current_draw_a,
+            )
+        home_for_val = home_location if has_valid_home else {
+            "lat": items[1]["lat"],
+            "lon": items[1]["lon"],
+            "alt": 0.0,
+        }
+        gf_for_val = dict(gf) if gf else {
+            "enabled": True,
+            "type": "CIRCLE",
+            "radius": 150.0,
+            "center": home_for_val,
+            "braking_buffer_m": 3.0,
+        }
+        if not gf_for_val.get("center"):
+            gf_for_val["center"] = home_for_val
+        val_result = validator.validate_plan(items, geofence=gf_for_val, home_location=home_for_val)
+        if not val_result.is_valid:
+            err_msgs = [
+                iss.get("message", "")
+                for iss in val_result.issues
+                if iss.get("severity") == "ERROR"
+            ]
+            raise ValueError("; ".join(err_msgs) or val_result.summary or "Mission route validation failed.")
+
+        return {
+            "mission_type": mission_type,
+            "items": items,
+            "expected_count": len(items),
+            "takeoff_alt": float(takeoff_alt),
+            "first_wp_seq": 2,
+            "meta": mission_meta,
+            "validation": val_result.to_dict(),
+        }
+
     def __init__(
         self,
-        min_altitude_m: float = 5.0,
+        min_altitude_m: float = 2.0,
         max_altitude_m: float = 25.0,
         max_speed_mps: float = 8.0,
         max_climb_rate_mps: float = 2.5,
@@ -185,9 +632,22 @@ class RouteValidator:
                 min_alt_seen = alt
 
             # 1. Coordinate Validity
-            cmd_val = wp.get("command", 16)
+            cmd_val = int(wp.get("command", 16) or 16)
             act_val = str(wp.get("action", "")).upper()
-            is_zero_allowed = cmd_val in (20, 21) or act_val in ("RTL", "LAND")
+            try:
+                wp_seq = int(wp.get("seq")) if wp.get("seq") is not None else idx
+            except (TypeError, ValueError):
+                wp_seq = idx
+            is_seq0_home = (
+                idx == 0
+                and wp_seq == 0
+                and (
+                    act_val == "HOME"
+                    or (len(waypoints) >= 2 and abs(alt) < 1e-6)
+                )
+            )
+            is_rtl_or_land = cmd_val in (20, 21) or act_val in ("RTL", "LAND")
+            is_zero_allowed = is_seq0_home or is_rtl_or_land
             is_zero_coord = abs(lat) < 0.001 and abs(lon) < 0.001
             if not is_zero_allowed and (math.isnan(lat) or math.isnan(lon) or is_zero_coord):
                 issues.append(ValidationIssue(
@@ -197,8 +657,8 @@ class RouteValidator:
                     message=f"Waypoint #{idx} has invalid or null coordinates ({lat}, {lon})"
                 ))
 
-            # 2. Altitude Envelope Checks (Seq 0 Home and cmd 19/20/21/RTL/LAND may have alt == 0)
-            is_zero_alt_allowed = idx == 0 or cmd_val in (19, 20, 21) or act_val in ("RTL", "LAND", "LOITER")
+            # 2. Altitude Envelope Checks (Only Seq 0 Home and cmd 20/21 RTL/LAND may have alt == 0)
+            is_zero_alt_allowed = is_seq0_home or is_rtl_or_land
             if alt > self.max_altitude_m:
                 issues.append(ValidationIssue(
                     severity="ERROR",
@@ -206,7 +666,14 @@ class RouteValidator:
                     rule="ALTITUDE_CEILING_EXCEEDED",
                     message=f"Waypoint #{idx} altitude {alt:.1f}m exceeds ceiling {self.max_altitude_m:.1f}m"
                 ))
-            elif alt < self.min_altitude_m and not is_zero_alt_allowed:
+            elif not is_zero_alt_allowed and alt < 2.0:
+                issues.append(ValidationIssue(
+                    severity="ERROR",
+                    waypoint_index=idx,
+                    rule="ALTITUDE_BELOW_MINIMUM",
+                    message=f"Waypoint #{idx} altitude {alt:.1f}m is below minimum 2.0m"
+                ))
+            elif not is_zero_alt_allowed and alt < self.min_altitude_m:
                 issues.append(ValidationIssue(
                     severity="WARNING",
                     waypoint_index=idx,
@@ -246,7 +713,13 @@ class RouteValidator:
                         ))
 
             # 4. Leg Kinematics and Turn Penalties
-            if prev_lat is not None and prev_lon is not None and not (is_zero_coord and not is_zero_allowed):
+            if (
+                prev_lat is not None
+                and prev_lon is not None
+                and not (is_zero_coord and not is_zero_allowed)
+                and abs(float(prev_lat)) > 0.001
+                and abs(float(eff_lat)) > 0.001
+            ):
                 leg_dist = haversine_distance(prev_lat, prev_lon, eff_lat, eff_lon)
                 total_dist_m += leg_dist
 

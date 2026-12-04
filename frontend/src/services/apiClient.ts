@@ -14,35 +14,70 @@ const CLOUD_PROD_API_BASE = 'https://teamskycon.pythonanywhere.com';
 
 let directCloudUntil = 0;
 
-export async function fetchWithFallback(endpoint: string, options: RequestInit = {}): Promise<Response> {
-  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
-  const isRemote = typeof window !== 'undefined' && !window.location.hostname.includes('localhost') && !window.location.hostname.includes('127.0.0.1');
+export function getConfiguredApiBase(): string {
+  try {
+    const metaEnv = (import.meta as any)?.env;
+    const raw = metaEnv?.VITE_API_BASE_URL;
+    if (typeof raw === 'string' && raw.trim()) {
+      return raw.trim().replace(/\/+$/, '');
+    }
+  } catch {
+    // Ignore when running outside Vite
+  }
+  return '';
+}
 
-  // If proxy recently failed with 502/503/504, go directly to PythonAnywhere backend
+export function buildApiUrl(endpoint: string, baseOverride?: string): string {
+  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const base = (baseOverride ?? getConfiguredApiBase()).replace(/\/+$/, '');
+  return base ? `${base}${cleanEndpoint}` : cleanEndpoint;
+}
+
+function isRemoteProxyFallbackEligible(): boolean {
+  if (getConfiguredApiBase()) return false;
+  if (typeof window === 'undefined') return false;
+  const host = window.location.hostname || '';
+  return (
+    !host.includes('localhost') &&
+    !host.includes('127.0.0.1') &&
+    !host.includes('pythonanywhere.com')
+  );
+}
+
+export async function fetchWithFallback(endpoint: string, options: RequestInit = {}): Promise<Response> {
+  const primaryUrl = buildApiUrl(endpoint);
+  const cleanEndpoint = endpoint.startsWith('/') ? endpoint : `/${endpoint}`;
+  const isRemote = isRemoteProxyFallbackEligible();
+
+  // If proxy recently failed with 502/504 gateway error, go directly to PythonAnywhere backend
   if (isRemote && Date.now() < directCloudUntil) {
     try {
       const directUrl = `${CLOUD_PROD_API_BASE}${cleanEndpoint}`;
       return await fetch(directUrl, options);
-    } catch (err) {
-      // Fallback to standard request below
+    } catch {
+      // Fallback to primary request below
     }
   }
 
-  // 1. Try local / proxy endpoint first
+  // 1. Try configured / relative endpoint first
   try {
-    const res = await fetch(cleanEndpoint, options);
-    
-    // If proxy returns 502/503/504, attempt direct PythonAnywhere fallback and remember for 30s
-    if (res.status === 502 || res.status === 503 || res.status === 504) {
-      if (isRemote) {
-        directCloudUntil = Date.now() + 30000;
-        const directUrl = `${CLOUD_PROD_API_BASE}${cleanEndpoint}`;
-        try {
-          const directRes = await fetch(directUrl, options);
-          return directRes;
-        } catch {
-          return res;
-        }
+    const res = await fetch(primaryUrl, options);
+
+    // Only treat proxy gateway errors (502/504, or non-JSON 503 HTML proxy error) as proxy failure.
+    // Never mask structured JSON 503 safety refusals from /api/mission/execute.
+    const isJsonContent = (res.headers?.get?.('content-type') || '').includes('application/json');
+    const isProxyGatewayFailure =
+      res.status === 502 ||
+      res.status === 504 ||
+      (res.status === 503 && !isJsonContent);
+
+    if (isProxyGatewayFailure && isRemote) {
+      directCloudUntil = Date.now() + 30000;
+      const directUrl = `${CLOUD_PROD_API_BASE}${cleanEndpoint}`;
+      try {
+        return await fetch(directUrl, options);
+      } catch {
+        return res;
       }
     }
     return res;

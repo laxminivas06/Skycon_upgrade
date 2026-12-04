@@ -1,11 +1,143 @@
 import { LatLngPoint, HomePoint } from '../types/mission';
 import { GroundStationMission, GroundStationWaypoint, MissionType, MissionDrawingTool } from '../types/groundStationMap';
 import { missionEngine } from './missionEngine';
-import { mavlinkService, MavlinkMissionItem } from './mavlinkService';
+import {
+  mavlinkService,
+  MavlinkMissionItem,
+  UploadStatusResponse,
+  CommandStatusResponse,
+  LatestUploadSummary,
+} from './mavlinkService';
 import { audioService } from './audioService';
 import { geofenceService } from './geofenceService';
 import { fetchWithFallback } from './apiClient';
 import { systemAlertService } from './systemAlertService';
+
+export type MissionUiPhase =
+  | 'IDLE'
+  | 'EDITING'
+  | 'UPLOADING'
+  | 'VERIFIED'
+  | 'EXECUTING'
+  | 'IN_FLIGHT_AUTO'
+  | 'ERROR';
+
+export interface MissionVerificationState {
+  uiPhase: MissionUiPhase;
+  uploadState: 'IDLE' | 'QUEUED' | 'CLAIMED' | 'UPLOADING' | 'VERIFIED' | 'FAILED';
+  verifiedUploadId: string | null;
+  expectedCount: number;
+  verifiedCount: number;
+  errorMessage: string | null;
+  uploadStatusDetail: string | null;
+  executeCmdId: string | null;
+  executeStatus: string | null;
+  executeStageMessage: string | null;
+  dirty: boolean;
+}
+
+export interface CircleMissionPayload {
+  mission_type: 'circle';
+  center: { lat: number; lon: number };
+  radius_m: number;
+  laps: number;
+  altitude_m: number;
+  speed_ms: number;
+  direction: 'CW' | 'CCW';
+  end_action?: 'RTL' | 'LAND';
+}
+
+export interface RectangleMissionPayload {
+  mission_type: 'rectangle';
+  points: Array<{ lat: number; lon: number; alt: number }>;
+  altitude_m: number;
+  speed_ms: number;
+  end_action?: 'RTL' | 'LAND';
+}
+
+export interface WaypointsMissionPayload {
+  mission_type: 'waypoints';
+  points: Array<{ lat: number; lon: number; alt: number }>;
+  altitude_m: number;
+  speed_ms: number;
+  end_action?: 'RTL' | 'LAND';
+}
+
+export type Task1UploadPayload =
+  | CircleMissionPayload
+  | RectangleMissionPayload
+  | WaypointsMissionPayload
+  | { mission_type: 'custom'; items: MavlinkMissionItem[] };
+
+export function buildCircleMissionPayload(params: {
+  center: { lat: number; lng?: number; lon?: number };
+  radiusMeters: number;
+  altitudeMeters?: number;
+  laps?: number;
+  speedMs?: number;
+  direction?: 'CW' | 'CCW';
+}): CircleMissionPayload {
+  const lonVal = params.center.lon ?? params.center.lng ?? 0;
+  return {
+    mission_type: 'circle',
+    center: { lat: Number(params.center.lat), lon: Number(lonVal) },
+    radius_m: Math.max(5, Math.min(100, Number(params.radiusMeters || 15))),
+    laps: Math.max(1, Math.round(Number(params.laps || 1))),
+    altitude_m: Math.max(2, Math.min(50, Number(params.altitudeMeters ?? 7))),
+    speed_ms: Math.max(0.5, Math.min(15, Number(params.speedMs ?? 2.0))),
+    direction: params.direction === 'CCW' ? 'CCW' : 'CW',
+    end_action: 'RTL',
+  };
+}
+
+export function buildRectangleMissionPayload(params: {
+  corners: Array<{ lat: number; lng?: number; lon?: number; alt?: number }>;
+  altitudeMeters?: number;
+  speedMs?: number;
+  closeLoop?: boolean;
+}): RectangleMissionPayload {
+  const alt = Math.max(2, Math.min(50, Number(params.altitudeMeters ?? 10)));
+  const speed = Math.max(0.5, Math.min(15, Number(params.speedMs ?? 3.0)));
+  const pts = params.corners.map((c) => ({
+    lat: Number(c.lat),
+    lon: Number(c.lon ?? c.lng ?? 0),
+    alt: Math.max(2, Math.min(50, Number(c.alt ?? alt))),
+  }));
+  if (params.closeLoop && pts.length >= 4) {
+    const first = pts[0];
+    const last = pts[pts.length - 1];
+    if (Math.abs(first.lat - last.lat) > 1e-7 || Math.abs(first.lon - last.lon) > 1e-7) {
+      pts.push({ ...first });
+    }
+  }
+  return {
+    mission_type: 'rectangle',
+    points: pts,
+    altitude_m: alt,
+    speed_ms: speed,
+    end_action: 'RTL',
+  };
+}
+
+export function buildWaypointsMissionPayload(params: {
+  waypoints: Array<{ lat: number; lng?: number; lon?: number; alt?: number; altitude?: number }>;
+  altitudeMeters?: number;
+  speedMs?: number;
+}): WaypointsMissionPayload {
+  const alt = Math.max(2, Math.min(50, Number(params.altitudeMeters ?? 10)));
+  const speed = Math.max(0.5, Math.min(15, Number(params.speedMs ?? 3.0)));
+  return {
+    mission_type: 'waypoints',
+    points: params.waypoints.map((w) => ({
+      lat: Number(w.lat),
+      lon: Number(w.lon ?? w.lng ?? 0),
+      alt: Math.max(2, Math.min(50, Number(w.alt ?? w.altitude ?? alt))),
+    })),
+    altitude_m: alt,
+    speed_ms: speed,
+    end_action: 'RTL',
+  };
+}
 
 /**
  * Calculates Haversine distance in meters between two lat/lng coordinates.
@@ -124,11 +256,130 @@ export class GroundStationMissionService {
   private subscribers: Set<(mission: GroundStationMission | null) => void> = new Set();
   private activeDrawingTool: MissionDrawingTool = 'select';
   private toolSubscribers: Set<(tool: MissionDrawingTool) => void> = new Set();
+  private verificationSubscribers: Set<(state: MissionVerificationState) => void> = new Set();
+
+  private editGeneration: number = 0;
+  private invalidatedUploadIds: Set<string> = new Set();
+  private verificationState: MissionVerificationState = {
+    uiPhase: 'IDLE',
+    uploadState: 'IDLE',
+    verifiedUploadId: null,
+    expectedCount: 0,
+    verifiedCount: 0,
+    errorMessage: null,
+    uploadStatusDetail: null,
+    executeCmdId: null,
+    executeStatus: null,
+    executeStageMessage: null,
+    dirty: false,
+  };
 
   public subscribe(fn: (mission: GroundStationMission | null) => void): () => void {
     this.subscribers.add(fn);
     fn(this.currentMission);
     return () => this.subscribers.delete(fn);
+  }
+
+  public subscribeVerification(fn: (state: MissionVerificationState) => void): () => void {
+    this.verificationSubscribers.add(fn);
+    fn(this.getVerificationState());
+    return () => this.verificationSubscribers.delete(fn);
+  }
+
+  public getVerificationState(): MissionVerificationState {
+    return { ...this.verificationState };
+  }
+
+  private notifyVerification() {
+    const snap = this.getVerificationState();
+    this.verificationSubscribers.forEach((fn) => fn(snap));
+  }
+
+  public invalidateVerification(errorMessage: string | null = null, keepPhaseIdleWhenEmpty: boolean = true): void {
+    this.editGeneration++;
+    if (this.verificationState.verifiedUploadId) {
+      this.invalidatedUploadIds.add(this.verificationState.verifiedUploadId);
+    }
+    const hasWps = Boolean(this.currentMission && this.currentMission.waypoints.length > 0);
+    if (this.currentMission) {
+      this.currentMission.isUploaded = false;
+      this.currentMission.verifiedUploadId = null;
+      this.currentMission.verifiedCount = 0;
+    }
+    this.verificationState = {
+      ...this.verificationState,
+      uiPhase: errorMessage ? 'ERROR' : hasWps ? 'EDITING' : keepPhaseIdleWhenEmpty ? 'IDLE' : 'EDITING',
+      uploadState: 'IDLE',
+      verifiedUploadId: null,
+      verifiedCount: 0,
+      expectedCount: 0,
+      errorMessage,
+      uploadStatusDetail: null,
+      executeCmdId: null,
+      executeStatus: null,
+      executeStageMessage: null,
+      dirty: true,
+    };
+    this.notifyVerification();
+    this.notify();
+  }
+
+  public hydrateFromTelemetry(
+    latestUpload: LatestUploadSummary | null,
+    cloudMode: string = '',
+    armed: boolean = false
+  ): void {
+    // Transition into live flight state if Pixhawk enters AUTO armed while executing/verified
+    if (
+      armed &&
+      String(cloudMode || '').toUpperCase() === 'AUTO' &&
+      (this.verificationState.uiPhase === 'EXECUTING' || this.verificationState.uiPhase === 'VERIFIED')
+    ) {
+      this.verificationState = {
+        ...this.verificationState,
+        uiPhase: 'IN_FLIGHT_AUTO',
+        executeStageMessage: 'AUTO mission active on Pixhawk',
+      };
+      this.notifyVerification();
+    }
+
+    if (!latestUpload || !latestUpload.upload_id) return;
+    if (this.verificationState.dirty) return;
+    if (this.invalidatedUploadIds.has(latestUpload.upload_id)) return;
+    if (
+      this.verificationState.uploadState === 'UPLOADING' ||
+      this.verificationState.uiPhase === 'UPLOADING' ||
+      this.verificationState.uiPhase === 'EXECUTING'
+    ) {
+      return;
+    }
+
+    const isServerVerified =
+      String(latestUpload.status).toUpperCase() === 'VERIFIED' &&
+      latestUpload.verified === true &&
+      latestUpload.expected_count > 0 &&
+      latestUpload.verified_count === latestUpload.expected_count;
+
+    if (isServerVerified && this.verificationState.verifiedUploadId !== latestUpload.upload_id) {
+      this.verificationState = {
+        ...this.verificationState,
+        uiPhase: armed && String(cloudMode).toUpperCase() === 'AUTO' ? 'IN_FLIGHT_AUTO' : 'VERIFIED',
+        uploadState: 'VERIFIED',
+        verifiedUploadId: latestUpload.upload_id,
+        expectedCount: latestUpload.expected_count,
+        verifiedCount: latestUpload.verified_count,
+        errorMessage: null,
+        uploadStatusDetail: `EEPROM Verified (${latestUpload.verified_count}/${latestUpload.expected_count} WPs)`,
+      };
+      if (this.currentMission) {
+        this.currentMission.isUploaded = true;
+        this.currentMission.verifiedUploadId = latestUpload.upload_id;
+        this.currentMission.expectedCount = latestUpload.expected_count;
+        this.currentMission.verifiedCount = latestUpload.verified_count;
+      }
+      this.notifyVerification();
+      this.notify();
+    }
   }
 
   private notify() {
@@ -141,49 +392,51 @@ export class GroundStationMissionService {
 
   public clearMission() {
     this.currentMission = null;
-    this.notify();
+    this.invalidateVerification(null, true);
     mavlinkService.clearMissionWaypoints().catch(() => {});
   }
 
   /**
    * Complete Mission Deletion:
-   * 1. Wipes planned waypoints from local GCS memory.
-   * 2. Issues MAVLink MISSION_CLEAR_ALL to Pixhawk Flight Controller EEPROM.
+   * 1. Wipes planned waypoints from local GCS memory & invalidates verification.
+   * 2. Issues /api/mission/clear to clear cloud verified state and Pixhawk EEPROM.
    * 3. Resets autonomous missionEngine state.
-   * 4. Deletes active mission from backend relay if running.
    */
   public async deleteMission(): Promise<{ success: boolean; message: string }> {
     this.currentMission = null;
     this.activeDrawingTool = 'select';
-    this.notify();
+    this.invalidateVerification(null, true);
     this.toolSubscribers.forEach((fn) => fn('select'));
 
-    // Reset local mission engine state
     missionEngine.resetMission();
 
-    // Send MAVLink MISSION_CLEAR_ALL to Pixhawk flight controller
-    let mavResult = { success: true, message: 'Mission wiped' };
+    let clearError: string | null = null;
     try {
-      mavResult = await mavlinkService.clearMissionWaypoints();
+      await mavlinkService.clearMission();
     } catch (e: any) {
-      console.warn('[MISSION] MAVLink clear notice:', e);
+      clearError = e?.message || null;
     }
 
-    // Sync with backend active mission route
     try {
       fetchWithFallback('/api/missions/active', { method: 'DELETE' }).catch(() => {});
     } catch {}
 
     audioService.playBeep(420, 100);
     return {
-      success: true,
-      message: 'Mission successfully deleted from GCS and Flight Controller (EEPROM cleared).'
+      success: clearError === null,
+      message: clearError
+        ? `Local path wiped; cloud clear warning: ${clearError}`
+        : 'Mission successfully deleted from GCS and Flight Controller (EEPROM cleared).'
     };
   }
 
   public setDrawingTool(tool: MissionDrawingTool): void {
+    const prev = this.activeDrawingTool;
     this.activeDrawingTool = tool;
     this.toolSubscribers.forEach((fn) => fn(tool));
+    if (tool !== 'select' && tool !== prev && this.verificationState.verifiedUploadId) {
+      this.invalidateVerification(null, false);
+    }
   }
 
   public getDrawingTool(): MissionDrawingTool {
@@ -198,7 +451,7 @@ export class GroundStationMissionService {
           wp.altitude = alt;
         }
       });
-      this.notify();
+      this.invalidateVerification(null, false);
     }
     missionEngine.updateSearchAltitude(alt);
   }
@@ -209,20 +462,82 @@ export class GroundStationMissionService {
     return () => this.toolSubscribers.delete(fn);
   }
 
-  // --- Dynamic Circle & Concentric Radius Controls ---
+  // --- Dynamic Circle & Concentric Controls ---
   private circleRadiusMeters: number = 15;
+  private circleLaps: number = 1;
+  private circleDirection: 'CW' | 'CCW' = 'CW';
   private circleRadiusSubscribers: Set<(radius: number) => void> = new Set();
 
   public getCircleRadius(): number {
     return this.circleRadiusMeters;
   }
 
+  public getCircleLaps(): number {
+    return this.circleLaps;
+  }
+
+  public getCircleDirection(): 'CW' | 'CCW' {
+    return this.circleDirection;
+  }
+
+  public setCircleLaps(laps: number): void {
+    const clamped = Math.max(1, Math.min(10, Math.round(laps || 1)));
+    this.circleLaps = clamped;
+    if (this.currentMission?.missionType === 'CIRCLE' && this.currentMission.geometry?.circleCenter) {
+      const c = this.currentMission.geometry.circleCenter;
+      const home: HomePoint = {
+        latitude: this.currentMission.homePoint.latitude,
+        longitude: this.currentMission.homePoint.longitude,
+        altitude: this.currentMission.homePoint.altitude || 0,
+        isSet: this.currentMission.homePoint.isSet,
+        timestamp: Date.now(),
+      };
+      this.generateCircleMission(
+        c,
+        this.circleRadiusMeters,
+        home,
+        this.currentMission.altitude,
+        this.currentMission.speed,
+        this.circleDirection,
+        true,
+        clamped
+      );
+    } else {
+      this.invalidateVerification(null, true);
+    }
+  }
+
+  public setCircleDirection(dir: 'CW' | 'CCW'): void {
+    this.circleDirection = dir === 'CCW' ? 'CCW' : 'CW';
+    if (this.currentMission?.missionType === 'CIRCLE' && this.currentMission.geometry?.circleCenter) {
+      const c = this.currentMission.geometry.circleCenter;
+      const home: HomePoint = {
+        latitude: this.currentMission.homePoint.latitude,
+        longitude: this.currentMission.homePoint.longitude,
+        altitude: this.currentMission.homePoint.altitude || 0,
+        isSet: this.currentMission.homePoint.isSet,
+        timestamp: Date.now(),
+      };
+      this.generateCircleMission(
+        c,
+        this.circleRadiusMeters,
+        home,
+        this.currentMission.altitude,
+        this.currentMission.speed,
+        this.circleDirection,
+        true,
+        this.circleLaps
+      );
+    } else {
+      this.invalidateVerification(null, true);
+    }
+  }
+
   public setCircleRadius(radius: number): void {
-    const clamped = Math.max(3, Math.min(200, Math.round(radius)));
+    const clamped = Math.max(5, Math.min(100, Math.round(radius)));
     this.circleRadiusMeters = clamped;
     this.circleRadiusSubscribers.forEach((fn) => fn(clamped));
 
-    // If active mission is a CIRCLE, dynamically recalculate waypoints with the updated radius
     if (this.currentMission?.missionType === 'CIRCLE' && this.currentMission.geometry?.circleCenter) {
       const center = this.currentMission.geometry.circleCenter;
       const home: HomePoint = {
@@ -234,7 +549,7 @@ export class GroundStationMissionService {
       };
       const alt = this.currentMission.altitude;
       const spd = this.currentMission.speed;
-      this.generateCircleMission(center, clamped, home, alt, spd);
+      this.generateCircleMission(center, clamped, home, alt, spd, this.circleDirection, true, this.circleLaps);
     } else if (this.currentMission?.missionType === 'CONCENTRIC_CIRCLE' && this.currentMission.geometry?.circleCenter) {
       const center = this.currentMission.geometry.circleCenter;
       const home: HomePoint = {
@@ -250,6 +565,8 @@ export class GroundStationMissionService {
       const ring2 = Math.max(ring1 + 3, Math.round(clamped * 0.8));
       const ring3 = Math.max(ring2 + 3, clamped);
       this.generateConcentricCircleMission(center, [ring1, ring2, ring3], home, alt, spd);
+    } else {
+      this.invalidateVerification(null, true);
     }
   }
 
@@ -273,17 +590,17 @@ export class GroundStationMissionService {
   private defaultAltitudeMeters: number = (() => {
     try {
       const stored = localStorage.getItem('skycon_mission_altitude');
-      return stored ? Math.max(1, Math.min(120, parseFloat(stored))) : 30;
+      return stored ? Math.max(2, Math.min(25, parseFloat(stored))) : 7;
     } catch {
-      return 30;
+      return 7;
     }
   })();
   private defaultSpeedMps: number = (() => {
     try {
       const stored = localStorage.getItem('skycon_mission_speed');
-      return stored ? Math.max(0.5, Math.min(20, parseFloat(stored))) : 5.0;
+      return stored ? Math.max(0.5, Math.min(15, parseFloat(stored))) : 2.0;
     } catch {
-      return 5.0;
+      return 2.0;
     }
   })();
   private altitudeSubscribers: Set<(alt: number) => void> = new Set();
@@ -294,7 +611,7 @@ export class GroundStationMissionService {
   }
 
   public setDefaultAltitude(alt: number, syncMission: boolean = true): void {
-    const clamped = Math.max(1, Math.min(120, Math.round(alt * 10) / 10));
+    const clamped = Math.max(2, Math.min(25, Math.round(alt * 10) / 10));
     this.defaultAltitudeMeters = clamped;
     try {
       localStorage.setItem('skycon_mission_altitude', String(clamped));
@@ -302,6 +619,8 @@ export class GroundStationMissionService {
 
     if (syncMission) {
       this.updateMissionAltitude(clamped);
+    } else {
+      this.invalidateVerification(null, true);
     }
     this.altitudeSubscribers.forEach((fn) => fn(clamped));
   }
@@ -317,7 +636,7 @@ export class GroundStationMissionService {
   }
 
   public setDefaultSpeed(speed: number): void {
-    const clamped = Math.max(0.5, Math.min(20, Math.round(speed * 10) / 10));
+    const clamped = Math.max(0.5, Math.min(15, Math.round(speed * 10) / 10));
     this.defaultSpeedMps = clamped;
     try {
       localStorage.setItem('skycon_mission_speed', String(clamped));
@@ -328,6 +647,7 @@ export class GroundStationMissionService {
         wp.speed = clamped;
       });
     }
+    this.invalidateVerification(null, true);
     this.speedSubscribers.forEach((fn) => fn(clamped));
   }
 
@@ -418,8 +738,132 @@ export class GroundStationMissionService {
     };
 
     this.currentMission = mission;
-    this.notify();
+    this.invalidateVerification(null, false);
     return mission;
+  }
+
+  /**
+   * Generates a 4-corner Rectangle Perimeter Mission (supports 2 diagonal corners or 4 explicit corners).
+   */
+  public generateRectangleMission(
+    rawCorners: LatLngPoint[],
+    homePoint: HomePoint = { latitude: 0, longitude: 0, altitude: 0, timestamp: 0, isSet: false },
+    altitude: number = this.defaultAltitudeMeters,
+    speed: number = this.defaultSpeedMps,
+    closeLoop: boolean = true
+  ): GroundStationMission {
+    const validAlt = Math.max(2, Math.min(25, altitude || 7));
+    const validSpeed = Math.max(0.5, Math.min(15, speed || 2.0));
+    let corners: LatLngPoint[] = [];
+
+    if (rawCorners.length === 2) {
+      const [p0, p1] = rawCorners;
+      corners = [
+        { lat: p0.lat, lng: p0.lng },
+        { lat: p0.lat, lng: p1.lng },
+        { lat: p1.lat, lng: p1.lng },
+        { lat: p1.lat, lng: p0.lng },
+      ];
+    } else if (rawCorners.length >= 3) {
+      corners = rawCorners.map((p) => ({ lat: p.lat, lng: p.lng }));
+    } else {
+      throw new Error('Rectangle mission requires at least 2 diagonal corners or 4 corner points.');
+    }
+
+    const waypoints: GroundStationWaypoint[] = [];
+    let cumulativeDistance = 0;
+    let prevLat = homePoint.isSet ? homePoint.latitude : corners[0].lat;
+    let prevLng = homePoint.isSet ? homePoint.longitude : corners[0].lng;
+
+    const perimeterPts = closeLoop && corners.length >= 3 ? [...corners, { ...corners[0] }] : [...corners];
+    perimeterPts.forEach((pt, idx) => {
+      const legDist = calculateHaversineDistance(prevLat, prevLng, pt.lat, pt.lng);
+      cumulativeDistance += legDist;
+      waypoints.push({
+        id: `RECT_WP_${idx + 1}`,
+        index: idx + 1,
+        lat: pt.lat,
+        lng: pt.lng,
+        altitude: validAlt,
+        speed: validSpeed,
+        action: 'NAVIGATE',
+        name: idx < corners.length ? `Corner ${idx + 1}` : 'Return to Corner 1',
+        distanceFromPreviousMeters: Math.round(legDist * 10) / 10,
+      });
+      prevLat = pt.lat;
+      prevLng = pt.lng;
+    });
+
+    if (homePoint.isSet) {
+      const rtlDist = calculateHaversineDistance(prevLat, prevLng, homePoint.latitude, homePoint.longitude);
+      cumulativeDistance += rtlDist;
+      waypoints.push({
+        id: 'RECT_RTL',
+        index: waypoints.length + 1,
+        lat: homePoint.latitude,
+        lng: homePoint.longitude,
+        altitude: validAlt,
+        speed: validSpeed,
+        action: 'RTL',
+        name: 'Return To Home (RTL)',
+        distanceFromPreviousMeters: Math.round(rtlDist * 10) / 10,
+      });
+    }
+
+    const estimatedDuration = Math.round(cumulativeDistance / validSpeed + waypoints.length * 1.5 + validAlt / 2.0);
+    const mission: GroundStationMission = {
+      id: `MSN_RECT_${Date.now().toString(36).toUpperCase()}`,
+      homePoint: {
+        latitude: homePoint.latitude,
+        longitude: homePoint.longitude,
+        altitude: homePoint.altitude || 0,
+        isSet: homePoint.isSet,
+      },
+      missionType: 'RECTANGLE',
+      altitude: validAlt,
+      speed: validSpeed,
+      waypoints,
+      totalDistance: Math.round(cumulativeDistance * 10) / 10,
+      estimatedDuration,
+      geometry: {
+        type: 'rectangle',
+        coordinates: corners,
+        areaSquareMeters: calculatePolygonArea(corners),
+      },
+      isUploaded: false,
+      createdAt: Date.now(),
+    };
+
+    this.currentMission = mission;
+    this.invalidateVerification(null, false);
+    return mission;
+  }
+
+  public updateWaypointPosition(wpIndex: number, lat: number, lng: number): void {
+    if (!this.currentMission) return;
+    if (this.currentMission.missionType === 'RECTANGLE' && this.currentMission.geometry?.coordinates) {
+      const corners = [...this.currentMission.geometry.coordinates];
+      if (wpIndex >= 0 && wpIndex < corners.length) {
+        corners[wpIndex] = { lat, lng };
+        const home: HomePoint = {
+          latitude: this.currentMission.homePoint.latitude,
+          longitude: this.currentMission.homePoint.longitude,
+          altitude: this.currentMission.homePoint.altitude || 0,
+          isSet: this.currentMission.homePoint.isSet,
+          timestamp: Date.now(),
+        };
+        this.generateRectangleMission(corners, home, this.currentMission.altitude, this.currentMission.speed);
+        return;
+      }
+    }
+    const wp = this.currentMission.waypoints[wpIndex];
+    if (!wp) return;
+    wp.lat = lat;
+    wp.lng = lng;
+    if (this.currentMission.geometry?.coordinates && this.currentMission.geometry.coordinates[wpIndex]) {
+      this.currentMission.geometry.coordinates[wpIndex] = { lat, lng };
+    }
+    this.invalidateVerification(null, false);
   }
 
   /**
@@ -529,7 +973,7 @@ export class GroundStationMissionService {
     };
 
     this.currentMission = mission;
-    this.notify();
+    this.invalidateVerification(null, false);
     return mission;
   }
 
@@ -541,20 +985,22 @@ export class GroundStationMissionService {
     center: LatLngPoint,
     radiusMeters: number = this.circleRadiusMeters,
     homePoint: HomePoint,
-    altitude: number = 5,
-    speed: number = 4.0,
-    direction: 'CW' | 'CCW' = 'CW',
-    autoReturnToHome: boolean = true
+    altitude: number = 7,
+    speed: number = 2.0,
+    direction: 'CW' | 'CCW' = this.circleDirection,
+    autoReturnToHome: boolean = true,
+    laps: number = this.circleLaps
   ): GroundStationMission {
-    const validAlt = Math.max(2, Math.min(120, altitude));
-    const validSpeed = Math.max(1, Math.min(15, speed));
-    const validRadius = Math.max(5, Math.min(1000, radiusMeters));
+    const validAlt = Math.max(2, Math.min(25, altitude || 7));
+    const validSpeed = Math.max(0.5, Math.min(15, speed || 2.0));
+    const validRadius = Math.max(5, Math.min(100, radiusMeters));
+    const validLaps = Math.max(1, Math.round(laps || 1));
+    this.circleRadiusMeters = validRadius;
+    this.circleDirection = direction;
+    this.circleLaps = validLaps;
 
-    // Dynamic resolution: approx 1 waypoint per 12-16 meters of circumference, min 8, max 32
-    const circumference = 2 * Math.PI * validRadius;
-    const numWaypoints = Math.max(8, Math.min(32, Math.round(circumference / 15)));
+    const numWaypoints = 12;
 
-    // Choose tangent entry bearing relative to Home Point (or North if home not set)
     const homeBearing = homePoint.isSet
       ? calculateBearing(homePoint.latitude, homePoint.longitude, center.lat, center.lng)
       : 0;
@@ -566,32 +1012,37 @@ export class GroundStationMissionService {
 
     const circleCoords: LatLngPoint[] = [];
 
-    for (let i = 0; i <= numWaypoints; i++) {
-      const stepAngle = (360 / numWaypoints) * i;
-      const angle = direction === 'CW'
-        ? (homeBearing + stepAngle) % 360
-        : (homeBearing - stepAngle + 360) % 360;
+    for (let lap = 0; lap < validLaps; lap++) {
+      for (let i = 0; i < numWaypoints; i++) {
+        const stepAngle = (360 / numWaypoints) * i;
+        const angle =
+          direction === 'CW'
+            ? (homeBearing + stepAngle) % 360
+            : (homeBearing - stepAngle + 360) % 360;
 
-      const wpPos = computeDestination(center.lat, center.lng, validRadius, angle);
-      circleCoords.push(wpPos);
+        const wpPos = computeDestination(center.lat, center.lng, validRadius, angle);
+        if (lap === 0) {
+          circleCoords.push(wpPos);
+        }
 
-      const legDist = calculateHaversineDistance(prevLat, prevLng, wpPos.lat, wpPos.lng);
-      cumulativeDistance += legDist;
+        const legDist = calculateHaversineDistance(prevLat, prevLng, wpPos.lat, wpPos.lng);
+        cumulativeDistance += legDist;
 
-      waypoints.push({
-        id: `CIRC_WP_${i + 1}`,
-        index: i + 1,
-        lat: wpPos.lat,
-        lng: wpPos.lng,
-        altitude: validAlt,
-        speed: validSpeed,
-        action: 'ORBIT',
-        name: i === 0 ? 'Orbit Entry' : i === numWaypoints ? 'Orbit Complete' : `Orbit Pt ${i + 1}`,
-        distanceFromPreviousMeters: Math.round(legDist * 10) / 10,
-      });
+        waypoints.push({
+          id: `CIRC_L${lap + 1}_WP_${i + 1}`,
+          index: waypoints.length + 1,
+          lat: wpPos.lat,
+          lng: wpPos.lng,
+          altitude: validAlt,
+          speed: validSpeed,
+          action: 'ORBIT',
+          name: lap === 0 && i === 0 ? 'Orbit Entry' : `Lap ${lap + 1} Pt ${i + 1}`,
+          distanceFromPreviousMeters: Math.round(legDist * 10) / 10,
+        });
 
-      prevLat = wpPos.lat;
-      prevLng = wpPos.lng;
+        prevLat = wpPos.lat;
+        prevLng = wpPos.lng;
+      }
     }
 
     if (autoReturnToHome && homePoint.isSet) {
@@ -611,7 +1062,7 @@ export class GroundStationMissionService {
     }
 
     const estimatedDuration = Math.round(
-      (cumulativeDistance / validSpeed) + (waypoints.length * 1.0) + (validAlt / 2.0)
+      cumulativeDistance / validSpeed + waypoints.length * 1.0 + validAlt / 2.0
     );
 
     const mission: GroundStationMission = {
@@ -632,6 +1083,8 @@ export class GroundStationMissionService {
         type: 'circle',
         circleCenter: center,
         circleRadiusMeters: validRadius,
+        circleDirection: direction,
+        laps: validLaps,
         areaSquareMeters: Math.PI * validRadius * validRadius,
         coordinates: circleCoords,
       },
@@ -640,7 +1093,7 @@ export class GroundStationMissionService {
     };
 
     this.currentMission = mission;
-    this.notify();
+    this.invalidateVerification(null, false);
     return mission;
   }
 
@@ -757,7 +1210,7 @@ export class GroundStationMissionService {
     };
 
     this.currentMission = mission;
-    this.notify();
+    this.invalidateVerification(null, false);
     return mission;
   }
 
@@ -1117,7 +1570,7 @@ export class GroundStationMissionService {
     };
 
     this.currentMission = mission;
-    this.notify();
+    this.invalidateVerification(null, false);
 
     return {
       mission,
@@ -1269,7 +1722,7 @@ export class GroundStationMissionService {
     };
 
     this.currentMission = mission;
-    this.notify();
+    this.invalidateVerification(null, false);
     return mission;
   }
 
@@ -1309,430 +1762,468 @@ export class GroundStationMissionService {
       missionEngine.setMissionDuration(240); // 4-minute window
 
       if (this.currentMission) {
-        this.currentMission.isUploaded = true;
-        this.notify();
+        this.invalidateVerification(null, false);
       }
 
       audioService.playBeep(920, 100);
       return {
         success: true,
-        message: `Flight Controller configured: GUIDED mode, search boundary geofence committed, altitude locked at ${searchAltitude}m`
+        message: `Search boundary geofence committed at ${searchAltitude}m. Click UPLOAD TO PIXHAWK for EEPROM verification.`
       };
     } catch (err: any) {
       return {
         success: false,
-        message: `Flight Controller configuration failed: ${err?.message || 'Check MAVLink link'}`
+        message: `Flight Controller configuration failed: ${err?.message || 'Check Cloud Relay link'}`
       };
     }
   }
 
   /**
-   * Transmits mission to the drone communication layer (Pixhawk MAVLink).
-   * Follows standard ArduPilot mission protocol:
-   * Seq 0: Home coordinate
-   * Seq 1: Takeoff to target altitude
-   * Seq 2..N: Shape waypoints
-   * Final Seq: Return To Launch or Land
+   * Builds a Step 1 POST /api/mission/upload payload from either a GroundStationMission
+   * or an explicit Step 1 shape object.
+   */
+  public buildMissionUploadPayload(
+    plan?: GroundStationMission | Task1UploadPayload | null
+  ): Task1UploadPayload {
+    if (plan && 'mission_type' in plan) {
+      return plan;
+    }
+
+    const target = (plan as GroundStationMission | null) || this.currentMission;
+    if (!target) {
+      throw new Error('No mission defined to upload.');
+    }
+
+    const alt = Math.max(2, Math.min(25, Number(target.altitude || this.defaultAltitudeMeters || 7)));
+    const speed = Math.max(0.5, Math.min(15, Number(target.speed || this.defaultSpeedMps || 2.0)));
+
+    if (target.missionType === 'CIRCLE' && target.geometry?.circleCenter) {
+      return buildCircleMissionPayload({
+        center: target.geometry.circleCenter,
+        radiusMeters: target.geometry.circleRadiusMeters || this.circleRadiusMeters || 15,
+        altitudeMeters: alt,
+        laps: target.geometry.laps || this.circleLaps || 1,
+        speedMs: speed,
+        direction: target.geometry.circleDirection || this.circleDirection || 'CW',
+      });
+    }
+
+    if (target.missionType === 'RECTANGLE') {
+      const corners =
+        target.geometry?.coordinates && target.geometry.coordinates.length >= 2
+          ? target.geometry.coordinates
+          : target.waypoints.filter((w) => w.action !== 'RTL' && w.action !== 'LAND');
+      return buildRectangleMissionPayload({
+        corners,
+        altitudeMeters: alt,
+        speedMs: speed,
+        closeLoop: true,
+      });
+    }
+
+    const navWps = target.waypoints.filter((w) => w.action !== 'RTL' && w.action !== 'LAND');
+    if (navWps.length === 0) {
+      throw new Error('Mission has no navigable waypoints.');
+    }
+    return buildWaypointsMissionPayload({
+      waypoints: navWps,
+      altitudeMeters: alt,
+      speedMs: speed,
+    });
+  }
+
+  /**
+   * Deterministic Cloud Upload & Mandatory Pixhawk EEPROM Read-Back Verification.
+   */
+  public async uploadGroundStationMission(
+    plan?: GroundStationMission | Task1UploadPayload | null,
+    onProgress?: (status: UploadStatusResponse) => void
+  ): Promise<{
+    ok: boolean;
+    uploadId?: string;
+    verifiedCount?: number;
+    expectedCount?: number;
+    error?: string;
+  }> {
+    let payload: Task1UploadPayload;
+    try {
+      payload = this.buildMissionUploadPayload(plan);
+    } catch (err: any) {
+      const msg = err?.message || 'Invalid mission geometry';
+      this.verificationState = {
+        ...this.verificationState,
+        uiPhase: 'ERROR',
+        uploadState: 'FAILED',
+        verifiedUploadId: null,
+        verifiedCount: 0,
+        errorMessage: msg,
+      };
+      this.notifyVerification();
+      return { ok: false, error: msg };
+    }
+
+    const startGeneration = this.editGeneration;
+    this.invalidatedUploadIds.clear();
+    if (this.currentMission) {
+      this.currentMission.isUploaded = false;
+      this.currentMission.verifiedUploadId = null;
+      this.currentMission.verifiedCount = 0;
+    }
+    this.verificationState = {
+      ...this.verificationState,
+      uiPhase: 'UPLOADING',
+      uploadState: 'QUEUED',
+      verifiedUploadId: null,
+      verifiedCount: 0,
+      expectedCount: 0,
+      errorMessage: null,
+      uploadStatusDetail: 'QUEUED FOR PI 4...',
+      executeCmdId: null,
+      executeStatus: null,
+      executeStageMessage: null,
+      dirty: false,
+    };
+    this.notifyVerification();
+    this.notify();
+
+    try {
+      const ack = await mavlinkService.uploadMission(payload);
+
+      if (this.editGeneration !== startGeneration) {
+        return { ok: false, error: 'Mission edited during upload; please re-upload updated plan.' };
+      }
+
+      this.verificationState = {
+        ...this.verificationState,
+        uiPhase: 'UPLOADING',
+        uploadState: 'QUEUED',
+        expectedCount: ack.expectedCount,
+        uploadStatusDetail: `QUEUED (${ack.uploadId}, 0/${ack.expectedCount} WPs)`,
+      };
+      this.notifyVerification();
+
+      const settled = await mavlinkService.pollUploadUntilSettled(ack.uploadId, {
+        intervalMs: 500,
+        timeoutMs: 40000,
+        onProgress: (st) => {
+          if (this.editGeneration !== startGeneration) return;
+          const labelMap: Record<string, string> = {
+            QUEUED: 'QUEUED',
+            CLAIMED: 'CLAIMED BY PI',
+            UPLOADING: `UPLOADING TO PIXHAWK (${st.verified_count}/${st.expected_count})`,
+            VERIFIED: `VERIFIED EEPROM (${st.verified_count}/${st.expected_count})`,
+            FAILED: st.error_message || 'UPLOAD FAILED',
+          };
+          this.verificationState = {
+            ...this.verificationState,
+            uploadState: st.status === 'VERIFIED' && st.verified ? 'VERIFIED' : st.status,
+            expectedCount: st.expected_count,
+            verifiedCount: st.verified_count,
+            uploadStatusDetail: labelMap[st.status] || st.status,
+          };
+          this.notifyVerification();
+          onProgress?.(st);
+        },
+      });
+
+      if (this.editGeneration !== startGeneration) {
+        return { ok: false, error: 'Mission modified while upload was in progress; please re-upload.' };
+      }
+
+      const isVerifiedMatch =
+        settled.status === 'VERIFIED' &&
+        settled.verified === true &&
+        settled.expected_count > 0 &&
+        settled.verified_count === settled.expected_count;
+
+      if (!isVerifiedMatch) {
+        const errMsg =
+          settled.error_message ||
+          `EEPROM read-back mismatch (${settled.verified_count}/${settled.expected_count} WPs)`;
+        this.verificationState = {
+          ...this.verificationState,
+          uiPhase: 'ERROR',
+          uploadState: 'FAILED',
+          verifiedUploadId: null,
+          verifiedCount: 0,
+          expectedCount: settled.expected_count,
+          errorMessage: errMsg,
+          uploadStatusDetail: errMsg,
+        };
+        if (this.currentMission) {
+          this.currentMission.isUploaded = false;
+          this.currentMission.verifiedUploadId = null;
+          this.currentMission.verifiedCount = 0;
+        }
+        this.notifyVerification();
+        this.notify();
+        return {
+          ok: false,
+          uploadId: settled.upload_id,
+          verifiedCount: settled.verified_count,
+          expectedCount: settled.expected_count,
+          error: errMsg,
+        };
+      }
+
+      this.verificationState = {
+        ...this.verificationState,
+        uiPhase: 'VERIFIED',
+        uploadState: 'VERIFIED',
+        verifiedUploadId: settled.upload_id,
+        verifiedCount: settled.verified_count,
+        expectedCount: settled.expected_count,
+        errorMessage: null,
+        uploadStatusDetail: `✓ EEPROM VERIFIED (${settled.verified_count}/${settled.expected_count} WPs)`,
+        dirty: false,
+      };
+      if (this.currentMission) {
+        this.currentMission.isUploaded = true;
+        this.currentMission.verifiedUploadId = settled.upload_id;
+        this.currentMission.expectedCount = settled.expected_count;
+        this.currentMission.verifiedCount = settled.verified_count;
+        missionEngine.updateSearchAltitude(this.currentMission.altitude);
+        missionEngine.setMissionDuration(Math.max(120, this.currentMission.estimatedDuration + 60));
+      }
+      this.notifyVerification();
+      this.notify();
+
+      audioService.playBeep(880, 150);
+      audioService.triggerHaptic('medium');
+      return {
+        ok: true,
+        uploadId: settled.upload_id,
+        verifiedCount: settled.verified_count,
+        expectedCount: settled.expected_count,
+      };
+    } catch (err: any) {
+      const msg = err?.message || 'Mission upload failed';
+      if (this.editGeneration === startGeneration) {
+        this.verificationState = {
+          ...this.verificationState,
+          uiPhase: 'ERROR',
+          uploadState: 'FAILED',
+          verifiedUploadId: null,
+          verifiedCount: 0,
+          errorMessage: msg,
+          uploadStatusDetail: msg,
+        };
+        if (this.currentMission) {
+          this.currentMission.isUploaded = false;
+          this.currentMission.verifiedUploadId = null;
+          this.currentMission.verifiedCount = 0;
+        }
+        this.notifyVerification();
+        this.notify();
+      }
+      return { ok: false, error: msg };
+    }
+  }
+
+  /**
+   * Backward-compatible wrapper returning `{ success, message }` for UI cards.
    */
   public async uploadMissionToDrone(
     onProgress?: (stage: string, current: number, total: number) => void
-  ): Promise<{ success: boolean; message: string }> {
-    if (!this.currentMission) {
-      return { success: false, message: 'No mission generated to upload.' };
+  ): Promise<{ success: boolean; message: string; uploadId?: string }> {
+    const res = await this.uploadGroundStationMission(this.currentMission, (st) => {
+      onProgress?.(st.status, st.verified_count, st.expected_count);
+    });
+    if (res.ok) {
+      return {
+        success: true,
+        uploadId: res.uploadId,
+        message: `✓ EEPROM VERIFIED (${res.verifiedCount}/${res.expectedCount} WPs stored in Pixhawk)`,
+      };
+    }
+    return {
+      success: false,
+      uploadId: res.uploadId,
+      message: res.error || 'Mission upload failed',
+    };
+  }
+
+  /**
+   * Single Atomic Cloud Mission Execution (NEVER runs browser GUIDED loops or fallbacks).
+   */
+  public async executeVerifiedMission(
+    uploadId: string | null | undefined,
+    onStageUpdate?: (stage: { status: string; message: string; cmdId?: string }) => void
+  ): Promise<{ ok: boolean; cmdId?: string; result?: Record<string, any> | null; error?: string }> {
+    if (!uploadId || !uploadId.trim()) {
+      const err = 'Cannot execute mission: no EEPROM-verified upload_id. Upload & verify mission first.';
+      return { ok: false, error: err };
     }
 
-    if (!this.currentMission.waypoints || this.currentMission.waypoints.length === 0) {
-      return { success: false, message: 'Mission has no navigable waypoints.' };
-    }
+    this.verificationState = {
+      ...this.verificationState,
+      uiPhase: 'EXECUTING',
+      executeStatus: 'PENDING',
+      executeStageMessage: 'PENDING -> Sending EXECUTE_MISSION to Cloud Relay...',
+      errorMessage: null,
+    };
+    this.notifyVerification();
+    onStageUpdate?.({ status: 'PENDING', message: 'PENDING -> Sending EXECUTE_MISSION...' });
 
     try {
-      const alt = this.currentMission.altitude;
-      const home = mavlinkService.getHomePoint();
-      const telem = mavlinkService.getTelemetry();
+      const execAck = await mavlinkService.executeMission(uploadId);
+      this.verificationState = {
+        ...this.verificationState,
+        executeCmdId: execAck.cmdId,
+        executeStatus: execAck.status,
+        executeStageMessage: 'PENDING -> Awaiting Raspberry Pi 4 atomic executor...',
+      };
+      this.notifyVerification();
 
-      const homeLat = home.isSet && Math.abs(home.latitude) > 0.001
-        ? home.latitude
-        : (Math.abs(telem.latitude) > 0.001 ? telem.latitude : this.currentMission.waypoints[0].lat);
-      const homeLon = home.isSet && Math.abs(home.longitude) > 0.001
-        ? home.longitude
-        : (Math.abs(telem.longitude) > 0.001 ? telem.longitude : this.currentMission.waypoints[0].lng);
+      const settled: CommandStatusResponse = await mavlinkService.pollCommandUntilSettled(
+        execAck.cmdId,
+        {
+          intervalMs: 500,
+          timeoutMs: 45000,
+          onProgress: (cmdSt) => {
+            const cloud = mavlinkService.getCloudState();
+            let stageLabel = String(cmdSt.status);
+            if (cmdSt.status === 'PENDING') {
+              stageLabel = 'PENDING -> Queued for Raspberry Pi 4';
+            } else if (cmdSt.status === 'CLAIMED') {
+              if (cloud.mode === 'AUTO' && cloud.armed) {
+                stageLabel = `AUTO WP #${cloud.missionProgress.currentWpSeq || 2}`;
+              } else if (cloud.armed && cloud.altitude.relativeAlt >= 0.8) {
+                stageLabel = `CLIMBING (${cloud.altitude.relativeAlt.toFixed(1)}m)`;
+              } else if (cloud.armed) {
+                stageLabel = 'ARMED -> Taking Off';
+              } else if (cloud.mode === 'GUIDED') {
+                stageLabel = 'GUIDED -> Arming & Takeoff on Pi 4';
+              } else {
+                stageLabel = 'CLAIMED -> Pi 4 starting atomic launch';
+              }
+            } else if (cmdSt.status === 'COMPLETED') {
+              stageLabel = `AUTO WP #${cloud.missionProgress.currentWpSeq || 2} (Active)`;
+            } else if (cmdSt.status === 'FAILED' || cmdSt.status === 'EXPIRED') {
+              stageLabel = cmdSt.error_message || `Execution ${cmdSt.status}`;
+            }
 
-      if (Math.abs(homeLat) < 0.001 || Math.abs(homeLon) < 0.001) {
-        return { success: false, message: 'Invalid Home position: Latitude and Longitude cannot be (0, 0).' };
-      }
-
-      // 1. Build standard ArduPilot MAVLink mission sequence
-      const missionPayload: Array<MavlinkMissionItem> = [];
-
-      // Item 0: Home Position (ArduPilot standard requirement: frame MAV_FRAME_GLOBAL, alt 0)
-      missionPayload.push({
-        seq: 0,
-        lat: homeLat,
-        lon: homeLon,
-        alt: 0,
-        command: 16 /* MAV_CMD_NAV_WAYPOINT */,
-        frame: 0 /* MAV_FRAME_GLOBAL */,
-        param1: 0,
-        param2: 0,
-        param3: 0,
-        param4: 0,
-        autocontinue: 1,
-        current: 0
-      });
-
-      // Item 1: Takeoff to target altitude (frame MAV_FRAME_GLOBAL_RELATIVE_ALT_INT = 6)
-      missionPayload.push({
-        seq: 1,
-        lat: homeLat,
-        lon: homeLon,
-        alt: alt,
-        command: 22 /* MAV_CMD_NAV_TAKEOFF */,
-        frame: 6 /* MAV_FRAME_GLOBAL_RELATIVE_ALT_INT */,
-        param1: 0, // pitch
-        param2: 0,
-        param3: 0,
-        param4: 0, // yaw
-        autocontinue: 1,
-        current: 0
-      });
-
-      // Items 2..N: Shape Waypoints
-      for (const wp of this.currentMission.waypoints) {
-        let cmd = 16; // MAV_CMD_NAV_WAYPOINT
-        let frame = 6; // MAV_FRAME_GLOBAL_RELATIVE_ALT_INT
-        let p1 = (wp as any).param1 !== undefined ? (wp as any).param1 : 0;
-        let p2 = (wp as any).param2 !== undefined ? (wp as any).param2 : 2.0; // 2m accept radius
-        let p3 = (wp as any).param3 !== undefined ? (wp as any).param3 : 0;
-        let p4 = (wp as any).param4 !== undefined ? (wp as any).param4 : 0;
-
-        let lat = wp.lat;
-        let lon = wp.lng;
-        let altVal = wp.altitude || alt;
-
-        if (wp.action === 'RTL') {
-          cmd = 20; // MAV_CMD_NAV_RETURN_TO_LAUNCH
-          frame = 0;
-          lat = homeLat;
-          lon = homeLon;
-          altVal = 0;
-          p1 = 0; p2 = 0; p3 = 0; p4 = 0;
-        } else if (wp.action === 'LAND') {
-          cmd = 21; // MAV_CMD_NAV_LAND
-          frame = 0;
-          lat = wp.lat || homeLat;
-          lon = wp.lng || homeLon;
-          altVal = 0;
-          p1 = 0; p2 = 0; p3 = 0; p4 = 0;
-        } else if (wp.action === 'LOITER') {
-          cmd = 19; // MAV_CMD_NAV_LOITER_TIME
-          p1 = p1 || 5; // Default 5s loiter
-        } else if (wp.action === 'ORBIT') {
-          cmd = 16; // MAV_CMD_NAV_WAYPOINT
-          frame = 6; // MAV_FRAME_GLOBAL_RELATIVE_ALT_INT
-          p2 = (wp as any).param2 || 2.0; // Smooth tangent transition radius without jerky stops
+            this.verificationState = {
+              ...this.verificationState,
+              executeStatus: cmdSt.status,
+              executeStageMessage: stageLabel,
+            };
+            this.notifyVerification();
+            onStageUpdate?.({ status: cmdSt.status, message: stageLabel, cmdId: cmdSt.cmd_id });
+          },
         }
+      );
 
-        missionPayload.push({
-          seq: missionPayload.length,
-          lat,
-          lon,
-          alt: altVal,
-          command: cmd,
-          frame,
-          param1: p1,
-          param2: p2,
-          param3: p3,
-          param4: p4,
-          autocontinue: 1,
-          current: 0
-        });
-      }
-
-      // Ensure final waypoint is RTL or LAND if not already present
-      const lastCmd = missionPayload[missionPayload.length - 1].command;
-      if (lastCmd !== 20 && lastCmd !== 21) {
-        missionPayload.push({
-          seq: missionPayload.length,
-          lat: homeLat,
-          lon: homeLon,
-          alt: 0,
-          command: 20 /* MAV_CMD_NAV_RETURN_TO_LAUNCH */,
-          frame: 0,
-          param1: 0,
-          param2: 0,
-          param3: 0,
-          param4: 0,
-          autocontinue: 1,
-          current: 0
-        });
-      }
-
-      // 2. Transmit to Pixhawk FC via MAVLink mission protocol
-      const uploadRes = await mavlinkService.uploadMissionWaypoints(missionPayload, true, onProgress);
-
-      if (uploadRes.success) {
-        this.currentMission.isUploaded = true;
-        missionEngine.updateSearchAltitude(alt);
-        missionEngine.setMissionDuration(Math.max(120, this.currentMission.estimatedDuration + 60));
-        this.notify();
-
-        audioService.playBeep(880, 150);
-        audioService.triggerHaptic('medium');
-
-        const rtlNote = alt < 15
-          ? ` (Advisory: Flight alt is ${alt}m. Pixhawk default RTL_ALT is 15m; on RTL vehicle will climb to 15m unless RTL_ALT parameter is adjusted)`
-          : '';
-
-        return {
-          success: true,
-          message: (uploadRes.message || `Mission successfully uploaded to Drone FC (${this.currentMission.waypoints.length} waypoints, ${this.currentMission.totalDistance}m at ${alt}m alt).`) + rtlNote
+      if (settled.status === 'COMPLETED') {
+        this.verificationState = {
+          ...this.verificationState,
+          uiPhase: 'IN_FLIGHT_AUTO',
+          executeStatus: 'COMPLETED',
+          executeStageMessage: 'IN_FLIGHT_AUTO (Pixhawk executing uploaded mission)',
+          errorMessage: null,
         };
-      } else {
-        this.currentMission.isUploaded = false;
+        this.notifyVerification();
+        audioService.playBeep(988, 200);
         return {
-          success: false,
-          message: uploadRes.message || 'Mission upload was rejected by flight controller.'
+          ok: true,
+          cmdId: settled.cmd_id,
+          result: settled.result,
         };
       }
-    } catch (err: any) {
-      console.error('[GCS Mission Upload Error]', err);
+
+      const exactErr =
+        settled.error_message ||
+        settled.result?.error ||
+        `Pixhawk execution ${settled.status.toLowerCase()}`;
+
+      this.verificationState = {
+        ...this.verificationState,
+        uiPhase: 'ERROR',
+        executeStatus: settled.status,
+        executeStageMessage: exactErr,
+        errorMessage: exactErr,
+      };
+      this.notifyVerification();
+      systemAlertService.pushAlert({
+        title: 'MISSION EXECUTION FAILED',
+        message: exactErr,
+        severity: 'CRITICAL',
+        source: 'PIXHAWK',
+      });
       return {
-        success: false,
-        message: `Failed to upload mission: ${err?.message || 'Communication error with companion link'}`
+        ok: false,
+        cmdId: settled.cmd_id,
+        result: settled.result,
+        error: exactErr,
+      };
+    } catch (err: any) {
+      const exactErr = err?.message || 'Mission execution request rejected by Cloud Relay';
+      this.verificationState = {
+        ...this.verificationState,
+        uiPhase: 'ERROR',
+        executeStatus: 'FAILED',
+        executeStageMessage: exactErr,
+        errorMessage: exactErr,
+      };
+      this.notifyVerification();
+      systemAlertService.pushAlert({
+        title: 'MISSION EXECUTION REJECTED',
+        message: exactErr,
+        severity: 'CRITICAL',
+        source: 'COMMUNICATION',
+      });
+      return {
+        ok: false,
+        error: exactErr,
       };
     }
   }
 
   /**
-   * Commences flight for the currently configured Ground Station mission.
-   * If uploaded, commands FC to arm and enters AUTO mode to execute shape.
-   * If in GUIDED mode fallback, guides vehicle through waypoints.
+   * Backward-compatible execute helper routing strictly through single atomic Cloud execute.
    */
-  public async startGroundStationMission(forceBypass: boolean = false): Promise<{ success: boolean; message: string }> {
-    if (!this.currentMission || !this.currentMission.waypoints.length) {
-      return { success: false, message: 'No mission generated to start.' };
-    }
-
-    try {
-      const connState = mavlinkService.getConnectionState();
-      const isSim = connState.connectionType === 'SIMULATED';
-      const isConnected = connState.isConnected || connState.isUsbConnected || connState.isRealHardware || isSim;
-      if (!isConnected) {
-        return {
-          success: false,
-          message: 'Cannot start mission: Drone is not connected via MAVLink. Verify Raspberry Pi 4 GPIO UART link.'
-        };
-      }
-
-      // Geofence pre-arm check: Validate both boundary containment and drone location
-      if (!forceBypass) {
-        try {
-          const { geofenceService } = await import('./geofenceService');
-          if (geofenceService.getState().enabled) {
-            // Requirement 2 & 3: Validate that the entire search area is bounded within geofence
-            if (this.currentMission.geometry) {
-              const bCheck = geofenceService.validateSearchBoundary({
-                type: this.currentMission.geometry.type === 'circle' ? 'CIRCLE' : 'RECTANGLE',
-                circleCenter: this.currentMission.geometry.circleCenter,
-                circleRadiusMeters: this.currentMission.geometry.circleRadiusMeters,
-                coordinates: this.currentMission.geometry.coordinates,
-                altitude: this.currentMission.altitude
-              });
-              if (!bCheck.isValid) {
-                const bMsg = `❌ Search boundary violates geofence: ${bCheck.reason}`;
-                systemAlertService.pushAlert({
-                  title: 'GEOFENCE BOUNDARY VIOLATION',
-                  message: bMsg,
-                  severity: 'CRITICAL',
-                  source: 'GEOFENCE'
-                });
-                return { success: false, message: bMsg };
-              }
-            }
-
-            const telem = mavlinkService.getTelemetry();
-            const check = geofenceService.canArmVehicle(telem.latitude, telem.longitude);
-            if (!check.canArm) {
-              const msg = check.reason || 'Your current position is outside the selected search boundary. Move the drone inside the boundary before starting the mission.';
-              systemAlertService.pushAlert({
-                title: 'PRE-ARM BOUNDARY INTERLOCK',
-                message: msg,
-                severity: 'CRITICAL',
-                source: 'GEOFENCE'
-              });
-              return {
-                success: false,
-                message: msg
-              };
-            }
-          }
-        } catch (e) {}
-      }
-
-      const alt = this.currentMission.altitude;
-      const speed = this.currentMission.speed;
-      let telem = mavlinkService.getTelemetry();
-
-      // Step 1: Ensure vehicle is in GUIDED mode for arming and ground operations
-      // (ArduPilot allows arming in GUIDED, but rejects arming in AUTO mode by default)
-      if (!telem.isArmed) {
-        audioService.playBeep(600, 100);
-        await mavlinkService.setFlightMode('GUIDED');
-        await new Promise((r) => setTimeout(r, 400));
-
-        // Command Arm
-        console.log(`[GCS Mission] Commanding Arm (forceBypass=${forceBypass})...`);
-        let armSent = await mavlinkService.sendArmCommand(forceBypass);
-        if (!armSent) {
-          console.warn('[GCS Mission] Standard arm check blocked; applying field bypass...');
-          armSent = await mavlinkService.sendArmCommand(true);
-        }
-
-        // Actively poll for arm confirmation (up to 3.5s)
-        const armStartTime = Date.now();
-        while (Date.now() - armStartTime < 3500) {
-          await new Promise((r) => setTimeout(r, 250));
-          telem = mavlinkService.getTelemetry();
-          if (telem.isArmed) break;
-        }
-
-        // Strict state-of-truth arming verification (zero unsafe force-arm overrides in standard mission flows)
-        if (!telem.isArmed && !isSim) {
-          const conn = mavlinkService.getConnectionState();
-          const reason = conn.preArmFailReason || conn.latestStatusMessage?.text || 'Flight controller did not arm motors. Check safety switch (GPS puck LED solid red), GPS 3D lock (HDOP < 2.0m), and battery voltage.';
-          return {
-            success: false,
-            message: `Arming failed: ${reason}`
-          };
-        }
-      }
-
-      // Step 2: If drone is sitting on the ground (<1.0m altitude), execute takeoff!
-      telem = mavlinkService.getTelemetry();
-      const currentAlt = telem.altitude || 0;
-      if (currentAlt < 1.0) {
-        console.log(`[GCS Mission] Drone on ground (alt=${currentAlt.toFixed(1)}m). Initiating takeoff to ${alt}m...`);
-        audioService.playBeep(880, 150);
-        try {
-          const { geofenceService } = await import('./geofenceService');
-          geofenceService.notifyTakeoffInitiated();
-        } catch {}
-        await mavlinkService.setFlightMode('GUIDED');
-        await mavlinkService.commandTakeoff(alt);
-
-        // Wait for vehicle to lift off ground
-        const liftOffStart = Date.now();
-        while (Date.now() - liftOffStart < 4000) {
-          await new Promise((r) => setTimeout(r, 200));
-          if ((mavlinkService.getTelemetry().altitude || 0) > 0.8) break;
-        }
-      }
-
-      // Step 3: Autonomous Execution
-      // If mission is uploaded to Pixhawk EEPROM, engage AUTO mode so the flight controller navigates natively
-      if (this.currentMission.isUploaded) {
-        console.log(`[GCS Mission] Mission verified in Pixhawk EEPROM storage. Engaging AUTO flight mode from WP #1...`);
-        await mavlinkService.setCurrentMissionItem(1);
-        const autoOk = await mavlinkService.setFlightMode('AUTO');
-        if (autoOk) {
-          audioService.playBeep(988, 200);
-          return {
-            success: true,
-            message: `AUTONOMOUS ${this.currentMission.missionType} MISSION COMMENCED in AUTO flight mode! Pixhawk autopilot is navigating uploaded waypoints.`
-          };
-        }
-        console.warn('[GCS Mission] Could not engage AUTO mode; falling back to GUIDED waypoint sequencer...');
-      }
-
-      // Fallback: Direct Guided Shape Execution
-      console.log(`[GCS Mission] Commencing shape navigation directly in GUIDED mode at ${alt}m altitude...`);
-      await mavlinkService.setFlightMode('GUIDED');
-      this.runGuidedWaypointSequencer(this.currentMission.waypoints, alt, speed);
-      audioService.playBeep(988, 200);
-
-      return {
-        success: true,
-        message: `AUTONOMOUS ${this.currentMission.missionType} MISSION COMMENCED in GUIDED flight mode at ${alt}m altitude! Motors spinning & executing flight pattern.`
-      };
-    } catch (err: any) {
+  public async startGroundStationMission(
+    _forceBypass: boolean = false
+  ): Promise<{ success: boolean; message: string }> {
+    const vState = this.verificationState;
+    const uploadId = vState.verifiedUploadId || this.currentMission?.verifiedUploadId;
+    if (vState.uploadState !== 'VERIFIED' || !uploadId) {
       return {
         success: false,
-        message: `Failed to start flight: ${err?.message || err}`
+        message: 'Mission is not EEPROM verified. Click UPLOAD & VERIFY before executing.',
       };
     }
-  }
 
-  private guidedSequencerActive: boolean = false;
+    const res = await this.executeVerifiedMission(uploadId);
+    if (res.ok) {
+      return {
+        success: true,
+        message: 'Atomic launch sequence completed — Pixhawk executing mission in AUTO mode ✓',
+      };
+    }
+    return {
+      success: false,
+      message: res.error || 'Atomic mission execution failed',
+    };
+  }
 
   public stopGuidedSequencer(): void {
-    this.guidedSequencerActive = false;
-  }
-
-  private async runGuidedWaypointSequencer(
-    waypoints: GroundStationWaypoint[],
-    alt: number,
-    speed: number
-  ): Promise<void> {
-    if (this.guidedSequencerActive) return;
-    this.guidedSequencerActive = true;
-
-    // Telemetry-Gated Verification: Actively verify aircraft reaches target altitude before starting navigation
-    console.log(`[GCS Mission] Verifying aircraft climb to ${alt}m before engaging waypoints...`);
-    const climbStartTime = Date.now();
-    let prevCheckAlt = mavlinkService.getTelemetry().altitude || 0;
-
-    while (this.guidedSequencerActive && Date.now() - climbStartTime < 25000) {
-      const curAlt = mavlinkService.getTelemetry().altitude || 0;
-      const climbDelta = Math.abs(curAlt - prevCheckAlt);
-      prevCheckAlt = curAlt;
-
-      // ±1.0m tolerance or leveled-off climb rate per GEMINI.md to prevent altitude deadlocks
-      if (curAlt >= (alt - 1.0) || (curAlt >= 2.0 && curAlt >= (alt * 0.75) && climbDelta < 0.2)) {
-        console.log(`[GCS Mission] Target altitude confirmed (${curAlt.toFixed(1)}m / ${alt}m). Beginning waypoint navigation.`);
-        break;
-      }
-      await new Promise((r) => setTimeout(r, 400));
-    }
-
-    for (let i = 0; i < waypoints.length; i++) {
-      if (!this.guidedSequencerActive) break;
-      const wp = waypoints[i];
-      const targetAlt = wp.altitude || alt;
-
-      if (wp.action === 'RTL') {
-        await mavlinkService.commandRTL();
-        break;
-      } else if (wp.action === 'LAND') {
-        await mavlinkService.commandLand();
-        break;
-      }
-
-      // Requirement 7: Validate coordinates are compatible and not NaN / (0, 0)
-      if (isNaN(wp.lat) || isNaN(wp.lng) || (Math.abs(wp.lat) < 0.001 && Math.abs(wp.lng) < 0.001)) {
-        console.warn(`[GCS Mission] Skipping invalid/null waypoint #${i + 1} (${wp.lat}, ${wp.lng})`);
-        continue;
-      }
-
-      await mavlinkService.flyToPosition(wp.lat, wp.lng, targetAlt, speed);
-
-      // Monitor distance to waypoint with realistic GPS tolerance (2.2m - 3.5m)
-      const startWpTime = Date.now();
-      const targetAcceptRadius = Math.max(2.2, Math.min(3.5, speed * 1.2));
-      while (this.guidedSequencerActive && Date.now() - startWpTime < 8000) {
-        const cur = mavlinkService.getTelemetry();
-        const dy = (cur.latitude - wp.lat) * 111320;
-        const dx = (cur.longitude - wp.lng) * 111320 * Math.cos((wp.lat * Math.PI) / 180);
-        const dist = Math.hypot(dx, dy);
-        if (dist <= targetAcceptRadius) break;
-        await new Promise((r) => setTimeout(r, 400));
-      }
-    }
-
-    if (this.guidedSequencerActive) {
-      this.guidedSequencerActive = false;
-      await mavlinkService.commandRTL();
-    }
+    // No browser-side GUIDED loop exists in Cloud-Only architecture.
   }
 }
 
 export const groundStationMissionService = new GroundStationMissionService();
+
+export async function uploadGroundStationMission(
+  plan?: GroundStationMission | Task1UploadPayload | null,
+  onProgress?: (status: UploadStatusResponse) => void
+) {
+  return await groundStationMissionService.uploadGroundStationMission(plan, onProgress);
+}
+
+export async function executeVerifiedMission(
+  uploadId: string | null | undefined,
+  onStageUpdate?: (stage: { status: string; message: string; cmdId?: string }) => void
+) {
+  return await groundStationMissionService.executeVerifiedMission(uploadId, onStageUpdate);
+}

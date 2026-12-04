@@ -1,14 +1,15 @@
 # Community 73
 
-> 5 nodes · cohesion 0.40
+> 6 nodes · cohesion 0.33
 
 ## Key Concepts
 
-- [HomePointSetter.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L1) (4 connections)
-- [canSetHome](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L21) (1 connections)
-- [fixLabel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L20) (1 connections)
-- [fixType](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L18) (1 connections)
-- [isGpsReady](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L19) (1 connections)
+- [MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L1) (5 connections)
+- [formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L35) (1 connections)
+- [getPhaseLabel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L42) (1 connections)
+- [isQrDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L80) (1 connections)
+- [isTargetDetected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L79) (1 connections)
+- [[liveProgress, setLiveProgress]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx#L25) (1 connections)
 
 ## Relationships
 
@@ -16,11 +17,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\HomePointSetter.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx)
+- [frontend\src\components\GroundStation\MissionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionStatusCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

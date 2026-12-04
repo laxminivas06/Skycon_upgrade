@@ -1,52 +1,50 @@
 # Community 50
 
-> 12 nodes · cohesion 0.20
+> 13 nodes · cohesion 0.15
 
 ## Key Concepts
 
-- [SimulatorTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L3) (11 connections)
-- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L60) (3 connections)
-- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L24) (2 connections)
-- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L38) (2 connections)
-- [SimulatorTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L1) (1 connections)
-- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L64) (1 connections)
-- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L12) (1 connections)
-- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L16) (1 connections)
-- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L20) (1 connections)
-- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L46) (1 connections)
-- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L50) (1 connections)
-- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts#L55) (1 connections)
+- [TestFlightModesValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L26) (7 connections)
+- [.test_02_mode_command_and_telemetry_readback()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L43) (4 connections)
+- [.test_04_emergency_rtl_command()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L58) (4 connections)
+- [Verify emergency RTL commands vehicle mode transition to RTL (6).](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L59) (3 connections)
+- [.test_03_invalid_mode_command_rejection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L53) (3 connections)
+- [.test_01_arducopter_custom_mode_mapping()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L32) (2 connections)
+- [test_flight_modes.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L1) (2 connections)
+- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L1) (1 connections)
+- [Validates flight mode mapping, command acknowledgement, and actual readback.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L27) (1 connections)
+- [Verify accurate ArduCopter mode integer mappings per standard.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L33) (1 connections)
+- [Verify commanding flight modes updates internal telemetry readback.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L44) (1 connections)
+- [Verify commanding an unrecognized flight mode is rejected cleanly.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L54) (1 connections)
+- [.setUp()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py#L29) (1 connections)
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class SimulatorTransport {
-        +SimulatorTransport.ts()
-        +.isAvailable()
-        +.isConnected()
-        +.isReady()
-        +.connect()
-        +.disconnect()
-        +.send()
-        +.subscribeData()
-        +.subscribeState()
-        +.notifyState()
+    class TestFlightModesValidation {
+        +test_flight_modes.py()
+        +.setUp()
+        +.test_01_arducopter_custom_mode_mapping()
+        +.test_02_mode_command_and_telemetry_readback()
+        +.test_03_invalid_mode_command_rejection()
+        +.test_04_emergency_rtl_command()
     }
 ```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 7]] (5 shared connections)
+- [[Community 3]] (3 shared connections)
 
 ## Source Files
 
-- [frontend\src\services\transports\SimulatorTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/SimulatorTransport.ts)
+- [tests\validation\test_flight_modes.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_flight_modes.py)
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 24 (77%)
+- INFERRED: 7 (23%)
 - AMBIGUOUS: 0 (0%)
 
 ---

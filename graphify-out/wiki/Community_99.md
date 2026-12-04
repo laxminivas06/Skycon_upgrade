@@ -1,22 +1,23 @@
 # Community 99
 
-> 1 nodes · cohesion 1.00
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [Calculates SHA-256 checksum for payload verification.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L170) (0 connections)
+- [ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L1) (1 connections)
+- [Qű=3nܫYcǣϧDOfYA9ǒǉ+|](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf#L3633) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 92]] (2 shared connections)
 
 ## Source Files
 
-- [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
+- [docs\addc-rules\ADDC_RULE_BOOK.pdf](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_RULE_BOOK.pdf)
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

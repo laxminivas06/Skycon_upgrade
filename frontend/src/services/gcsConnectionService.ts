@@ -9,7 +9,6 @@
  */
 
 import { mavlinkService } from './mavlinkService';
-import { usbHostService } from './usbHostService';
 import { fetchWithFallback } from './apiClient';
 import { DroneTelemetry } from '../types/mission';
 import { PixhawkConnectionState } from '../types/mavlink';
@@ -265,14 +264,14 @@ class GCSConnectionService {
       // 1. Check Network Connectivity
       await this.verifyNetwork();
 
-      // 2. Initialize MAVLink Connection Layer
+      // 2. Sync Cloud Relay Telemetry Layer
       this.state.mavlinkStatus = 'CONNECTING';
       this.notify();
 
       try {
-        await usbHostService.autoConnect();
+        await mavlinkService.syncTelemetry();
       } catch (err: any) {
-        console.warn('[GCS START] Transport auto-connect notice:', err);
+        console.warn('[GCS START] Cloud telemetry sync notice:', err);
       }
 
       // Read current state from MAVLink service

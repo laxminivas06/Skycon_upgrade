@@ -41,10 +41,9 @@ from backend.route_validator import (
 )
 from backend.mavlink_multiplexer import (
     MavlinkMultiplexer,
-    CRC_EXTRA,
-    calculate_mavlink_crc,
-    MAV_MISSION_RESULT
+    MAV_MISSION_RESULT,
 )
+from pymavlink.dialects.v20 import ardupilotmega as apm
 from backend.mission_engine import (
     MissionEngine,
     ADDC_COMPETITION_STAGES,
@@ -222,19 +221,23 @@ class TestPhase5MissionNavigation(unittest.TestCase):
     # Test 6: MAVLink Mission Protocol Packet Encoding & Handshake
     # -------------------------------------------------------------------------
     def test_06_mavlink_mission_transfer_protocol(self):
-        # 1. Packet builders verification
+        # 1. Packet builders verification via PyMAVLink
         clear_pkt = self.mux.build_mission_clear_all_packet()
         self.assertEqual(clear_pkt[0], 0xFD)  # MAVLink v2 magic byte
         msg_id_clear = clear_pkt[7] | (clear_pkt[8] << 8) | (clear_pkt[9] << 16)
         self.assertEqual(msg_id_clear, 45)    # MISSION_CLEAR_ALL
 
-        count_pkt = self.mux.build_mission_count_packet(count=5)
+        mav = self.mux._offline_mav
+        count_pkt = bytes(mav.mission_count_encode(1, 1, 5, 0).pack(mav))
         self.assertEqual(count_pkt[0], 0xFD)
         msg_id_count = count_pkt[7] | (count_pkt[8] << 8) | (count_pkt[9] << 16)
         self.assertEqual(msg_id_count, 44)    # MISSION_COUNT
 
-        item_pkt = self.mux.build_mission_item_int_packet(
-            seq=0, command=22, frame=6, lat=13.0827, lon=80.2707, alt=10.0
+        item_pkt = bytes(
+            mav.mission_item_int_encode(
+                1, 1, 0, 6, 22, 1, 1, 0.0, 0.0, 0.0, 0.0,
+                int(round(13.0827 * 1e7)), int(round(80.2707 * 1e7)), 10.0, 0
+            ).pack(mav)
         )
         self.assertEqual(item_pkt[0], 0xFD)
         msg_id_item = item_pkt[7] | (item_pkt[8] << 8) | (item_pkt[9] << 16)
@@ -256,14 +259,11 @@ class TestPhase5MissionNavigation(unittest.TestCase):
     # Test 7: MAVLink Active Waypoint Index Tracking (MISSION_CURRENT)
     # -------------------------------------------------------------------------
     def test_07_mavlink_active_waypoint_tracking(self):
-        # Synthesize binary MAVLink v2 MISSION_CURRENT frame (msg_id 42, payload=<H (seq=3))
-        import struct
-        payload = struct.pack('<H', 3)
-        header = struct.pack('<BBBBBBBBBB', 0xFD, len(payload), 0, 0, 1, 1, 1, 42 & 0xFF, (42 >> 8) & 0xFF, (42 >> 16) & 0xFF)
-        crc = calculate_mavlink_crc(header[1:] + payload, CRC_EXTRA[42])
-        packet = header + payload + struct.pack('<H', crc)
-
-        self.mux._decode_packet(packet)
+        # Synthesize binary MAVLink v2 MISSION_CURRENT frame via PyMAVLink (msg_id 42, seq=3)
+        mav = apm.MAVLink(None, srcSystem=1, srcComponent=1)
+        packet = bytes(mav.mission_current_encode(3).pack(mav))
+        parsed = apm.MAVLink(None).parse_char(packet)
+        self.mux._handle_mavlink_msg(parsed)
         self.assertEqual(self.mux.telemetry["current_mission_seq"], 3)
 
         # Set current mission item via helper

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Backward compatibility property.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L109) (0 connections)
+- [Computes direction cosine matrix R_B^NED using aerospace Z-Y-X sequence.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L222) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\spatial_grid.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py)
+- [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py)
 
 ## Audit Trail
 

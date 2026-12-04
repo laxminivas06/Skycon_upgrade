@@ -363,24 +363,46 @@ class MissionEngine:
                 json_store.save("geofence", self.geofence)
             return {"success": True, "geofence": self.geofence}
 
-    def sync_home_from_telemetry(self, lat: float, lon: float, alt: float = 0.0):
+    def sync_home_from_telemetry(
+        self,
+        lat: float,
+        lon: float,
+        alt: float = 0.0,
+        fix_type: Optional[int] = None,
+    ) -> bool:
         """
         Anchors home location & unconfigured placeholder geofence center to real hardware GPS.
         Prevents false GEOFENCE_BREACH rejections when flying outside the Chennai default center.
         """
-        if abs(lat) < 0.001 or abs(lon) < 0.001:
-            return
+        if fix_type is not None:
+            try:
+                if int(fix_type) < 3:
+                    return False
+            except (TypeError, ValueError):
+                return False
+        if math.isnan(lat) or math.isnan(lon) or abs(lat) < 0.001 or abs(lon) < 0.001:
+            return False
         with self._lock:
             self.home_location = {"lat": float(lat), "lon": float(lon), "alt": float(alt)}
             gf_c = self.geofence.get("center", {})
+            gf_lat = float(gf_c.get("lat", 0.0) or 0.0)
+            gf_lon = float(gf_c.get("lon", 0.0) or 0.0)
             is_default_placeholder = (
-                abs(gf_c.get("lat", 0.0) - 13.0827) < 0.0002 and
-                abs(gf_c.get("lon", 0.0) - 80.2707) < 0.0002
+                (abs(gf_lat - 13.0827) < 0.0002 and abs(gf_lon - 80.2707) < 0.0002)
+                or (abs(gf_lat) < 0.001 and abs(gf_lon) < 0.001)
             )
             if not self.geofence_manually_configured and is_default_placeholder:
                 if abs(lat - 13.0827) > 0.001 or abs(lon - 80.2707) > 0.001:
                     self.geofence["center"] = {"lat": float(lat), "lon": float(lon)}
                     self.spatial_grid["center"] = {"lat": float(lat), "lon": float(lon)}
+        return True
+
+    def normalize_cloud_mission(self, body: Dict[str, Any]) -> Dict[str, Any]:
+        """Normalizes a cloud mission upload payload against live home and geofence state."""
+        with self._lock:
+            home_copy = dict(self.home_location)
+            gf_copy = dict(self.geofence)
+        return route_validator.normalize_mission(body, home_location=home_copy, geofence=gf_copy)
 
     # -------------------------------------------------------------------------
     # Mission Lifecycle Operations

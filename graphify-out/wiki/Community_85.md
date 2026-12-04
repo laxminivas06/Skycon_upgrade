@@ -1,24 +1,26 @@
 # Community 85
 
-> 3 nodes · cohesion 0.67
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- [VehicleFleetList.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L1) (2 connections)
-- [isSelected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L124) (1 connections)
-- [VehicleFleetList](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx#L26) (1 connections)
+- [Raspberry Pi 4 Production Deployment Guide](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L1) (4 connections)
+- [1. Prerequisites](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L6) (1 connections)
+- [2. Quick Installation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L15) (1 connections)
+- [3. Service Management](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L38) (1 connections)
+- [4. Operational Invariants](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md#L55) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 78]] (8 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\VehicleFleetList.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VehicleFleetList.tsx)
+- [deployment\raspberry-pi\README.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/deployment/raspberry-pi/README.md)
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

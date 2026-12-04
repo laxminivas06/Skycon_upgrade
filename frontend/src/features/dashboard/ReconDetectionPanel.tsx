@@ -300,7 +300,7 @@ export const ReconDetectionPanel: React.FC<ReconDetectionPanelProps> = ({
 
           <div className="flex items-center justify-between pt-1">
             <span className="text-[9.5px] text-slate-400 font-mono">
-              Flight Controller: GUIDED MAV_CMD_DO_REPOSITION
+              Flight Controller: Cloud Target Approach
             </span>
             <button
               type="button"

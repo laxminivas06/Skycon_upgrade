@@ -1,31 +1,33 @@
 # Community 58
 
-> 9 nodes · cohesion 0.22
+> 11 nodes · cohesion 0.18
 
 ## Key Concepts
 
-- [FlightOperationsCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L1) (8 connections)
-- [[engineState, setEngineState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L33) (1 connections)
-- [handleUploadClick()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L52) (1 connections)
-- [[isUploading, setIsUploading]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L34) (1 connections)
-- [[mission, setMission]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L30) (1 connections)
-- [totalWps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L50) (1 connections)
-- [unsubEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L41) (1 connections)
-- [unsubMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L38) (1 connections)
-- [[uploadNotice, setUploadNotice]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx#L35) (1 connections)
+- [SKYCON System — PythonAnywhere Cloud Deployment Guide](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L1) (11 connections)
+- [1. Overview](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L3) (1 connections)
+- [2. Step-by-Step Deployment Instructions](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L10) (1 connections)
+- [Step 1: Open a Bash Console on PythonAnywhere](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L12) (1 connections)
+- [Step 2: Clone the Repository](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L15) (1 connections)
+- [Step 3: Create and Activate Virtual Environment](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L22) (1 connections)
+- [Step 4: Configure the Web App in PythonAnywhere Dashboard](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L29) (1 connections)
+- [Step 5: Configure the WSGI Configuration File](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L41) (1 connections)
+- [Step 6: Static File Mapping](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L62) (1 connections)
+- [Step 7: Reload the Web App](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L67) (1 connections)
+- [Step 8: Verification](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md#L70) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 11]] (21 shared connections)
 
 ## Source Files
 
-- [frontend\src\features\dashboard\FlightOperationsCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightOperationsCard.tsx)
+- [docs\deployment\PYTHONANYWHERE_DEPLOYMENT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/PYTHONANYWHERE_DEPLOYMENT.md)
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 20 (95%)
+- INFERRED: 1 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

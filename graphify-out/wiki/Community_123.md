@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [r"""         Processes validated 2-digit QR detection and executes configured m](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L570) (0 connections)
+- [Validates waypoints with route_validator and uploads via MAVLink mission transfe](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L577) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
 
 ## Audit Trail
 

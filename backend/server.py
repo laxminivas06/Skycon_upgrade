@@ -12,6 +12,7 @@ import json
 import psutil
 import asyncio
 import logging
+import threading
 from typing import Dict, Any, List, Optional
 from datetime import datetime, timezone
 
@@ -70,6 +71,9 @@ connected_clients: set[WebSocket] = set()
 # Latest camera frame cache for MJPEG streaming
 latest_camera_frame: Optional[bytes] = None
 latest_frame_time: float = 0.0
+
+# Shared local safety abort event for preempting active mission climbs on RTL/LAND/DISARM
+local_mission_abort_event = threading.Event()
 
 # Server start timestamp
 SERVER_START_TIME = time.time()
@@ -363,19 +367,28 @@ async def command_arm(req: Request):
 @app.post("/api/command/disarm")
 @app.post("/api/drone/disarm")
 async def command_disarm(req: Request):
+    local_mission_abort_event.set()
     body = await req.json() if await req.body() else {}
     force = bool(body.get("force", False))
-    success = mavlink_mux.disarm(force=force)
-    return {"success": success, "armed": mavlink_mux.get_telemetry()["armed"]}
+    if force:
+        res = mavlink_mux.arm_motors_verified(False, force=True)
+    else:
+        res = mavlink_mux.command_disarm()
+    success = bool(res.get("ok") or res.get("confirmed"))
+    return {"success": success, "armed": mavlink_mux.get_telemetry()["armed"], "detail": res}
 
 
 @app.post("/api/command/mode")
+@app.post("/api/command/set-mode")
 @app.post("/api/drone/mode")
 async def command_mode(req: Request):
     body = await req.json() if await req.body() else {}
     mode = str(body.get("mode", "LOITER")).upper()
-    success = mavlink_mux.set_mode(mode)
-    return {"success": success, "mode": mode}
+    if mode in ("RTL", "LAND", "LOITER", "BRAKE", "STABILIZE", "ALT_HOLD"):
+        local_mission_abort_event.set()
+    res = mavlink_mux.set_mode_verified(mode)
+    success = bool(res.get("ok") or res.get("confirmed"))
+    return {"success": success, "mode": mode, "detail": res}
 
 
 @app.post("/api/command/takeoff")
@@ -390,20 +403,25 @@ async def command_takeoff(req: Request):
 @app.post("/api/command/land")
 @app.post("/api/drone/land")
 def command_land():
-    success = mavlink_mux.land()
-    return {"success": success, "mode": "LAND"}
+    local_mission_abort_event.set()
+    res = mavlink_mux.command_land()
+    success = bool(res.get("ok") or res.get("confirmed"))
+    return {"success": success, "mode": "LAND", "detail": res}
 
 
 @app.post("/api/command/rtl")
 @app.post("/api/drone/rtl")
 def command_rtl():
-    success = mavlink_mux.rtl()
-    return {"success": success, "mode": "RTL"}
+    local_mission_abort_event.set()
+    res = mavlink_mux.command_rtl()
+    success = bool(res.get("ok") or res.get("confirmed"))
+    return {"success": success, "mode": "RTL", "detail": res}
 
 
 @app.post("/api/command/emergency_rtl")
 @app.post("/api/drone/emergency_rtl")
 def command_emergency_rtl():
+    local_mission_abort_event.set()
     mission_engine.trigger_emergency_rtl("API_EMERGENCY_RTL")
     return {"success": True, "mode": "RTL", "message": "Emergency RTL activated on companion"}
 
@@ -742,13 +760,34 @@ async def marshal_authorization(req: Request):
     return res
 
 
+@app.post("/api/mission/upload")
 @app.post("/api/mission/upload-to-pixhawk")
 async def upload_mission_pixhawk(req: Request):
-    """Validates and uploads waypoint list to Pixhawk via MAVLink mission transfer protocol."""
-    body = await req.json()
-    wps = body.get("waypoints", [])
-    res = mission_engine.upload_mission_to_pixhawk(wps)
-    return res
+    """Validates and uploads mission items/shapes to Pixhawk with EEPROM read-back verification."""
+    body = await req.json() if await req.body() else {}
+    res = mavlink_mux.upload_mission_verified(body)
+    if res.get("ok"):
+        mission_engine.waypoints = mavlink_mux.get_uploaded_waypoints()
+    return {
+        **res,
+        "success": bool(res.get("ok")),
+        "waypointCount": res.get("verified_count", 0),
+    }
+
+
+@app.post("/api/mission/execute")
+async def execute_verified_mission_local(req: Request):
+    """Executes verified Pixhawk mission locally over UART (GUIDED -> ARM -> TAKEOFF -> AUTO)."""
+    body = await req.json() if await req.body() else {}
+    local_mission_abort_event.clear()
+    res = await asyncio.to_thread(
+        mavlink_mux.execute_verified_mission,
+        body,
+        local_mission_abort_event,
+    )
+    if not res.get("ok"):
+        return JSONResponse(status_code=400, content={**res, "success": False})
+    return {**res, "success": True}
 
 
 @app.post("/api/mission/ground-puzzle")
@@ -782,7 +821,8 @@ async def confirm_package_retrieval(req: Request):
 @app.post("/api/mission/abort")
 async def abort_mission(req: Request):
     """Operator abort triggering safe local RTL."""
-    body = await req.json()
+    local_mission_abort_event.set()
+    body = await req.json() if await req.body() else {}
     reason = body.get("reason", "OPERATOR_ABORT")
     mission_engine.trigger_emergency_rtl(reason)
     return {"success": True, "status": mission_engine.state, "reason": reason}

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Converts local metric offset (dx=East, dy=North) to GPS coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L105) (0 connections)
+- [Decodes vcgencmd get_throttled bitmask into active, historical flags and health.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L63) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\spiral_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py)
+- [backend\hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py)
 
 ## Audit Trail
 

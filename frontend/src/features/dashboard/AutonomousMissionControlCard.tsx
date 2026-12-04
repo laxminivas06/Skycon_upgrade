@@ -31,9 +31,10 @@ import {
 import { Card } from '../../ui/Card';
 import {
   groundStationMissionService,
-  calculateHaversineDistance
+  calculateHaversineDistance,
+  MissionVerificationState,
 } from '../../services/groundStationMissionService';
-import { mavlinkService } from '../../services/mavlinkService';
+import { mavlinkService, CloudTelemetryState } from '../../services/mavlinkService';
 import { missionEngine } from '../../services/missionEngine';
 import { audioService } from '../../services/audioService';
 import {
@@ -62,7 +63,7 @@ export type AutonomousSearchPattern =
 interface AutonomousMissionControlCardProps {
   telemetry: DashboardTelemetryData;
   onOpenPreflightModal: () => void;
-  onUploadWaypoints?: () => Promise<void>;
+  onUploadWaypoints?: () => Promise<boolean | void>;
   onEmergencyRTL: () => void;
   rtlConfirmPending?: boolean;
   className?: string;
@@ -226,14 +227,32 @@ export const AutonomousMissionControlCard: React.FC<AutonomousMissionControlCard
   const [currentMission, setCurrentMission] = useState<GroundStationMission | null>(() =>
     groundStationMissionService.getCurrentMission()
   );
+  const [verification, setVerification] = useState<MissionVerificationState>(() =>
+    groundStationMissionService.getVerificationState()
+  );
+  const [cloudState, setCloudState] = useState<CloudTelemetryState>(() =>
+    mavlinkService.getCloudState()
+  );
 
-  // Subscribe to Vision Objects & Ground Station Mission
+  // Subscribe to Vision Objects, Verification & Ground Station Mission
   useEffect(() => {
     const unsubObjects = visionHeatmapService.subscribeObjects(setObjectQueue);
     const unsubMission = groundStationMissionService.subscribe(setCurrentMission);
+    const unsubVerify = groundStationMissionService.subscribeVerification((v) => {
+      setVerification(v);
+      setIsMissionUploaded(
+        v.uploadState === 'VERIFIED' &&
+          Boolean(v.verifiedUploadId) &&
+          v.expectedCount > 0 &&
+          v.verifiedCount === v.expectedCount
+      );
+    });
+    const unsubCloud = mavlinkService.subscribeCloudState(setCloudState);
     return () => {
       unsubObjects();
       unsubMission();
+      unsubVerify();
+      unsubCloud();
     };
   }, []);
 
@@ -1393,9 +1412,9 @@ export const AutonomousMissionControlCard: React.FC<AutonomousMissionControlCard
               {isUploadingMission ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
               <span>
                 {isUploadingMission
-                  ? 'TRANSMITTING TO PIXHAWK...'
+                  ? 'VERIFYING IN PIXHAWK EEPROM...'
                   : isMissionUploaded
-                    ? '✓ MISSION UPLOADED & CONFIRMED (DISARMED)'
+                    ? `✓ EEPROM VERIFIED (${verification.verifiedCount}/${verification.expectedCount} WPs)`
                     : '5. UPLOAD MISSION TO PIXHAWK'}
               </span>
             </button>
@@ -1413,22 +1432,22 @@ export const AutonomousMissionControlCard: React.FC<AutonomousMissionControlCard
             <div className="bg-amber-950/40 border border-amber-500/40 p-2 rounded text-[9.5px] font-mono text-amber-300 flex items-start gap-1.5">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
               <span className="leading-snug">
-                BENCH SAFETY NOTICE: Remove all propellers prior to arming or bench mission tests. Non-hardware bench simulations are marked NOT HARDWARE VERIFIED.
+                BENCH SAFETY NOTICE: Remove all propellers prior to arming or bench mission tests.
               </span>
             </div>
 
-            {/* Explicit Operator Arm & Start Button */}
+            {/* Explicit Operator Arm & Start Button (Strict EEPROM + Link Gate) */}
             <button
               type="button"
               onClick={onOpenPreflightModal}
-              disabled={!isBoundaryConfirmed || !isDroneInsideBoundary}
-              className={`w-full py-3 px-3 rounded-lg font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer shadow-lg active:scale-98 ${isBoundaryConfirmed && isDroneInsideBoundary
+              disabled={!isBoundaryConfirmed || !isDroneInsideBoundary || !isMissionUploaded || !cloudState.linkAlive}
+              className={`w-full py-3 px-3 rounded-lg font-mono font-black text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition cursor-pointer shadow-lg active:scale-98 ${isBoundaryConfirmed && isDroneInsideBoundary && isMissionUploaded && cloudState.linkAlive
                 ? 'bg-emerald-600 hover:bg-emerald-500 text-white shadow-emerald-950/60'
                 : 'bg-slate-800 text-slate-500 border border-slate-700 cursor-not-allowed'
                 }`}
             >
               <Play className="w-4 h-4 fill-current" />
-              <span>ARM & COMMENCE SEARCH</span>
+              <span>AUTHORIZE &amp; EXECUTE MISSION</span>
             </button>
           </div>
         </div>

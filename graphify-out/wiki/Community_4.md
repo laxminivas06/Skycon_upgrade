@@ -1,240 +1,333 @@
 # Community 4
 
-> 269 nodes · cohesion 0.03
+> 314 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- [CoveragePlanner](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L100) (196 connections)
-- [QRCandidateState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L42) (157 connections)
-- [CoordinateQualityState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L41) (109 connections)
-- [ValidatedCoordinate](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L58) (109 connections)
-- [NetworkState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L41) (108 connections)
-- [CoordinatePackage](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py#L34) (103 connections)
-- [ValidationDecision](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L50) (38 connections)
-- [TestHybridConnectivityAndAutonomy](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_hybrid_connectivity.py#L64) (31 connections)
-- [HotspotProfile](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L50) (28 connections)
-- [GridCell](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_tracker.py#L29) (26 connections)
-- [Resets local cell coverage tracker for a new sortie.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py#L1123) (22 connections)
-- [.validate_plan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L118) (21 connections)
-- [TestPhase5MissionNavigation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase5_mission_navigation.py#L57) (21 connections)
-- [RouteValidator](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L92) (18 connections)
-- [.validate_coordinate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py#L121) (17 connections)
-- [.plan_circular_coverage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L129) (16 connections)
-- [.plan_polygon_coverage()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py#L201) (16 connections)
-- [.validate_search_boundary()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L329) (16 connections)
-- [TestGeofenceFirstWorkflow](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_geofence_first_workflow.py#L34) (13 connections)
-- [haversine_distance()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L23) (11 connections)
-- [Verifies Flask endpoints (PythonAnywhere WSGI compatibility) respond cleanly.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_hybrid_connectivity.py#L419) (11 connections)
-- [lower](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ControlModePanel.tsx#L211) (10 connections)
-- [CoordinatePackageManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py#L66) (10 connections)
-- [.receive_and_validate_package()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py#L103) (10 connections)
-- [route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L1) (9 connections)
-- *... and 244 more nodes in this community*
+- [MavlinkMultiplexer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L174) (87 connections)
+- [LocalPersistenceManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L97) (64 connections)
+- [AutonomousEdgeMissionFSM](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py#L33) (52 connections)
+- [MockAutopilot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L52) (48 connections)
+- [TelemetryState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L12) (41 connections)
+- [get_telemetry()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py#L323) (41 connections)
+- [MissionState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py#L22) (36 connections)
+- [PinholeTargetResolver](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/localization.py#L22) (34 connections)
+- [EdgeMissionConfig](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/config.py#L37) (31 connections)
+- [OnboardVisionEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision.py#L37) (30 connections)
+- [AutopilotInterface](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L27) (26 connections)
+- [MavlinkAutopilot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L118) (24 connections)
+- [DecodedPayloadRecord](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L23) (19 connections)
+- [Verifies that unresolvable decoding attempts time out gracefully into RTL.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_drone_core_edge.py#L212) (19 connections)
+- [TestDroneCoreEdgeMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_drone_core_edge.py#L34) (19 connections)
+- [TargetDisplacement](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/localization.py#L12) (18 connections)
+- [TestPhase3Mavlink](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase3_mavlink.py#L26) (18 connections)
+- [DecodeResult](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision.py#L30) (18 connections)
+- [VisionCandidate](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision.py#L16) (18 connections)
+- [Invokes pinhole projection pipeline to update target coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py#L399) (17 connections)
+- [._handle_successful_decode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py#L350) (15 connections)
+- [calculate_mavlink_crc()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L157) (15 connections)
+- [CommandStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L50) (15 connections)
+- [ConnectionState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L38) (15 connections)
+- [.stop()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision.py#L74) (15 connections)
+- *... and 289 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class CoordinatePackage {
-        +coordinate_package.py()
-        +.calculate_payload_hash()
-        +.to_dict()
+    class AutopilotInterface {
+        +autopilot.py()
+        +.connect()
+        +.command_yaw()
+        +.hold_position()
+        +.fly_to_position()
+        +.command_rtl()
+        +.get_telemetry()
+        +.disconnect()
     }
-    class CoordinatePackageManager {
-        +coordinate_package.py()
+    class MavlinkAutopilot {
+        +autopilot.py()
         +.__init__()
-        +.create_package()
-        +.receive_and_validate_package()
-        +.to_mavlink_mission_items()
-        +._persist_package()
+        +.connect()
+        +.command_yaw()
+        +.hold_position()
+        +.fly_to_position()
+        +.command_rtl()
+        +.get_telemetry()
+        +.disconnect()
     }
-    class CoordinateQualityState {
-        +coordinate_validator.py()
-    }
-    class CoordinateValidator {
-        +coordinate_validator.py()
+    class MockAutopilot {
+        +autopilot.py()
         +.__init__()
-        +.validate_coordinate()
+        +.connect()
+        +.command_yaw()
+        +.hold_position()
+        +.fly_to_position()
+        +.command_rtl()
+        +.get_telemetry()
+        +.disconnect()
     }
-    class ValidatedCoordinate {
-        +coordinate_validator.py()
-        +.to_dict()
+    class TelemetryState {
+        +autopilot.py()
     }
-    class ValidationDecision {
-        +coordinate_validator.py()
+    class EdgeMissionConfig {
+        +config.py()
+        +.get_compiled_regex()
     }
-    class CoveragePlanner {
-        +coverage_planner.py()
+    class CameraIntrinsics {
+        +drone_config.py()
+        +.__post_init__()
+    }
+    class EdgeMissionConfig {
+        +drone_config.py()
+        +.get_compiled_regex()
+    }
+    class AutonomousEdgeMissionFSM {
+        +fsm.py()
         +.__init__()
-        +.compute_sensor_footprint()
-        +.plan_circular_coverage()
-        +.plan_polygon_coverage()
-        +._generate_boustrophedon_circle()
-        +._generate_spiral_circle()
-        +._generate_boustrophedon_polygon()
-        +._shrink_polygon_metric()
-        +._build_full_flight_plan()
+        +.subscribe()
+        +._notify()
+        +.get_progress()
+        +.transition_to()
+        +.start()
+        +.stop()
+        +.tick()
+        +._step_searching()
     }
-    class GridCell {
-        +coverage_tracker.py()
-        +.to_dict()
+    class MissionState {
+        +fsm.py()
     }
-    class HotspotProfile {
-        +network_manager.py()
-        +.to_dict()
-    }
-    class NetworkState {
-        +network_manager.py()
-    }
-    class QRCandidateState {
-        +qr_detector.py()
-    }
-    class RouteValidationResult {
-        +route_validator.py()
-        +.to_dict()
-    }
-    class RouteValidator {
-        +route_validator.py()
+    class PinholeTargetResolver {
+        +localization.py()
         +.__init__()
-        +.validate_plan()
-        +.validate_search_boundary()
+        +.pixel_to_body_offset()
+        +.resolve_target()
     }
-    class ValidationIssue {
-        +route_validator.py()
-        +.to_dict()
+    class TargetDisplacement {
+        +localization.py()
     }
-    class TestCircleSearchMission {
-        +test_circle_search_mission.py()
-        +.setUp()
-        +.test_01_circle_inside_geofence_validates_successfully()
-        +.test_02_circle_exceeding_geofence_displays_clear_error()
-        +.test_03_altitude_exceeding_ceiling_rejected()
-        +.test_04_circle_search_pattern_generation_validates_coordinates()
-        +.test_05_mission_engine_configure_and_start()
-        +.test_06_mavlink_mux_simulated_mission_upload()
+    class CommandStatus {
+        +mavlink_multiplexer.py()
     }
-    class TestGeofenceFirstWorkflow {
-        +test_geofence_first_workflow.py()
-        +.setUp()
-        +.test_01_polygon_boundary_inside_geofence()
-        +.test_01b_polygon_boundary_exceeding_geofence_rejected()
-        +.test_02_circular_boundary_inside_geofence()
-        +.test_02b_circular_boundary_exceeding_geofence_rejected()
-        +.test_03_area_calculation_accuracy()
-        +.test_04_automatic_pattern_selection_logic()
-        +.test_05_reject_self_intersecting_polygons()
-        +.test_05b_valid_simple_convex_polygon_passes()
+    class ConnectionState {
+        +mavlink_multiplexer.py()
     }
-    class TestHybridConnectivityAndAutonomy {
-        +test_hybrid_connectivity.py()
+    class MavlinkMultiplexer {
+        +mavlink_multiplexer.py()
+        +.__init__()
+        +.start()
+        +.stop()
+        +.subscribe()
+        +.subscribe_raw()
+        +.subscribe_manual_override()
+        +.get_telemetry()
+        +.get_state()
+        +.get_telemetry_history()
+    }
+    class BoundingBoxRecord {
+        +persistence.py()
+    }
+    class CameraIntrinsicsRecord {
+        +persistence.py()
+    }
+    class DecodedPayloadRecord {
+        +persistence.py()
+    }
+    class DroneStateRecord {
+        +persistence.py()
+    }
+    class LocalPersistenceManager {
+        +persistence.py()
+        +.__init__()
+        +._ensure_directories()
+        +._init_sqlite()
+        +.save_payload()
+        +.save_georeferenced_detection()
+        +._atomic_append_json()
+        +.log_mission_event()
+        +.load_latest_payload()
+    }
+    class TargetLocationRecord {
+        +persistence.py()
+    }
+    class TestDroneCoreEdgeMission {
+        +test_drone_core_edge.py()
         +.setUp()
         +.tearDown()
-        +.test_01_multi_hotspot_priority_sorting()
-        +.test_02_zero_credential_exposure_in_apis_and_logs()
-        +.test_03_sequential_failover_primary_to_secondary()
-        +.test_04_sequential_failover_secondary_to_backup_and_wrap()
-        +.test_05_connection_hysteresis_guards_against_thrashing()
-        +.test_06_high_confidence_coordinate_approval()
-        +.test_07_null_island_coordinate_rejection()
+        +.test_pinhole_target_resolution_center()
+        +.test_pinhole_target_resolution_offsets_and_headings()
+        +.test_haversine_distance_accuracy()
+        +.test_nonblocking_fsm_initial_state_and_start()
+        +.test_dynamic_zoom_sweep_and_yaw_scanning()
+        +.test_candidate_verification_and_false_alarm_recovery()
+        +.test_full_mission_lifecycle_to_rtl()
     }
-    class TestMissionExecutionValidation {
-        +test_mission_execution.py()
+    class TestMAVLinkIntegrationValidation {
+        +test_mavlink_integration.py()
         +.setUp()
-        +.test_01_boustrophedon_coverage_generation()
-        +.test_02_concentric_circular_scan_generation()
-        +.test_03_competition_300s_budget_enforcement()
+        +.test_01_heartbeat_and_system_identification()
+        +.test_02_multi_baud_candidate_configuration()
+        +.test_03_telemetry_freshness_and_subscription()
+        +.test_04_connection_loss_and_recovery_simulation()
     }
-    class TestPhase5MissionNavigation {
-        +test_phase5_mission_navigation.py()
+    class TestPhase3Mavlink {
+        +test_phase3_mavlink.py()
         +.setUp()
-        +.test_01_sensor_footprint_and_lane_spacing()
-        +.test_02_boustrophedon_circular_boundary()
-        +.test_03_boustrophedon_polygon_boundary()
-        +.test_04_route_validator_boundary_enclosure()
-        +.test_05_route_validator_budget_and_feasibility()
-        +.test_06_mavlink_mission_transfer_protocol()
-        +.test_07_mavlink_active_waypoint_tracking()
-        +.test_08_addc_12_stage_fsm_lifecycle()
+        +.test_01_crc_calculation_and_corruption_detection()
+        +.test_02_mavlink_v2_packet_building()
+        +.test_03_connection_lifecycle_states()
+        +.test_04_telemetry_normalization()
+        +.test_05_flight_mode_mappings_and_transitions()
+        +.test_06_rc_monitoring_and_manual_override()
+        +.test_07_prearm_checklist_engine()
+        +.test_08_autopilot_abstraction_bridge()
     }
-    CoordinatePackage --> ValidatedCoordinate
-    CoordinatePackage --> CoordinateQualityState
-    CoordinatePackage --> ValidationDecision
-    CoordinatePackage --> TestHybridConnectivityAndAutonomy
-    CoordinatePackageManager --> ValidatedCoordinate
-    CoordinatePackageManager --> CoordinateQualityState
-    CoordinatePackageManager --> ValidationDecision
-    CoordinateQualityState --> CoordinatePackage
-    CoordinateQualityState --> CoordinatePackageManager
-    CoordinateQualityState --> RouteValidator
-    CoordinateQualityState --> TestHybridConnectivityAndAutonomy
-    CoordinateValidator --> RouteValidator
-    ValidatedCoordinate --> CoordinatePackage
-    ValidatedCoordinate --> CoordinatePackageManager
-    ValidatedCoordinate --> RouteValidator
-    ValidatedCoordinate --> TestHybridConnectivityAndAutonomy
-    ValidationDecision --> CoordinatePackage
-    ValidationDecision --> CoordinatePackageManager
-    ValidationDecision --> RouteValidator
-    ValidationDecision --> TestHybridConnectivityAndAutonomy
-    CoveragePlanner --> TestGeofenceFirstWorkflow
-    CoveragePlanner --> TestCircleSearchMission
-    CoveragePlanner --> TestPhase5MissionNavigation
-    CoveragePlanner --> TestMissionExecutionValidation
-    GridCell --> TestHybridConnectivityAndAutonomy
-    HotspotProfile --> TestHybridConnectivityAndAutonomy
-    NetworkState --> TestHybridConnectivityAndAutonomy
-    RouteValidationResult --> TestPhase5MissionNavigation
-    RouteValidator --> CoordinateQualityState
-    RouteValidator --> ValidationDecision
-    RouteValidator --> ValidatedCoordinate
-    RouteValidator --> CoordinateValidator
-    RouteValidator --> TestPhase5MissionNavigation
-    TestCircleSearchMission --> CoveragePlanner
-    TestGeofenceFirstWorkflow --> CoveragePlanner
-    TestHybridConnectivityAndAutonomy --> CoordinatePackage
-    TestHybridConnectivityAndAutonomy --> CoordinateQualityState
-    TestHybridConnectivityAndAutonomy --> ValidationDecision
-    TestHybridConnectivityAndAutonomy --> ValidatedCoordinate
-    TestHybridConnectivityAndAutonomy --> GridCell
-    TestHybridConnectivityAndAutonomy --> NetworkState
-    TestHybridConnectivityAndAutonomy --> HotspotProfile
-    TestMissionExecutionValidation --> CoveragePlanner
-    TestPhase5MissionNavigation --> CoveragePlanner
-    TestPhase5MissionNavigation --> RouteValidationResult
-    TestPhase5MissionNavigation --> RouteValidator
+    class TestTelemetryIntegrityValidation {
+        +test_telemetry_integrity.py()
+        +.setUp()
+        +.test_01_gps_fix_and_satellite_health()
+        +.test_02_coordinate_geodesic_sanity()
+        +.test_03_battery_voltage_and_remaining_capacity()
+        +.test_04_attitude_euler_angle_bounds()
+    }
+    class DecodeResult {
+        +vision.py()
+    }
+    class OnboardVisionEngine {
+        +vision.py()
+        +.__init__()
+        +.start()
+        +.stop()
+        +.submit_frame()
+        +.get_latest_result()
+        +.step_dynamic_zoom()
+        +.set_zoom()
+        +._cv_worker_loop()
+        +.detect_candidate()
+    }
+    class VisionCandidate {
+        +vision.py()
+    }
+    MockAutopilot <|-- AutopilotInterface
+    MavlinkAutopilot <|-- AutopilotInterface
+    AutopilotInterface --> MissionState
+    AutopilotInterface --> AutonomousEdgeMissionFSM
+    AutopilotInterface <|-- MavlinkAutopilot
+    MavlinkAutopilot --> TestPhase3Mavlink
+    AutopilotInterface <|-- MockAutopilot
+    MockAutopilot --> TestDroneCoreEdgeMission
+    MockAutopilot --> TestPhase3Mavlink
+    TelemetryState --> MissionState
+    TelemetryState --> AutonomousEdgeMissionFSM
+    TelemetryState --> TestDroneCoreEdgeMission
+    TelemetryState --> TestPhase3Mavlink
+    EdgeMissionConfig --> MissionState
+    EdgeMissionConfig --> AutonomousEdgeMissionFSM
+    EdgeMissionConfig --> VisionCandidate
+    EdgeMissionConfig --> DecodeResult
+    EdgeMissionConfig --> OnboardVisionEngine
+    CameraIntrinsics --> TestDroneCoreEdgeMission
+    EdgeMissionConfig --> TestDroneCoreEdgeMission
+    AutonomousEdgeMissionFSM --> TelemetryState
+    AutonomousEdgeMissionFSM --> AutopilotInterface
+    AutonomousEdgeMissionFSM --> EdgeMissionConfig
+    AutonomousEdgeMissionFSM --> PinholeTargetResolver
+    AutonomousEdgeMissionFSM --> TargetDisplacement
+    AutonomousEdgeMissionFSM --> OnboardVisionEngine
+    AutonomousEdgeMissionFSM --> VisionCandidate
+    AutonomousEdgeMissionFSM --> DecodeResult
+    AutonomousEdgeMissionFSM --> LocalPersistenceManager
+    AutonomousEdgeMissionFSM --> DecodedPayloadRecord
+    AutonomousEdgeMissionFSM --> TestDroneCoreEdgeMission
+    MissionState --> TelemetryState
+    MissionState --> AutopilotInterface
+    MissionState --> EdgeMissionConfig
+    MissionState --> PinholeTargetResolver
+    MissionState --> TargetDisplacement
+    MissionState --> OnboardVisionEngine
+    MissionState --> VisionCandidate
+    MissionState --> DecodeResult
+    MissionState --> LocalPersistenceManager
+    MissionState --> DecodedPayloadRecord
+    MissionState --> TestDroneCoreEdgeMission
+    PinholeTargetResolver --> MissionState
+    PinholeTargetResolver --> AutonomousEdgeMissionFSM
+    PinholeTargetResolver --> TestDroneCoreEdgeMission
+    TargetDisplacement --> MissionState
+    TargetDisplacement --> AutonomousEdgeMissionFSM
+    CommandStatus --> TestPhase3Mavlink
+    ConnectionState --> TestPhase3Mavlink
+    MavlinkMultiplexer --> TestPhase3Mavlink
+    MavlinkMultiplexer --> TestMAVLinkIntegrationValidation
+    DecodedPayloadRecord --> MissionState
+    DecodedPayloadRecord --> AutonomousEdgeMissionFSM
+    LocalPersistenceManager --> MissionState
+    LocalPersistenceManager --> AutonomousEdgeMissionFSM
+    LocalPersistenceManager --> TestDroneCoreEdgeMission
+    TestDroneCoreEdgeMission --> TelemetryState
+    TestDroneCoreEdgeMission --> MockAutopilot
+    TestDroneCoreEdgeMission --> CameraIntrinsics
+    TestDroneCoreEdgeMission --> EdgeMissionConfig
+    TestDroneCoreEdgeMission --> MissionState
+    TestDroneCoreEdgeMission --> AutonomousEdgeMissionFSM
+    TestDroneCoreEdgeMission --> PinholeTargetResolver
+    TestDroneCoreEdgeMission --> LocalPersistenceManager
+    TestMAVLinkIntegrationValidation --> MavlinkMultiplexer
+    TestPhase3Mavlink --> TelemetryState
+    TestPhase3Mavlink --> MockAutopilot
+    TestPhase3Mavlink --> MavlinkAutopilot
+    TestPhase3Mavlink --> ConnectionState
+    TestPhase3Mavlink --> CommandStatus
+    TestPhase3Mavlink --> MavlinkMultiplexer
+    DecodeResult --> EdgeMissionConfig
+    DecodeResult --> MissionState
+    DecodeResult --> AutonomousEdgeMissionFSM
+    OnboardVisionEngine --> EdgeMissionConfig
+    OnboardVisionEngine --> MissionState
+    OnboardVisionEngine --> AutonomousEdgeMissionFSM
+    VisionCandidate --> EdgeMissionConfig
+    VisionCandidate --> MissionState
+    VisionCandidate --> AutonomousEdgeMissionFSM
 ```
 
 ## Relationships
 
-- [[Community 3]] (105 shared connections)
-- [[Community 2]] (30 shared connections)
-- [[Community 1]] (10 shared connections)
-- [[Community 7]] (1 shared connections)
-- [[Community 11]] (1 shared connections)
+- [[Community 7]] (178 shared connections)
+- [[Flight Control & Georeferencing]] (149 shared connections)
+- [[Community 6]] (147 shared connections)
+- [[Community 3]] (20 shared connections)
+- [[Community 11]] (8 shared connections)
+- [[Community 16]] (6 shared connections)
+- [[Community 1]] (1 shared connections)
+- [[Barcode Scanning]] (1 shared connections)
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 - [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py)
 - [C:\Antigravityyyyy\pydrone\Skycon_upgrade\tests\test_geofence_first_workflow.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_geofence_first_workflow.py)
-- [backend\coordinate_package.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_package.py)
-- [backend\coordinate_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coordinate_validator.py)
-- [backend\coverage_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py)
-- [backend\coverage_tracker.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_tracker.py)
-- [backend\network_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py)
-- [backend\qr_detector.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py)
-- [backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
-- [backend\server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py)
-- [frontend\src\components\common\ControlModePanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ControlModePanel.tsx)
-- [tests\test_circle_search_mission.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_circle_search_mission.py)
-- [tests\test_hybrid_connectivity.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_hybrid_connectivity.py)
+- [backend\autopilot.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py)
+- [backend\config.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/config.py)
+- [backend\drone_config.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/drone_config.py)
+- [backend\fsm.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py)
+- [backend\localization.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/localization.py)
+- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
+- [backend\vision.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision.py)
+- [docs\addc-rules\ADDC_COMPLIANCE_MATRIX.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/addc-rules/ADDC_COMPLIANCE_MATRIX.md)
+- [docs\reports\PHASE_3_TEST_PLAN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_3_TEST_PLAN.md)
+- [frontend\src\services\packetProtocol.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts)
+- [tests\test_drone_core_edge.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_drone_core_edge.py)
+- [tests\test_drone_core_m2.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_drone_core_m2.py)
+- [tests\test_phase3_mavlink.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase3_mavlink.py)
+- [tests\test_phase4_vision_perception.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase4_vision_perception.py)
 - [tests\test_phase5_mission_navigation.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase5_mission_navigation.py)
-- [tests\validation\test_mission_execution.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_mission_execution.py)
+- [tests\validation\test_mavlink_integration.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_mavlink_integration.py)
 
 ## Audit Trail
 
-- EXTRACTED: 511 (23%)
-- INFERRED: 1694 (77%)
+- EXTRACTED: 841 (45%)
+- INFERRED: 1043 (55%)
 - AMBIGUOUS: 0 (0%)
 
 ---

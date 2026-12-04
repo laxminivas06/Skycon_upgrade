@@ -1,53 +1,35 @@
 # Community 17
 
-> 94 nodes · cohesion 0.03
+> 92 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- [AutonomousMissionConfigModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionConfigModal.tsx#L1) (52 connections)
-- [LoiterTestService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L15) (17 connections)
-- [CircleTestMissionModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionModal.tsx#L1) (16 connections)
-- [.executeMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L179) (16 connections)
-- [LoiterTestMissionModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionModal.tsx#L1) (14 connections)
-- [.abort()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L416) (13 connections)
-- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L90) (9 connections)
-- [.resetState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L452) (8 connections)
-- [.clearAllTimers()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L437) (5 connections)
-- [.disarmAndComplete()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L392) (5 connections)
-- [handleDurationSelect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionModal.tsx#L73) (4 connections)
-- [.beginDescentAndLand()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L359) (4 connections)
-- [.enterLoiterHold()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L329) (4 connections)
-- [.setLoiterDuration()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L70) (4 connections)
-- [CircleTestPanel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestPanel.tsx#L38) (3 connections)
-- [CircleTestPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestPanel.tsx#L1) (3 connections)
-- [.bindTelemetryWatch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L264) (3 connections)
-- [.cleanup()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L445) (3 connections)
-- [.getState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L66) (3 connections)
-- [.validatePrerequisites()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts#L98) (3 connections)
-- [handleAbortCircleTest()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionConfigModal.tsx#L265) (2 connections)
-- [handleAbortLoiterTest()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionConfigModal.tsx#L244) (2 connections)
-- [handleAltitudeStep()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionConfigModal.tsx#L190) (2 connections)
-- [handleExecuteCircleTest()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionConfigModal.tsx#L254) (2 connections)
-- [handleExecuteLoiterTest()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionConfigModal.tsx#L233) (2 connections)
-- *... and 69 more nodes in this community*
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class LoiterTestService {
-        +loiterTestService.ts()
-        +.constructor()
-        +.getConfig()
-        +.getState()
-        +.setLoiterDuration()
-        +.subscribeState()
-        +.notifyState()
-        +.validatePrerequisites()
-        +.executeMission()
-        +.bindTelemetryWatch()
-    }
-```
+- [GoogleMapGroundStation.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L1) (97 connections)
+- [handleRecenterHome()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L887) (3 connections)
+- [handleSetHomeToDrone()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L869) (3 connections)
+- [handleCenterHome()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L903) (2 connections)
+- [handleCircleRadiusWheel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L131) (2 connections)
+- [handleFitMissionBounds()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L914) (2 connections)
+- [handleRecenterDrone()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L855) (2 connections)
+- [handleSearchPlaces()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L793) (2 connections)
+- [handleStartFromDroneLocation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L954) (2 connections)
+- [handleUndoPoint()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L946) (2 connections)
+- [handleUploadMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L978) (2 connections)
+- [map](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L219) (2 connections)
+- [[activeMissionType, setActiveMissionType]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L100) (1 connections)
+- [activeTileLayerRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L89) (1 connections)
+- [[activeTool, setActiveTool]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L99) (1 connections)
+- [[altitude, setAltitude]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L103) (1 connections)
+- [bgColor](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L740) (1 connections)
+- [breadcrumbHistoryRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L95) (1 connections)
+- [breadcrumbs](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L275) (1 connections)
+- [breadcrumbsLayerRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L94) (1 connections)
+- [centerMarker](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L592) (1 connections)
+- [[circleCenter, setCircleCenter]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L140) (1 connections)
+- [[circleDirection, setCircleDirection]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L107) (1 connections)
+- [[circleRadius, setCircleRadius]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L106) (1 connections)
+- [circleVisual](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx#L601) (1 connections)
+- *... and 67 more nodes in this community*
 
 ## Relationships
 
@@ -55,16 +37,12 @@ classDiagram
 
 ## Source Files
 
-- [frontend\src\components\Mission\AutonomousMissionConfigModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/AutonomousMissionConfigModal.tsx)
-- [frontend\src\components\Mission\CircleTestMissionModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionModal.tsx)
-- [frontend\src\components\Mission\CircleTestPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestPanel.tsx)
-- [frontend\src\components\Mission\LoiterTestMissionModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/LoiterTestMissionModal.tsx)
-- [frontend\src\services\loiterTestService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/loiterTestService.ts)
+- [frontend\src\components\GroundStation\GoogleMapGroundStation.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/GoogleMapGroundStation.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 228 (82%)
-- INFERRED: 50 (18%)
+- EXTRACTED: 192 (96%)
+- INFERRED: 9 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

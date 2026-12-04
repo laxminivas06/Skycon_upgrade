@@ -125,7 +125,7 @@ class LoiterTestService {
         id: 'fc_connection',
         label: 'Flight Controller MAVLink Connected',
         passed: isConn,
-        reason: isConn ? 'Link active' : 'Flight controller is offline. Check WebSocket / USB link.'
+        reason: isConn ? 'Link active' : 'Flight controller is offline. Check Raspberry Pi Cloud Relay link.'
       },
       {
         id: 'fc_telemetry',

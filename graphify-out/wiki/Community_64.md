@@ -1,28 +1,30 @@
 # Community 64
 
-> 7 nodes · cohesion 0.29
+> 9 nodes · cohesion 0.22
 
 ## Key Concepts
 
-- [SKYCON System — Raspberry Pi 4 Model B Setup Guide](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L1) (6 connections)
-- [1. Operating System Installation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L3) (1 connections)
-- [2. UART Serial Port Configuration](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L8) (1 connections)
-- [3. Python Environment Setup](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L36) (1 connections)
-- [4. Systemd Background Service (skycon.service)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L58) (1 connections)
-- [A. Edit /boot/firmware/config.txt (or /boot/config.txt)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L12) (1 connections)
-- [B. Disable the Linux Serial Console](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md#L20) (1 connections)
+- [PhoneDroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1) (8 connections)
+- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1125) (1 connections)
+- [armCheck](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L484) (1 connections)
+- [liveTelem](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L483) (1 connections)
+- [next](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1073) (1 connections)
+- [PhoneDroneDashboard](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L69) (1 connections)
+- [r](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1095) (1 connections)
+- [s](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1110) (1 connections)
+- [spd](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx#L1140) (1 connections)
 
 ## Relationships
 
-- [[Community 71]] (12 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\hardware\RASPBERRY_PI_SETUP.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/hardware/RASPBERRY_PI_SETUP.md)
+- [frontend\src\components\PhoneMission\PhoneDroneDashboard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/PhoneMission/PhoneDroneDashboard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

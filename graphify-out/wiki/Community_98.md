@@ -1,22 +1,23 @@
 # Community 98
 
-> 1 nodes · cohesion 1.00
+> 2 nodes · cohesion 1.00
 
 ## Key Concepts
 
-- [Validates and unpacks a binary buffer into a SkyconPacket.         Returns (pac](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L183) (0 connections)
+- [Project Guidelines & Rules](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/AGENTS.md#L1) (1 connections)
+- [Token-Efficient Codebase Analysis & Retrieval (Graphify-Firs](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/AGENTS.md#L3) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 91]] (2 shared connections)
 
 ## Source Files
 
-- [backend\packet_protocol.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py)
+- [AGENTS.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/AGENTS.md)
 
 ## Audit Trail
 
-- EXTRACTED: 0 (0%)
+- EXTRACTED: 2 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -256,3 +256,29 @@
 | 251 | Community 251 | Unable to determine domain due to missing code entities. |
 | 252 | Community 252 | Unable to determine domain due to missing code entities. |
 | 253 | Community 253 | Unable to determine domain due to missing code entities. |
+| 254 | Community 254 | Provides a backward-compatible helper for changing the Pixhawk flight mode. |
+| 255 | Community 255 |  |
+| 256 | Community 256 |  |
+| 257 | Community 257 |  |
+| 258 | Community 258 | Handles arming and disarming of motor systems, ensuring pre-arm checks and state verification are performed. |
+| 259 | Community 259 |  |
+| 260 | Community 260 |  |
+| 261 | Community 261 |  |
+| 262 | Community 262 |  |
+| 263 | Community 263 |  |
+| 264 | Community 264 |  |
+| 265 | Community 265 |  |
+| 266 | Community 266 |  |
+| 267 | Community 267 |  |
+| 268 | Community 268 |  |
+| 269 | Community 269 | Records and manages the Flight Marshal’s official safety approval before an aircraft takes off. |
+| 270 | Community 270 |  |
+| 271 | Community 271 |  |
+| 272 | Community 272 |  |
+| 273 | Community 273 |  |
+| 274 | Community 274 |  |
+| 275 | Community 275 |  |
+| 276 | Community 276 | Unable to determine domain due to missing code entities. |
+| 277 | Community 277 | Unable to determine domain due to missing code entities. |
+| 278 | Community 278 | Unable to determine domain due to missing code entities. |
+| 279 | Community 279 | Unable to determine domain due to missing code entities. |

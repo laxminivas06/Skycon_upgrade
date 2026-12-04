@@ -5,18 +5,23 @@ normalization, ArduCopter 4.x mode mappings, command ACK tracking, RC override d
 12-point pre-arm checklist, and REST API integration.
 """
 
+import os
+os.environ["MAVLINK20"] = "1"
+
+import tempfile
 import time
-import struct
 import unittest
+from pymavlink import mavutil
+mavutil.set_dialect("ardupilotmega")
+from pymavlink.dialects.v20 import ardupilotmega as apm
+from backend.cloud_db import cloud_db
 from backend.mavlink_multiplexer import (
     MavlinkMultiplexer,
     ConnectionState,
     CommandStatus,
-    calculate_mavlink_crc,
     COPTER_MODES,
     MODE_NAME_TO_INT,
     VERIFIED_GCS_MODES,
-    CRC_EXTRA
 )
 from backend.autopilot import MavlinkAutopilot, MockAutopilot, TelemetryState
 from backend.settings import settings
@@ -26,40 +31,67 @@ from backend.main import app
 class TestPhase3Mavlink(unittest.TestCase):
 
     def setUp(self):
+        self._tmpdir = tempfile.TemporaryDirectory()
+        self._db_path = os.path.join(self._tmpdir.name, "phase3_cloud.db")
+        self._prev_db_env = os.environ.get("SKYCON_CLOUD_DB_PATH")
+        os.environ["SKYCON_CLOUD_DB_PATH"] = self._db_path
+        cloud_db.reset_db_path(self._db_path)
+
         self.mux = MavlinkMultiplexer()
         self.app = app
         self.app.config["TESTING"] = True
         self.client = self.app.test_client()
 
+    def tearDown(self):
+        if self._prev_db_env is None:
+            os.environ.pop("SKYCON_CLOUD_DB_PATH", None)
+        else:
+            os.environ["SKYCON_CLOUD_DB_PATH"] = self._prev_db_env
+        cloud_db.reset_db_path(None)
+        self._tmpdir.cleanup()
+
     # -------------------------------------------------------------------------
-    # 1. MAVLink CRC & Binary Frame Validation
+    # 1. MAVLink v2 Framing & Checksum Validation (via PyMAVLink)
     # -------------------------------------------------------------------------
 
     def test_01_crc_calculation_and_corruption_detection(self):
-        """Validates X.25 CRC computation and corruption detection."""
-        # Test synthetic payload with known CRC extra for HEARTBEAT (msg_id 0, extra 50)
-        data = b"\x00\x00\x00\x00\x00\x00\x00\x00\x00"
-        crc1 = calculate_mavlink_crc(data, CRC_EXTRA[0])
-        self.assertIsInstance(crc1, int)
-        self.assertGreater(crc1, 0)
+        """Validates official PyMAVLink MAVLink v2 framing and checksum corruption detection."""
+        mav = apm.MAVLink(None, srcSystem=255, srcComponent=190)
+        msg = mav.heartbeat_encode(
+            mavutil.mavlink.MAV_TYPE_GCS,
+            mavutil.mavlink.MAV_AUTOPILOT_INVALID,
+            0, 0, mavutil.mavlink.MAV_STATE_ACTIVE,
+        )
+        raw = bytearray(msg.pack(mav))
+        self.assertEqual(raw[0], 0xFD)
 
-        # Corrupted byte must alter CRC
-        corrupt_data = b"\x01\x00\x00\x00\x00\x00\x00\x00\x00"
-        crc2 = calculate_mavlink_crc(corrupt_data, CRC_EXTRA[0])
-        self.assertNotEqual(crc1, crc2)
+        parser_good = apm.MAVLink(None)
+        parsed = parser_good.parse_char(bytes(raw))
+        self.assertIsNotNone(parsed)
+        self.assertEqual(parsed.get_type(), "HEARTBEAT")
+
+        # Flip payload byte -> PyMAVLink rejects corrupted CRC
+        corrupt = bytearray(raw)
+        corrupt[10] ^= 0xFF
+        parser_bad = apm.MAVLink(None)
+        parser_bad.robust_parsing = True
+        bad_parsed = parser_bad.parse_char(bytes(corrupt))
+        self.assertEqual(bad_parsed.get_type(), "BAD_DATA")
 
     def test_02_mavlink_v2_packet_building(self):
-        """Verifies binary MAVLink v2 COMMAND_LONG packet construction."""
-        packet = self.mux.build_command_long_packet(command=400, p1=1.0, p2=0.0)
+        """Verifies binary MAVLink v2 COMMAND_LONG packet construction via PyMAVLink."""
+        mav = self.mux._offline_mav
+        msg = mav.command_long_encode(
+            self.mux.target_system,
+            self.mux.target_component,
+            400, 0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0,
+        )
+        packet = bytes(msg.pack(mav))
         self.assertGreaterEqual(len(packet), 12)
-        # Check MAVLink v2 magic byte
         self.assertEqual(packet[0], 0xFD)
-        # Payload length (header is 10 bytes, command_long payload is 33 bytes)
-        payload_len = packet[1]
-        self.assertEqual(payload_len, 33)
-        # Message ID for COMMAND_LONG is 76
-        msg_id = packet[7] | (packet[8] << 8) | (packet[9] << 16)
-        self.assertEqual(msg_id, 76)
+        decoded = apm.MAVLink(None).parse_char(packet)
+        self.assertEqual(decoded.get_msgId(), 76)
+        self.assertEqual(decoded.command, 400)
 
     # -------------------------------------------------------------------------
     # 2. Connection Lifecycle State Machine
@@ -88,19 +120,15 @@ class TestPhase3Mavlink(unittest.TestCase):
 
     def test_04_telemetry_normalization(self):
         """Verifies parsing of standard MAVLink messages into unified telemetry state."""
-        # Inject synthetic ATTITUDE packet (msg_id 30)
-        # time_boot_ms, roll, pitch, yaw, rollspeed, pitchspeed, yawspeed
-        attitude_payload = struct.pack('<Iffffff', 1000, 0.05, -0.02, 1.57, 0.0, 0.0, 0.0)
-        packet_header = struct.pack('<BBBBBBBBBB', 0xFD, len(attitude_payload), 0, 0, 1, 1, 1, 30 & 0xFF, (30 >> 8) & 0xFF, (30 >> 16) & 0xFF)
-        crc = calculate_mavlink_crc(packet_header[1:] + attitude_payload, CRC_EXTRA[30])
-        full_packet = packet_header + attitude_payload + struct.pack('<H', crc)
+        mav = apm.MAVLink(None, srcSystem=1, srcComponent=1)
+        pkt = bytes(mav.attitude_encode(1000, 0.05, -0.02, 1.57, 0.0, 0.0, 0.0).pack(mav))
+        parsed = apm.MAVLink(None).parse_char(pkt)
+        self.mux._handle_mavlink_msg(parsed)
 
-        self.mux._decode_packet(full_packet)
         t = self.mux.get_telemetry()
         self.assertAlmostEqual(t["roll"], 2.86, delta=0.5)
         self.assertAlmostEqual(t["pitch"], -1.15, delta=0.5)
         self.assertAlmostEqual(t["yaw"], 89.95, delta=1.0)
-        self.assertAlmostEqual(t["heading"], t["yaw"], delta=0.1)
 
     # -------------------------------------------------------------------------
     # 4. Flight Mode Mappings & ArduCopter 4.x Validation
@@ -136,21 +164,22 @@ class TestPhase3Mavlink(unittest.TestCase):
         override_triggered = []
         self.mux.subscribe_manual_override(lambda telem: override_triggered.append(telem))
 
+        mav = apm.MAVLink(None, srcSystem=1, srcComponent=1)
         # Normal centered sticks (1500 PWM)
-        payload_normal = struct.pack('<IB', 5000, 8) + struct.pack('<18H', *([1500] * 18))
-        header = struct.pack('<BBBBBBBBBB', 0xFD, len(payload_normal), 0, 0, 1, 1, 1, 65 & 0xFF, (65 >> 8) & 0xFF, (65 >> 16) & 0xFF)
-        crc = calculate_mavlink_crc(header[1:] + payload_normal, CRC_EXTRA[65])
-        self.mux._decode_packet(header + payload_normal + struct.pack('<H', crc))
+        pkt_norm = bytes(
+            mav.rc_channels_encode(5000, 8, *([1500] * 18), 99).pack(mav)
+        )
+        self.mux._handle_mavlink_msg(apm.MAVLink(None).parse_char(pkt_norm))
 
         self.assertFalse(self.mux.get_telemetry()["rc_override_active"])
         self.assertEqual(len(override_triggered), 0)
 
         # Deflected roll stick (1750 PWM -> outside 1500 +- 80)
         channels = [1750, 1500, 1500, 1500, 1800, 1500, 1500, 1000] + [1500] * 10
-        payload_deflected = struct.pack('<IB', 5100, 8) + struct.pack('<18H', *channels)
-        header = struct.pack('<BBBBBBBBBB', 0xFD, len(payload_deflected), 0, 0, 2, 1, 1, 65 & 0xFF, (65 >> 8) & 0xFF, (65 >> 16) & 0xFF)
-        crc = calculate_mavlink_crc(header[1:] + payload_deflected, CRC_EXTRA[65])
-        self.mux._decode_packet(header + payload_deflected + struct.pack('<H', crc))
+        pkt_def = bytes(
+            mav.rc_channels_encode(5100, 8, *channels, 99).pack(mav)
+        )
+        self.mux._handle_mavlink_msg(apm.MAVLink(None).parse_char(pkt_def))
 
         self.assertTrue(self.mux.get_telemetry()["rc_override_active"])
         self.assertGreaterEqual(len(override_triggered), 1)

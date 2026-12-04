@@ -1,57 +1,37 @@
 # Community 42
 
-> 15 nodes · cohesion 0.23
+> 16 nodes · cohesion 0.12
 
 ## Key Concepts
 
-- [SpiralSearchPlanner](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L63) (8 connections)
-- [spiral_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L1) (6 connections)
-- [._finalize_plan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L233) (6 connections)
-- [meters_to_lat_lon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L104) (4 connections)
-- [.calculate_camera_footprint()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L82) (4 connections)
-- [.generate_circular_spiral()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L122) (4 connections)
-- [.generate_rectangular_spiral()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L170) (4 connections)
-- [._create_circle_boundary()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L325) (3 connections)
-- [haversine()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L95) (2 connections)
-- [SpiralPlanResult](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L44) (2 connections)
-- [lat_lon_to_meters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L112) (1 connections)
-- [Mathematical trajectory planner generating adaptive, geometry-aware spiral route](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L64) (1 connections)
-- [Calculates ground footprint (width, height) and effective lane spacing in meters](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L83) (1 connections)
-- [SearchWaypoint](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L31) (1 connections)
-- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L67) (1 connections)
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class SearchWaypoint {
-        +spiral_planner.py()
-    }
-    class SpiralPlanResult {
-        +spiral_planner.py()
-    }
-    class SpiralSearchPlanner {
-        +spiral_planner.py()
-        +.__init__()
-        +.calculate_camera_footprint()
-        +.generate_circular_spiral()
-        +.generate_rectangular_spiral()
-        +._finalize_plan()
-        +._create_circle_boundary()
-    }
-```
+- [SKYCON — RASPBERRY PI 4 DEPLOYMENT GUIDE](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L1) (15 connections)
+- [1. HARDWARE SPECIFICATIONS & REQUIREMENTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L7) (1 connections)
+- [2.1 Recommended OS Image](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L23) (1 connections)
+- [2.2 System Packages Installation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L27) (1 connections)
+- [2. OPERATING SYSTEM & BASE ENVIRONMENT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L21) (1 connections)
+- [3.1 Edit /boot/firmware/config.txt (or /boot/config.txt)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L52) (1 connections)
+- [3.2 Disable Linux Serial Console](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L60) (1 connections)
+- [3.3 Set Dialout Permissions](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L70) (1 connections)
+- [3. SERIAL PORT & UART CONFIGURATION (PIXHAWK TELEM2)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L48) (1 connections)
+- [4. AUTOMATED INSTALLATION VIA SCRIPT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L77) (1 connections)
+- [5. SYSTEMD SERVICE MANAGEMENT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L101) (1 connections)
+- [6. POST-INSTALLATION VERIFICATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L121) (1 connections)
+- [Production Setup for Companion Computer (Raspberry Pi 4 Mode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L3) (1 connections)
+- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L2) (1 connections)
+- [What configure.sh Performs:](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L93) (1 connections)
+- [What install.sh Performs:](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L88) (1 connections)
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 41]] (30 shared connections)
 
 ## Source Files
 
-- [backend\spiral_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py)
+- [docs\deployment\RASPBERRY_PI_DEPLOYMENT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md)
 
 ## Audit Trail
 
-- EXTRACTED: 48 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

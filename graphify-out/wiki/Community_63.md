@@ -1,29 +1,44 @@
 # Community 63
 
-> 7 nodes · cohesion 0.29
+> 9 nodes · cohesion 0.22
 
 ## Key Concepts
 
-- [SKYCON — STARTUP, SHUTDOWN & EMERGENCY RECOVERY PROCEDURES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L1) (6 connections)
-- [1. COLD STARTUP SEQUENCE (ORDERED)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L7) (1 connections)
-- [2. CONTROLLED SHUTDOWN SEQUENCE (ORDERED)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L59) (1 connections)
-- [3. IN-FLIGHT EMERGENCY RECOVERY PROCEDURES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L81) (1 connections)
-- [Detailed Execution Steps:](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L30) (1 connections)
-- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L2) (1 connections)
-- [Standard Operating Procedures for Cold Boot, In-Flight Recov](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md#L3) (1 connections)
+- [TestCameraPipelineValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L23) (7 connections)
+- [.test_01_camera_state_reporting()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L29) (3 connections)
+- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L1) (2 connections)
+- [Validates iPhone Safari PWA camera capture, freshness buffering, and MJPEG endpo](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L24) (2 connections)
+- [Verify camera stream capture reports structured stats and state.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L30) (2 connections)
+- [Verify POST /api/camera/frame ingests JPEG bytes and updates frame timestamp.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L38) (2 connections)
+- [.test_02_frame_push_endpoint()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L37) (2 connections)
+- [test_camera_pipeline.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L1) (2 connections)
+- [.setUp()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py#L26) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class TestCameraPipelineValidation {
+        +test_camera_pipeline.py()
+        +.setUp()
+        +.test_01_camera_state_reporting()
+        +.test_02_frame_push_endpoint()
+        +.test_03_camera_freshness_latency_guard()
+    }
+```
 
 ## Relationships
 
-- [[Community 70]] (12 shared connections)
+- [[Flight Control & Georeferencing]] (4 shared connections)
 
 ## Source Files
 
-- [docs\deployment\STARTUP_AND_SHUTDOWN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/STARTUP_AND_SHUTDOWN.md)
+- [tests\validation\test_camera_pipeline.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_camera_pipeline.py)
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (74%)
+- INFERRED: 6 (26%)
 - AMBIGUOUS: 0 (0%)
 
 ---

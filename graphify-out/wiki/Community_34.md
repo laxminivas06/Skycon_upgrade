@@ -1,45 +1,43 @@
 # Community 34
 
-> 23 nodes · cohesion 0.09
+> 20 nodes · cohesion 0.09
 
 ## Key Concepts
 
-- [SKYCON System — REST API & Telemetry Reference](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L1) (22 connections)
-- [1. System & Health](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L9) (1 connections)
-- [2. Telemetry & Commands](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L43) (1 connections)
-- [3. Mission Management & 5-Minute Competition Timeline](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L89) (1 connections)
-- [4. Geofence & Boundary Enforcement](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L105) (1 connections)
-- [5. Vision & Target QR Detections](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L115) (1 connections)
-- [Base URL](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L3) (1 connections)
-- [DELETE /api/missions/active](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L100) (1 connections)
-- [GET /api/geofence](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L107) (1 connections)
-- [GET /api/missions](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L91) (1 connections)
-- [GET /api/missions/active](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L97) (1 connections)
-- [GET /api/recon/detections](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L117) (1 connections)
-- [GET /api/system/health](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L26) (1 connections)
-- [GET /api/telemetry](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L45) (1 connections)
-- [GET /health](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L11) (1 connections)
-- [POST /api/camera/frame](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L124) (1 connections)
-- [POST /api/command/arm](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L72) (1 connections)
-- [POST /api/command/emergencyrtl](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L84) (1 connections)
-- [POST /api/command/mode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L76) (1 connections)
-- [POST /api/command/takeoff](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L80) (1 connections)
-- [POST /api/geofence/sync](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L110) (1 connections)
-- [POST /api/missions](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L94) (1 connections)
-- [POST /api/recon/detections](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md#L120) (1 connections)
+- [mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L1) (11 connections)
+- [DiagnosticTranslator.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L1) (8 connections)
+- [handleExecuteForceArm()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L161) (2 connections)
+- [translateArduPilotStatus()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L106) (2 connections)
+- [decodePx4FlightMode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L135) (2 connections)
+- [encodePx4FlightMode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L150) (2 connections)
+- [activeRaw](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L157) (1 connections)
+- [ARDUPILOT_DIAGNOSTIC_RULES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L33) (1 connections)
+- [[feedback, setFeedback]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L154) (1 connections)
+- [[isArmingInFlight, setIsArmingInFlight]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L152) (1 connections)
+- [[showConfirmModal, setShowConfirmModal]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L153) (1 connections)
+- [translation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx#L158) (1 connections)
+- [ARDUPILOT_MODE_NUMBERS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L81) (1 connections)
+- [ARDUPILOT_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L51) (1 connections)
+- [AUTOPILOT_NAMES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L165) (1 connections)
+- [MAVLINK_CRC_EXTRAS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L207) (1 connections)
+- [PX4_AUTO_SUB_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L123) (1 connections)
+- [PX4_MAIN_MODES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L112) (1 connections)
+- [SEVERITY_NAMES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L196) (1 connections)
+- [VEHICLE_TYPE_NAMES](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L171) (1 connections)
 
 ## Relationships
 
-- [[Community 33]] (44 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\api\API_REFERENCE.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/api/API_REFERENCE.md)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts)
+- [frontend\src\components\common\DiagnosticTranslator.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/DiagnosticTranslator.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 39 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

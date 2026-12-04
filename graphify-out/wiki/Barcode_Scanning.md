@@ -1,77 +1,48 @@
 # Barcode Scanning
 
-> 46 nodes · cohesion 0.06
+> 36 nodes · cohesion 0.06
 
 ## Key Concepts
 
-- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts#L20) (24 connections)
-- [QrVisionTelemetryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L1) (21 connections)
-- [IntelligenceRepository](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L27) (8 connections)
-- [MissionRepository](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L25) (8 connections)
-- [playDualToneChime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L82) (6 connections)
-- [.log_mission_event()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L394) (5 connections)
-- [.load_active_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L132) (4 connections)
-- [registerDetection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L115) (4 connections)
-- [._init_sqlite()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L43) (3 connections)
-- [._init_sqlite()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L41) (3 connections)
-- [.save_mission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L73) (3 connections)
-- [intelligence_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L1) (2 connections)
-- [mission_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L1) (2 connections)
-- [.get_all_targets()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L198) (2 connections)
-- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L32) (2 connections)
-- [.log_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L178) (2 connections)
-- [.save_spatial_cells_batch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L150) (2 connections)
-- [.save_target()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L105) (2 connections)
-- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L29) (2 connections)
-- [.log_stage_event()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L121) (2 connections)
-- [._save_atomic_json()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py#L163) (2 connections)
-- [handleCopy()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L213) (2 connections)
-- [handleCustomQrAlert()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L143) (2 connections)
-- [handleReset()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx#L223) (2 connections)
-- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py#L1) (1 connections)
-- *... and 21 more nodes in this community*
-
-## Class Diagram
-
-```mermaid
-classDiagram
-    class IntelligenceRepository {
-        +intelligence_repository.py()
-        +.__init__()
-        +._init_sqlite()
-        +.save_target()
-        +.save_spatial_cells_batch()
-        +.log_packet()
-        +.get_all_targets()
-    }
-    class MissionRepository {
-        +mission_repository.py()
-        +.__init__()
-        +._init_sqlite()
-        +.save_mission()
-        +.log_stage_event()
-        +.load_active_mission()
-        +._save_atomic_json()
-    }
-```
+- [PreflightValidationModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L1) (35 connections)
+- [handleLaunch()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L336) (2 connections)
+- [allCriticalPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L334) (1 connections)
+- [backendCvPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L154) (1 connections)
+- [batteryPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L142) (1 connections)
+- [boundaryPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L137) (1 connections)
+- [[bypassPrearm, setBypassPrearm]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L59) (1 connections)
+- [cameraPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L147) (1 connections)
+- [checks](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L195) (1 connections)
+- [companionCommPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L161) (1 connections)
+- [[connState, setConnState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L57) (1 connections)
+- [criticalFailed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L333) (1 connections)
+- [currentMission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L69) (1 connections)
+- [fcSafetyPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L187) (1 connections)
+- [gpsPassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L97) (1 connections)
+- [hasCoordinates](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L92) (1 connections)
+- [hasValidGpsForFence](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L173) (1 connections)
+- [hdop](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L96) (1 connections)
+- [home](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L70) (1 connections)
+- [homePassed](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L106) (1 connections)
+- [isBatteryCritical](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L143) (1 connections)
+- [isBatteryUnmonitored](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L140) (1 connections)
+- [isGenuineLowBattery](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L141) (1 connections)
+- [isInsideBoundary](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L114) (1 connections)
+- [[isLaunching, setIsLaunching]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx#L58) (1 connections)
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [[Community 23]] (5 shared connections)
-- [[Community 6]] (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [backend\intelligence_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/intelligence_repository.py)
-- [backend\mission_repository.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_repository.py)
-- [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
-- [frontend\src\features\dashboard\QrVisionTelemetryCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/QrVisionTelemetryCard.tsx)
-- [frontend\src\services\transports\WebUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebUsbTransport.ts)
+- [frontend\src\features\dashboard\PreflightValidationModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/PreflightValidationModal.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 97 (71%)
-- INFERRED: 40 (29%)
+- EXTRACTED: 70 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,15 +1,17 @@
 # Community 67
 
-> 6 nodes · cohesion 0.33
+> 8 nodes · cohesion 0.25
 
 ## Key Concepts
 
-- [CircleTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L1) (5 connections)
-- [[config, setConfig]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L22) (1 connections)
-- [isExecuting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L37) (1 connections)
-- [[isModalOpen, setIsModalOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L20) (1 connections)
-- [[testState, setTestState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L21) (1 connections)
-- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L31) (1 connections)
+- [AIChatPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L1) (7 connections)
+- [send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L22) (2 connections)
+- [API_BASE](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L5) (1 connections)
+- [bottomRef](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L16) (1 connections)
+- [[error, setError]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L15) (1 connections)
+- [[input, setInput]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L13) (1 connections)
+- [[loading, setLoading]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L14) (1 connections)
+- [[messages, setMessages]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx#L10) (1 connections)
 
 ## Relationships
 
@@ -17,12 +19,12 @@
 
 ## Source Files
 
-- [frontend\src\components\Mission\CircleTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx)
+- [frontend\src\features\dashboard\AIChatPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/AIChatPanel.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 10 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 14 (93%)
+- INFERRED: 1 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

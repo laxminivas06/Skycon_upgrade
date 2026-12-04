@@ -1,37 +1,55 @@
 # Community 44
 
-> 15 nodes · cohesion 0.13
+> 15 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- [SKYCON — PHASE 7 FLIGHT READINESS ASSESSMENT REPORT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L1) (14 connections)
-- [1. EXECUTIVE ASSESSMENT & FINAL FLIGHT DETERMINATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L7) (1 connections)
-- [2. MULTI-TIER SAFETY GATE AUDIT RESULTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L37) (1 connections)
-- [3.1 Flight Controller Interface & MAVLink Multiplexer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L51) (1 connections)
-- [3.2 Autonomous Mission Planning & Route Validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L57) (1 connections)
-- [3.3 Computer Vision, iPhone Camera Pipeline & QR Detection](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L63) (1 connections)
-- [3.4 Georeferencing & Real-Time Mission Heatmap](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L71) (1 connections)
-- [3.5 RC Safety Link & Pilot Override Mechanism](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L76) (1 connections)
-- [3.6 Cloud Synchronization & Local-First Resiliency](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L82) (1 connections)
-- [3. SUBSYSTEM-BY-SUBSYSTEM READINESS AUDIT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L49) (1 connections)
-- [4. CONDITIONS & MANDATORY PREREQUISITES BEFORE OUTDOOR FLIGH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L89) (1 connections)
-- [5. FORMAL AUTHORIZATION SUMMARY](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L110) (1 connections)
-- [FINAL DETERMINATION: CONDITIONAL GO (FLIGHT READY WITH BENCH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L18) (1 connections)
-- [Formal Multi-Tier Safety Audit, Gate Evaluation & Flight Aut](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L3) (1 connections)
-- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md#L2) (1 connections)
+- [VisionHeatmapService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L49) (14 connections)
+- [.refreshData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L125) (5 connections)
+- [.handleHeatmapUpdate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L147) (4 connections)
+- [.handleObjectsUpdate()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L166) (4 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L58) (3 connections)
+- [.startPolling()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L113) (3 connections)
+- [.initSocketListener()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L63) (2 connections)
+- [.notifyHeatmap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L220) (2 connections)
+- [.notifyObjects()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L226) (2 connections)
+- [visionHeatmapService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L1) (1 connections)
+- [.getLatestHeatmap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L196) (1 connections)
+- [.getObjectQueue()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L204) (1 connections)
+- [.getObjects()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L200) (1 connections)
+- [.subscribeHeatmap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L208) (1 connections)
+- [.subscribeObjects()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts#L214) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class VisionHeatmapService {
+        +visionHeatmapService.ts()
+        +.constructor()
+        +.initSocketListener()
+        +.startPolling()
+        +.refreshData()
+        +.handleHeatmapUpdate()
+        +.handleObjectsUpdate()
+        +.getLatestHeatmap()
+        +.getObjects()
+        +.getObjectQueue()
+    }
+```
 
 ## Relationships
 
-- [[Community 45]] (28 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\reports\PHASE_7_FLIGHT_READINESS_ASSESSMENT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_7_FLIGHT_READINESS_ASSESSMENT.md)
+- [frontend\src\services\visionHeatmapService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/visionHeatmapService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 28 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 42 (93%)
+- INFERRED: 3 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

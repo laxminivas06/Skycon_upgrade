@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [mission.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/mission.ts#L1) (0 connections)
+- [Orders 4 points into clockwise [top-left, top-right, bottom-right, bottom-left].](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L445) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\types\mission.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/mission.ts)
+- [backend\qr_detector.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py)
 
 ## Audit Trail
 

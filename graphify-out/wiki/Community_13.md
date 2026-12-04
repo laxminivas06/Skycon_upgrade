@@ -1,96 +1,95 @@
 # Community 13
 
-> 128 nodes · cohesion 0.02
+> 105 nodes · cohesion 0.03
 
 ## Key Concepts
 
-- [DroneCameraStreamService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L63) (35 connections)
-- [TargetDetectionEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L163) (30 connections)
-- [UnifiedCameraIntelligenceModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/UnifiedCameraIntelligenceModal.tsx#L1) (23 connections)
-- [LiveVideoFeed.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/LiveVideoFeed.tsx#L1) (14 connections)
-- [.processFrame()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L1054) (13 connections)
-- [DronePortStreamingService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L26) (12 connections)
-- [.handleIncomingPayload()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L494) (9 connections)
-- [.sendPayload()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L235) (8 connections)
-- [.startPublishing()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L261) (8 connections)
-- [.startStreaming()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L96) (8 connections)
-- [.startSubscribing()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L462) (7 connections)
-- [.stopStreaming()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L119) (7 connections)
-- [.captureAreaSnapshot()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L641) (7 connections)
-- [toggleBroadcast()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L216) (6 connections)
-- [.initWebSocket()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L160) (5 connections)
-- [.reconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L758) (5 connections)
-- [.stopPublishing()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L302) (5 connections)
-- [.updateStatus()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L671) (5 connections)
-- [droneCameraStreamService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L1) (5 connections)
-- [getZxingBarcodeReader()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L143) (5 connections)
-- [.notifyCapturedImages()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L243) (5 connections)
-- [.scanCapturedImagesForQR()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts#L735) (5 connections)
-- [.captureAndSendSingleFrame()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L434) (4 connections)
-- [.checkSubscriberLiveness()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L637) (4 connections)
-- [.getMetrics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L725) (4 connections)
-- *... and 103 more nodes in this community*
+- [PixhawkConnectionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx#L1) (37 connections)
+- [TransportManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L11) (23 connections)
+- [UsbHostService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L7) (20 connections)
+- [AndroidUsbTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L41) (16 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L56) (8 connections)
+- [.connectHardware()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts#L1268) (7 connections)
+- [.disconnectAll()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L117) (7 connections)
+- [PixhawkMonitor.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkMonitor.tsx#L1) (6 connections)
+- [.bindActiveTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L73) (6 connections)
+- [.connectPi()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L185) (5 connections)
+- [.autoConnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts#L103) (5 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L142) (4 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L235) (4 connections)
+- [.setTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L98) (4 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L185) (3 connections)
+- [.initPluginListeners()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L60) (3 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L197) (3 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L201) (3 connections)
+- [.requestUsbPermission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L123) (3 connections)
+- [.scanDevices()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts#L112) (3 connections)
+- [handleScan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx#L129) (3 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L23) (3 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L113) (3 connections)
+- [.getConnectedTransport()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L127) (3 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts#L139) (3 connections)
+- *... and 80 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class DroneCameraStreamService {
-        +droneCameraStreamService.ts()
+    class AndroidUsbTransport {
+        +AndroidUsbTransport.ts()
         +.constructor()
-        +.initBroadcastChannel()
-        +.getRelayWebSocketUrl()
-        +.initWebSocket()
-        +.scheduleWsReconnect()
-        +.setAirGapped()
-        +.getAirGapped()
-        +.sendPayload()
-        +.startPublishing()
+        +.isAvailable()
+        +.initPluginListeners()
+        +.scanDevices()
+        +.requestUsbPermission()
+        +.connect()
+        +.disconnect()
+        +.isConnected()
+        +.isReady()
     }
-    class DronePortStreamingService {
-        +dronePortStreamingService.ts()
+    class TransportManager {
+        +TransportManager.ts()
         +.constructor()
-        +.initStatusListener()
-        +.getStreamState()
-        +.isStreaming()
-        +.isUserRequested()
-        +.startStreaming()
-        +.stopStreaming()
-        +.toggleStreaming()
-        +.subscribe()
+        +.getPiTransport()
+        +.bindActiveTransport()
+        +.getActiveTransport()
+        +.getAvailableTransports()
+        +.getAllTransports()
+        +.setTransport()
+        +.connect()
+        +.disconnect()
     }
-    class TargetDetectionEngine {
-        +targetDetectionEngine.ts()
-        +.setMode()
-        +.getMode()
-        +.setDeduplicationWindowMs()
-        +.getDeduplicationWindowMs()
-        +.setBlurThreshold()
-        +.getBlurThreshold()
-        +.subscribeVerifiedTarget()
-        +.subscribeCandidate()
-        +.getCapturedImages()
+    class UsbHostService {
+        +usbHostService.ts()
+        +.constructor()
+        +.mapPhase()
+        +.mapDriverType()
+        +.subscribeData()
+        +.subscribeState()
+        +.connect()
+        +.autoConnect()
+        +.connectPi()
+        +.connectEsp32()
     }
 ```
 
 ## Relationships
 
-- [[Community 2]] (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [frontend\src\components\Drone\UnifiedDroneCoreView.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx)
-- [frontend\src\components\GroundStation\LiveVideoFeed.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/LiveVideoFeed.tsx)
-- [frontend\src\components\Mission\UnifiedCameraIntelligenceModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/UnifiedCameraIntelligenceModal.tsx)
-- [frontend\src\services\droneCameraStreamService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts)
-- [frontend\src\services\dronePortStreamingService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts)
-- [frontend\src\services\phoneDroneMissionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/phoneDroneMissionService.ts)
-- [frontend\src\services\targetDetectionEngine.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/targetDetectionEngine.ts)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\mavlinkService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/mavlinkService.ts)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\transports\TransportManager.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/TransportManager.ts)
+- [frontend\src\components\Drone\PixhawkConnectionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkConnectionCard.tsx)
+- [frontend\src\components\Drone\PixhawkMonitor.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/PixhawkMonitor.tsx)
+- [frontend\src\services\transports\AndroidUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/AndroidUsbTransport.ts)
+- [frontend\src\services\usbHostService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/usbHostService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 366 (88%)
-- INFERRED: 52 (12%)
+- EXTRACTED: 272 (92%)
+- INFERRED: 24 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

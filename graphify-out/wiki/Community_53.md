@@ -1,35 +1,52 @@
 # Community 53
 
-> 12 nodes · cohesion 0.17
+> 12 nodes · cohesion 0.20
 
 ## Key Concepts
 
-- [SKYCON Phase 4 Test Plan](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L1) (12 connections)
-- [1. Test Strategy Overview](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L10) (1 connections)
-- [2. Test Suite Categories](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L29) (1 connections)
-- [3. Test Execution Target](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L97) (1 connections)
-- [A. Camera Pipeline & Freshest-Frame Ingestion Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L31) (1 connections)
-- [B. QR Detection & Strict Two-Digit Validation Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L40) (1 connections)
-- [C. Camera-to-Pixhawk Time Synchronization Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L54) (1 connections)
-- [D. Camera Calibration & 3D Georeferencing Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L61) (1 connections)
-- [E. Three-Layer Mapping & Heatmap Engine Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L71) (1 connections)
-- [F. Mission FSM & Safety Interlock Tests](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L85) (1 connections)
-- [G. Full Regression Suite](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L92) (1 connections)
-- [Testing Honesty Tiers](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md#L14) (1 connections)
+- [IosUsbTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L4) (11 connections)
+- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L55) (3 connections)
+- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L16) (2 connections)
+- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L26) (2 connections)
+- [IosUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L1) (1 connections)
+- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L59) (1 connections)
+- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L12) (1 connections)
+- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L33) (1 connections)
+- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L37) (1 connections)
+- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L41) (1 connections)
+- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L45) (1 connections)
+- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts#L50) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class IosUsbTransport {
+        +IosUsbTransport.ts()
+        +.isAvailable()
+        +.connect()
+        +.disconnect()
+        +.isConnected()
+        +.isReady()
+        +.send()
+        +.subscribeData()
+        +.subscribeState()
+        +.notifyState()
+    }
+```
 
 ## Relationships
 
-- [[Community 55]] (22 shared connections)
-- [[Community 3]] (1 shared connections)
+- No strong cross-community connections detected
 
 ## Source Files
 
-- [docs\reports\PHASE_4_TEST_PLAN.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/reports/PHASE_4_TEST_PLAN.md)
+- [frontend\src\services\transports\IosUsbTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/IosUsbTransport.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 22 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 26 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,16 +1,19 @@
 # Community 62
 
-> 7 nodes · cohesion 0.29
+> 10 nodes · cohesion 0.31
 
 ## Key Concepts
 
-- [Header.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L1) (5 connections)
-- [.setMuted()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/audioService.ts#L19) (2 connections)
-- [toggleMute()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L57) (2 connections)
-- [getRoleBadgeColor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L78) (1 connections)
-- [getRoleLabel()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L63) (1 connections)
-- [[muted, setMuted]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L54) (1 connections)
-- [[showTeamInfo, setShowTeamInfo]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx#L55) (1 connections)
+- [spiralPlanner.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L1) (9 connections)
+- [planArchimedeanSpiral()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L187) (7 connections)
+- [uploadArchimedeanSpiralMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L478) (3 connections)
+- [calculateFootprintHeight()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L132) (2 connections)
+- [calculateFootprintWidth()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L123) (2 connections)
+- [calculateSpiralPitchConstant()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L141) (2 connections)
+- [localOffsetToWgs84()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L149) (2 connections)
+- [encodeMissionItemIntPayload()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L448) (1 connections)
+- [WGS84_A](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L117) (1 connections)
+- [wgs84ToLocalOffset()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts#L168) (1 connections)
 
 ## Relationships
 
@@ -18,13 +21,12 @@
 
 ## Source Files
 
-- [frontend\src\components\common\Header.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/Header.tsx)
-- [frontend\src\services\audioService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/audioService.ts)
+- [frontend\src\services\spiralPlanner.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/spiralPlanner.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 11 (85%)
-- INFERRED: 2 (15%)
+- EXTRACTED: 28 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

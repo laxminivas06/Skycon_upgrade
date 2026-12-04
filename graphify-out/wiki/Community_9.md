@@ -1,67 +1,83 @@
 # Community 9
 
-> 159 nodes · cohesion 0.01
+> 114 nodes · cohesion 0.02
 
 ## Key Concepts
 
-- [Graph Report - .  (2026-10-26)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L1) (145 connections)
-- [AckProtocolCard()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Runner/AckProtocolCard.tsx#L12) (2 connections)
-- [BatteryMonitorCard](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/BatteryMonitorCard.tsx#L13) (2 connections)
-- [FlightLogsDeck](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightLogsDeck.tsx#L40) (2 connections)
-- [main.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/main.tsx#L1) (2 connections)
-- [IconButton()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/IconButton.tsx#L11) (2 connections)
-- [MissionSafetyCard](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionSafetyCard.tsx#L10) (2 connections)
-- [isWaitingForAck](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/QRResultCard.tsx#L34) (2 connections)
-- [ReconDetectionPanel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/ReconDetectionPanel.tsx#L34) (2 connections)
-- [Segmented()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/Segmented.tsx#L17) (2 connections)
-- [SerialDiagnosticsModal](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/SerialDiagnosticsModal.tsx#L45) (2 connections)
-- [StatTile()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/StatTile.tsx#L11) (2 connections)
-- [StatusBadge()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/StatusBadge.tsx#L27) (2 connections)
-- [TacticalCommandRail()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TacticalCommandRail.tsx#L21) (2 connections)
-- [TacticalMap()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TacticalMap.tsx#L13) (2 connections)
-- [TacticalSideStack](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TacticalSideStack.tsx#L9) (2 connections)
-- [TelemetryHUD](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/TelemetryHUD.tsx#L21) (2 connections)
-- [Toggle()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/ui/Toggle.tsx#L11) (2 connections)
-- [VisionStatusCard()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VisionStatusCard.tsx#L13) (2 connections)
-- [Communities](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L142) (1 connections)
-- [Community 0 - "Autonomous Mission Controls"](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L144) (1 connections)
-- [Community 10 - "Autonomous Edge Core Servoin"](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L194) (1 connections)
-- [Community 11 - "Target Box Geometric Detecti"](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L199) (1 connections)
-- [Community 12 - "ESP32-S3 Wireless Telemetry"](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L204) (1 connections)
-- [Community 13 - "HUD Telemetry Deck & Failsaf"](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L209) (1 connections)
-- *... and 134 more nodes in this community*
+- [UnifiedDroneCoreView.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L1) (47 connections)
+- [DroneCameraStreamService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L63) (35 connections)
+- [LiveVideoFeed.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/LiveVideoFeed.tsx#L1) (14 connections)
+- [DronePortStreamingService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L26) (12 connections)
+- [.handleIncomingPayload()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L494) (9 connections)
+- [.sendPayload()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L235) (8 connections)
+- [.startPublishing()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L261) (8 connections)
+- [.startStreaming()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L96) (8 connections)
+- [.startSubscribing()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L462) (7 connections)
+- [.stopStreaming()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L119) (7 connections)
+- [toggleBroadcast()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L216) (6 connections)
+- [.initWebSocket()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L160) (5 connections)
+- [.reconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L758) (5 connections)
+- [.stopPublishing()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L302) (5 connections)
+- [.updateStatus()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L671) (5 connections)
+- [droneCameraStreamService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L1) (5 connections)
+- [.captureAndSendSingleFrame()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L434) (4 connections)
+- [.checkSubscriberLiveness()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L637) (4 connections)
+- [.getMetrics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L725) (4 connections)
+- [.handleWebRTCSignal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L575) (4 connections)
+- [.notifyMetrics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L720) (4 connections)
+- [.initStatusListener()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L40) (4 connections)
+- [.setState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts#L144) (4 connections)
+- [startCamera()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx#L130) (4 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts#L105) (3 connections)
+- *... and 89 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class DroneCameraStreamService {
+        +droneCameraStreamService.ts()
+        +.constructor()
+        +.initBroadcastChannel()
+        +.getRelayWebSocketUrl()
+        +.initWebSocket()
+        +.scheduleWsReconnect()
+        +.setAirGapped()
+        +.getAirGapped()
+        +.sendPayload()
+        +.startPublishing()
+    }
+    class DronePortStreamingService {
+        +dronePortStreamingService.ts()
+        +.constructor()
+        +.initStatusListener()
+        +.getStreamState()
+        +.isStreaming()
+        +.isUserRequested()
+        +.startStreaming()
+        +.stopStreaming()
+        +.toggleStreaming()
+        +.subscribe()
+    }
+```
 
 ## Relationships
 
-- [[Community 10]] (250 shared connections)
+- [[Community 11]] (1 shared connections)
 
 ## Source Files
 
-- [docs\architecture\GRAPH_REPORT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md)
-- [frontend\index.html](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/index.html)
-- [frontend\postcss.config.js](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/postcss.config.js)
-- [frontend\src\components\Drone\QRResultCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/QRResultCard.tsx)
-- [frontend\src\components\Drone\SerialDiagnosticsModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/SerialDiagnosticsModal.tsx)
-- [frontend\src\components\GroundStation\MissionSafetyCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionSafetyCard.tsx)
-- [frontend\src\components\GroundStation\TacticalCommandRail.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TacticalCommandRail.tsx)
-- [frontend\src\components\GroundStation\TacticalMap.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TacticalMap.tsx)
-- [frontend\src\components\GroundStation\TacticalSideStack.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TacticalSideStack.tsx)
-- [frontend\src\components\GroundStation\VisionStatusCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/VisionStatusCard.tsx)
-- [frontend\src\components\Runner\AckProtocolCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Runner/AckProtocolCard.tsx)
-- [frontend\src\components\common\BatteryMonitorCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/BatteryMonitorCard.tsx)
-- [frontend\src\components\common\StatusBadge.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/StatusBadge.tsx)
-- [frontend\src\components\common\TelemetryHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/TelemetryHUD.tsx)
-- [frontend\src\features\dashboard\FlightLogsDeck.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/FlightLogsDeck.tsx)
-- [frontend\src\features\dashboard\ReconDetectionPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/ReconDetectionPanel.tsx)
-- [frontend\src\main.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/main.tsx)
-- [frontend\src\services\searchEngine\index.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/index.ts)
-- [frontend\src\services\searchEngine\types.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/searchEngine/types.ts)
-- [frontend\src\types\circleTest.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/types/circleTest.ts)
+- [frontend\src\components\Drone\UnifiedDroneCoreView.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Drone/UnifiedDroneCoreView.tsx)
+- [frontend\src\components\GroundStation\LiveVideoFeed.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/LiveVideoFeed.tsx)
+- [frontend\src\components\Mission\UnifiedCameraIntelligenceModal.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/UnifiedCameraIntelligenceModal.tsx)
+- [frontend\src\services\droneCameraStreamService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/droneCameraStreamService.ts)
+- [frontend\src\services\dronePortStreamingService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/dronePortStreamingService.ts)
+- [frontend\src\services\reconDetectionService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/reconDetectionService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 252 (79%)
-- INFERRED: 69 (21%)
+- EXTRACTED: 291 (87%)
+- INFERRED: 45 (13%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Returns MAVLink state including connection metadata and telemetry.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L388) (0 connections)
+- [Ingests the 2-digit solution from ground operative puzzle challenge,         co](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L643) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
 
 ## Audit Trail
 

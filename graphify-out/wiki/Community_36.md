@@ -26,7 +26,7 @@
 
 ## Relationships
 
-- [[Community 2]] (2 shared connections)
+- [[Community 3]] (2 shared connections)
 
 ## Source Files
 

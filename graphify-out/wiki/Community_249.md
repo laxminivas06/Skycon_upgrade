@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [SKYCON Master System — Python Dependencies](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/requirements.txt#L1) (0 connections)
+- [Encodes MAVLink v2 MISSION_ITEM_INT frame (msg_id 73).](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1073) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [requirements.txt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/requirements.txt)
+- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
 
 ## Audit Trail
 

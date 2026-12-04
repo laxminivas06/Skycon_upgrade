@@ -1,81 +1,144 @@
 # Flight Control Systems
 
-> 81 nodes · cohesion 0.04
+> 80 nodes · cohesion 0.06
 
 ## Key Concepts
 
-- [CustomRouteService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L37) (35 connections)
-- [MissionConfigurationCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionConfigurationCard.tsx#L1) (27 connections)
-- [.rebuildMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L262) (15 connections)
-- [.addEvent()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L49) (12 connections)
-- [TelemetryLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryLog.tsx#L1) (11 connections)
-- [EventLogService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L17) (10 connections)
-- [.startExecution()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L574) (9 connections)
-- [.notifyProgress()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L94) (7 connections)
-- [.getProgress()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L103) (5 connections)
-- [.clearRoute()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L207) (4 connections)
-- [.handleRouteCompleted()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L720) (4 connections)
-- [.handleTargetReached()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L688) (4 connections)
-- [.notifyMission()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L99) (4 connections)
-- [.stopExecution()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L731) (4 connections)
-- [.initDefaultLogs()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L85) (4 connections)
-- [.notify()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L80) (4 connections)
-- [.goToTarget()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L742) (3 connections)
-- [.interpolateLine()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L234) (3 connections)
-- [.reverseRoute()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L223) (3 connections)
-- [.setMissionAltitude()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L137) (3 connections)
-- [.setMissionSpeed()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L147) (3 connections)
-- [.setWaypointSpacing()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts#L127) (3 connections)
-- [.clearEvents()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L75) (3 connections)
-- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L30) (3 connections)
-- [.formatTime()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts#L41) (3 connections)
-- *... and 56 more nodes in this community*
+- [SkyconPacket](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L89) (30 connections)
+- [PacketPriority](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L48) (24 connections)
+- [AcknowledgementManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L46) (21 connections)
+- [PacketFlags](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L53) (19 connections)
+- [MessageType](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L32) (15 connections)
+- [packet_protocol.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py#L1) (13 connections)
+- [PacketManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L32) (12 connections)
+- [.process_inbound_buffer()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L156) (10 connections)
+- [SynchronizationService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/synchronization_service.py#L25) (10 connections)
+- [packetProtocol.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts#L1) (8 connections)
+- [SkyconPacket](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts#L83) (8 connections)
+- [PendingTransmission](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L24) (7 connections)
+- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L1) (6 connections)
+- [Retrieves the next packet to transmit:         1. Checks for ACK retry retransm](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L125) (6 connections)
+- [Parses inbound buffer.         Returns: (received_packet, optional_ack_packet_t](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L157) (6 connections)
+- [Manages dual-priority outbound queues, decimation of routine telemetry,     and](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L33) (6 connections)
+- [Constructs and enqueues a packet into the appropriate priority queue.         A](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L73) (6 connections)
+- [.register_outbound_packet()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L92) (5 connections)
+- [acknowledgement_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L1) (5 connections)
+- [.enqueue_outbound()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py#L66) (5 connections)
+- [.get_next_sequence_number()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L84) (4 connections)
+- [.get_packets_for_retry()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L148) (4 connections)
+- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L1) (4 connections)
+- [Processes peer ACK. Removes matching pending packet.         Returns True if a](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L106) (4 connections)
+- [Checks whether an incoming sequence number has already been processed.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py#L117) (4 connections)
+- *... and 55 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class CustomRouteService {
-        +customRouteService.ts()
-        +.constructor()
-        +.restorePersistedSettings()
-        +.subscribeProgress()
-        +.subscribeMission()
-        +.notifyProgress()
-        +.notifyMission()
-        +.getProgress()
-        +.setWaypointSpacing()
-        +.getWaypointSpacing()
+    class AcknowledgementManager {
+        +acknowledgement_manager.py()
+        +.__init__()
+        +.get_next_sequence_number()
+        +.register_outbound_packet()
+        +.process_incoming_ack()
+        +.is_duplicate()
+        +.is_stale()
+        +.get_packets_for_retry()
+        +.get_pending_count()
+        +.get_diagnostics()
     }
-    class EventLogService {
-        +eventLogService.ts()
-        +.constructor()
-        +.formatTime()
-        +.addEvent()
-        +.getEvents()
-        +.subscribeEvents()
-        +.clearEvents()
-        +.notify()
-        +.initDefaultLogs()
-        +.setupListeners()
+    class PendingTransmission {
+        +acknowledgement_manager.py()
+        +.__init__()
     }
+    class PacketManager {
+        +packet_manager.py()
+        +.__init__()
+        +.enqueue_outbound()
+        +.get_next_outbound_packet()
+        +.process_inbound_buffer()
+        +.get_diagnostics()
+    }
+    class MessageType {
+        +packet_protocol.py()
+    }
+    class PacketFlags {
+        +packet_protocol.py()
+    }
+    class PacketPriority {
+        +packet_protocol.py()
+    }
+    class SkyconPacket {
+        +packet_protocol.py()
+        +.__init__()
+        +.requires_ack()
+        +.is_ack()
+        +.is_high_priority()
+        +.pack()
+    }
+    class SkyconPacket {
+        +packetProtocol.ts()
+        +.constructor()
+        +.requiresAck()
+        +.isAck()
+        +.pack()
+        +.unpack()
+        +.createAck()
+    }
+    class SynchronizationService {
+        +synchronization_service.py()
+        +.__init__()
+        +.compute_state_manifest()
+        +.generate_resync_packets()
+        +.increment_target_version()
+        +.increment_heatmap_version()
+    }
+    AcknowledgementManager --> SkyconPacket
+    AcknowledgementManager --> PacketFlags
+    AcknowledgementManager --> PacketPriority
+    AcknowledgementManager --> PacketManager
+    PendingTransmission --> SkyconPacket
+    PendingTransmission --> PacketFlags
+    PendingTransmission --> PacketPriority
+    PacketManager --> AcknowledgementManager
+    PacketManager --> SkyconPacket
+    PacketManager --> MessageType
+    PacketManager --> PacketPriority
+    PacketManager --> PacketFlags
+    MessageType --> PacketManager
+    MessageType --> SynchronizationService
+    PacketFlags --> PendingTransmission
+    PacketFlags --> AcknowledgementManager
+    PacketFlags --> PacketManager
+    PacketPriority --> PendingTransmission
+    PacketPriority --> AcknowledgementManager
+    PacketPriority --> PacketManager
+    PacketPriority --> SynchronizationService
+    SkyconPacket --> PendingTransmission
+    SkyconPacket --> AcknowledgementManager
+    SkyconPacket --> PacketManager
+    SkyconPacket --> SynchronizationService
+    SynchronizationService --> MessageType
+    SynchronizationService --> PacketPriority
+    SynchronizationService --> SkyconPacket
 ```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 21]] (87 shared connections)
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\services\customRouteService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/customRouteService.ts)
-- [frontend\src\components\GroundStation\MissionConfigurationCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/MissionConfigurationCard.tsx)
-- [frontend\src\features\dashboard\TelemetryLog.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryLog.tsx)
-- [frontend\src\services\eventLogService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/eventLogService.ts)
+- [backend\acknowledgement_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/acknowledgement_manager.py)
+- [backend\packet_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_manager.py)
+- [backend\packet_protocol.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/packet_protocol.py)
+- [backend\synchronization_service.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/synchronization_service.py)
+- [frontend\src\services\packetProtocol.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/packetProtocol.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 216 (82%)
-- INFERRED: 46 (18%)
+- EXTRACTED: 177 (48%)
+- INFERRED: 190 (52%)
 - AMBIGUOUS: 0 (0%)
 
 ---

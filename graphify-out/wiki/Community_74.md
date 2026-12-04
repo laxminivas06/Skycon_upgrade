@@ -1,14 +1,15 @@
 # Community 74
 
-> 5 nodes · cohesion 0.40
+> 6 nodes · cohesion 0.33
 
 ## Key Concepts
 
-- [TrafficViewRadar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L1) (4 connections)
-- [alt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L18) (1 connections)
-- [heading](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L17) (1 connections)
-- [[isCollapsed, setIsCollapsed]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L15) (1 connections)
-- [trafficNodes](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx#L21) (1 connections)
+- [CircleTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L1) (5 connections)
+- [[config, setConfig]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L22) (1 connections)
+- [isExecuting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L37) (1 connections)
+- [[isModalOpen, setIsModalOpen]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L20) (1 connections)
+- [[testState, setTestState]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L21) (1 connections)
+- [validation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx#L31) (1 connections)
 
 ## Relationships
 
@@ -16,11 +17,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\TrafficViewRadar.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/TrafficViewRadar.tsx)
+- [frontend\src\components\Mission\CircleTestMissionCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/Mission/CircleTestMissionCard.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 10 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,6 +1,6 @@
 # now
 
-> God node · 137 connections · [frontend\src\features\dashboard\TacticalLeafletMap.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TacticalLeafletMap.tsx#L375)
+> God node · 138 connections · [frontend\src\features\dashboard\TacticalLeafletMap.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TacticalLeafletMap.tsx#L375)
 
 ## Call Trace Diagram
 
@@ -100,33 +100,33 @@ sequenceDiagram
     participant P91 as .addEvent()
     participant P92 as .switchToAutonomousControl()
     participant P93 as qr_submit()
-    participant P94 as .setCircleRadius()
-    participant P95 as .finalizeMission()
-    participant P96 as .scanLiveFrameEdgeToEdge()
-    participant P97 as .captureAndAnalyzePhoto()
-    participant P98 as handleConfirmBoundary()
-    participant P99 as .configure_hotspot_profile()
-    participant P100 as ingest_phone_frame()
-    participant P101 as .handleSuccessfulDecode()
-    participant P102 as .validateMission()
-    participant P103 as .recordDetection()
-    participant P104 as .triggerSimulatedDetection()
-    participant P105 as .reportDecodedQR()
-    participant P106 as .handleIncomingPayload()
-    participant P107 as .evaluateBreach()
-    participant P108 as .handleRevisitVerificationComplete()
-    participant P109 as .pushAlert()
-    participant P110 as ._build_sync_payload()
-    participant P111 as .save_payload()
-    participant P112 as .startPublishing()
-    participant P113 as .uploadItem()
-    participant P114 as .generateCircleMission()
-    participant P115 as .generateAutonomousSearchMission()
-    participant P116 as .ingestCompanionTelemetry()
-    participant P117 as .logEvent()
-    participant P118 as decodeQRFromImageData()
-    participant P119 as .export_report_to_disk()
-    participant P120 as flask_receive_cloud_telemetry()
+    participant P94 as flask_receive_cloud_telemetry()
+    participant P95 as .setCircleRadius()
+    participant P96 as .finalizeMission()
+    participant P97 as .scanLiveFrameEdgeToEdge()
+    participant P98 as .captureAndAnalyzePhoto()
+    participant P99 as handleConfirmBoundary()
+    participant P100 as .configure_hotspot_profile()
+    participant P101 as ingest_phone_frame()
+    participant P102 as .handleSuccessfulDecode()
+    participant P103 as .validateMission()
+    participant P104 as .recordDetection()
+    participant P105 as .triggerSimulatedDetection()
+    participant P106 as .reportDecodedQR()
+    participant P107 as .handleIncomingPayload()
+    participant P108 as .evaluateBreach()
+    participant P109 as .handleRevisitVerificationComplete()
+    participant P110 as .pushAlert()
+    participant P111 as ._build_sync_payload()
+    participant P112 as .save_payload()
+    participant P113 as .startPublishing()
+    participant P114 as .uploadItem()
+    participant P115 as .generateCircleMission()
+    participant P116 as .generateAutonomousSearchMission()
+    participant P117 as .ingestCompanionTelemetry()
+    participant P118 as .logEvent()
+    participant P119 as decodeQRFromImageData()
+    participant P120 as .export_report_to_disk()
     participant P121 as handleDeleteWaypoint()
     participant P122 as .handleCandidateIdentified()
     participant P123 as .startSubscribing()
@@ -173,30 +173,31 @@ sequenceDiagram
     participant P164 as .handleWebRTCSignal()
     participant P165 as .checkSubscriberLiveness()
     participant P166 as .getMetrics()
-    participant P167 as .initDefaultLogs()
-    participant P168 as .evaluateConnection()
-    participant P169 as .startHeartbeatWaitTimeout()
-    participant P170 as .updateLuminanceForAutoTorch()
-    participant P171 as .isDuplicateDetection()
-    participant P172 as .handleHeatmapUpdate()
-    participant P173 as .startPathFollowingLoop()
-    participant P174 as .handleQRConfirmed()
-    participant P175 as handleArm()
-    participant P176 as handleDisarm()
-    participant P177 as useDashboardTelemetry()
-    participant P178 as .switchRole()
-    participant P179 as .getEmptyDetection()
-    participant P180 as .exportReportCSV()
-    participant P181 as .notifyTakeoffInitiated()
-    participant P182 as .emitPacket()
-    participant P183 as updateHeatmap()
-    participant P184 as loop()
-    participant P185 as checkTimer()
-    participant P186 as .exportReportJSON()
-    participant P187 as .constructor()
-    participant P188 as .createAck()
-    participant P189 as .generateTargetInspectionWaypoint()
-    participant P190 as .generateResumeWaypoint()
+    participant P167 as .pushEntry()
+    participant P168 as .initDefaultLogs()
+    participant P169 as .evaluateConnection()
+    participant P170 as .startHeartbeatWaitTimeout()
+    participant P171 as .updateLuminanceForAutoTorch()
+    participant P172 as .isDuplicateDetection()
+    participant P173 as .handleHeatmapUpdate()
+    participant P174 as .startPathFollowingLoop()
+    participant P175 as .handleQRConfirmed()
+    participant P176 as handleArm()
+    participant P177 as handleDisarm()
+    participant P178 as useDashboardTelemetry()
+    participant P179 as .switchRole()
+    participant P180 as .getEmptyDetection()
+    participant P181 as .exportReportCSV()
+    participant P182 as .notifyTakeoffInitiated()
+    participant P183 as .emitPacket()
+    participant P184 as updateHeatmap()
+    participant P185 as loop()
+    participant P186 as checkTimer()
+    participant P187 as .exportReportJSON()
+    participant P188 as .constructor()
+    participant P189 as .createAck()
+    participant P190 as .generateTargetInspectionWaypoint()
+    participant P191 as .generateResumeWaypoint()
     P0->>+ P1: calls
     P1-->>- P0: return
     P1->>+ P0: calls
@@ -379,10 +380,10 @@ sequenceDiagram
     P78-->>- P0: return
     P0->>+ P2: calls
     P2-->>- P0: return
-    P0->>+ P79: calls
-    P79-->>- P0: return
     P0->>+ P3: calls
     P3-->>- P0: return
+    P0->>+ P79: calls
+    P79-->>- P0: return
     P0->>+ P80: calls
     P80-->>- P0: return
     P0->>+ P5: calls
@@ -433,10 +434,10 @@ sequenceDiagram
     P93-->>- P0: return
     P0->>+ P94: calls
     P94-->>- P0: return
-    P0->>+ P50: calls
-    P50-->>- P0: return
     P0->>+ P95: calls
     P95-->>- P0: return
+    P0->>+ P50: calls
+    P50-->>- P0: return
     P0->>+ P96: calls
     P96-->>- P0: return
     P0->>+ P97: calls
@@ -449,28 +450,28 @@ sequenceDiagram
     P100-->>- P0: return
     P0->>+ P101: calls
     P101-->>- P0: return
-    P0->>+ P51: calls
-    P51-->>- P0: return
     P0->>+ P102: calls
     P102-->>- P0: return
+    P0->>+ P51: calls
+    P51-->>- P0: return
     P0->>+ P103: calls
     P103-->>- P0: return
     P0->>+ P104: calls
     P104-->>- P0: return
     P0->>+ P105: calls
     P105-->>- P0: return
-    P0->>+ P24: calls
-    P24-->>- P0: return
     P0->>+ P106: calls
     P106-->>- P0: return
+    P0->>+ P24: calls
+    P24-->>- P0: return
     P0->>+ P107: calls
     P107-->>- P0: return
+    P0->>+ P108: calls
+    P108-->>- P0: return
     P0->>+ P53: calls
     P53-->>- P0: return
     P0->>+ P54: calls
     P54-->>- P0: return
-    P0->>+ P108: calls
-    P108-->>- P0: return
     P0->>+ P109: calls
     P109-->>- P0: return
     P0->>+ P110: calls
@@ -487,14 +488,14 @@ sequenceDiagram
     P115-->>- P0: return
     P0->>+ P116: calls
     P116-->>- P0: return
+    P0->>+ P117: calls
+    P117-->>- P0: return
     P0->>+ P55: calls
     P55-->>- P0: return
     P0->>+ P27: calls
     P27-->>- P0: return
     P0->>+ P30: calls
     P30-->>- P0: return
-    P0->>+ P117: calls
-    P117-->>- P0: return
     P0->>+ P118: calls
     P118-->>- P0: return
     P0->>+ P119: calls
@@ -645,6 +646,8 @@ sequenceDiagram
     P189-->>- P0: return
     P0->>+ P190: calls
     P190-->>- P0: return
+    P0->>+ P191: calls
+    P191-->>- P0: return
 ```
 
 ## Connections by Relation
@@ -653,8 +656,8 @@ sequenceDiagram
 - [[.logDiagnostic()]] `INFERRED`
 - [[.save()]] `INFERRED`
 - [[.setFlightMode()]] `INFERRED`
-- [[.get_status()]] `INFERRED`
 - [[fetchWithFallback()]] `INFERRED`
+- [[.get_status()]] `INFERRED`
 - [[.log_event()]] `INFERRED`
 - [[.sendArmCommand()]] `INFERRED`
 - [[.addStatusMessage()]] `INFERRED`

@@ -4,45 +4,63 @@
 
 ## Key Concepts
 
-- [PreArmDropdownCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L1) (29 connections)
-- [activeMode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L92) (1 connections)
-- [armableStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L99) (1 connections)
-- [batt](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L82) (1 connections)
-- [battStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L83) (1 connections)
-- [cloudSyncStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L89) (1 connections)
-- [ekfStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L79) (1 connections)
-- [failureReason](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L97) (1 connections)
-- [gpsFixStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L68) (1 connections)
-- [gpsSatStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L72) (1 connections)
-- [hasFailures](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L182) (1 connections)
-- [hasHeartbeat](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L57) (1 connections)
-- [hasSomeGps](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L67) (1 connections)
-- [hasWaiting](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L183) (1 connections)
-- [heartbeatStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L62) (1 connections)
-- [homeStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L75) (1 connections)
-- [is3DFix](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L66) (1 connections)
-- [isArmable](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L98) (1 connections)
-- [isEkfOk](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L78) (1 connections)
-- [[isExpanded, setIsExpanded]](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L54) (1 connections)
-- [isOverallReady](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L184) (1 connections)
-- [isPixhawkConnected](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L58) (1 connections)
-- [items](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L101) (1 connections)
-- [modeStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L94) (1 connections)
-- [passedCount](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx#L186) (1 connections)
+- [TestFailsafeMonitoringValidation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L25) (17 connections)
+- [.test_01_internet_loss_local_operation()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L31) (3 connections)
+- [.test_02_cellular_dongle_disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L39) (3 connections)
+- [.test_03_pythonanywhere_unavailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L45) (3 connections)
+- [.test_04_camera_disconnect_handling()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L50) (3 connections)
+- [.test_05_false_qr_detection_filtered()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L55) (3 connections)
+- [.test_06_mavlink_heartbeat_loss_detection()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L60) (3 connections)
+- [.test_07_pi_service_crash_recovery()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L65) (3 connections)
+- [.test_08_pixhawk_reboot_state_handling()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L72) (3 connections)
+- [.test_09_gps_degradation_handling()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L77) (3 connections)
+- [.test_10_low_battery_voltage_alert()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L83) (3 connections)
+- [.test_11_rc_signal_loss_failsafe()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L90) (3 connections)
+- [.test_12_mission_upload_interruption()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L95) (3 connections)
+- [.test_13_storage_corruption_auto_heal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L100) (3 connections)
+- [test_failsafe_monitoring.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L1) (2 connections)
+- [================================================================================](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L1) (1 connections)
+- [Scenario 13: SimpleJsonStore loads valid data without exception.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L101) (1 connections)
+- [Executes the complete 14-scenario failure-injection test matrix.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L26) (1 connections)
+- [Scenario 1: Internet loss does not interrupt local mission engine.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L32) (1 connections)
+- [Scenario 2: 4G dongle drop sets is_online=False without crashing.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L40) (1 connections)
+- [Scenario 3: Cloud server down preserves all local telemetry in offline spool.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L46) (1 connections)
+- [Scenario 4: Camera disconnect reports DISCONNECTED state cleanly.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L51) (1 connections)
+- [Scenario 5: Malformed or noisy QR payloads rejected by strict validation.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L56) (1 connections)
+- [Scenario 6: MAVLink multiplexer tracks heartbeat age.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L61) (1 connections)
+- [Scenario 7: State machine transitions safely to FAILSAFE on fatal abort.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py#L66) (1 connections)
 - *... and 5 more nodes in this community*
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class TestFailsafeMonitoringValidation {
+        +test_failsafe_monitoring.py()
+        +.setUp()
+        +.test_01_internet_loss_local_operation()
+        +.test_02_cellular_dongle_disconnect()
+        +.test_03_pythonanywhere_unavailable()
+        +.test_04_camera_disconnect_handling()
+        +.test_05_false_qr_detection_filtered()
+        +.test_06_mavlink_heartbeat_loss_detection()
+        +.test_07_pi_service_crash_recovery()
+        +.test_08_pixhawk_reboot_state_handling()
+    }
+```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 7]] (15 shared connections)
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\PreArmDropdownCard.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/PreArmDropdownCard.tsx)
+- [tests\validation\test_failsafe_monitoring.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_failsafe_monitoring.py)
 
 ## Audit Trail
 
-- EXTRACTED: 58 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 60 (82%)
+- INFERRED: 13 (18%)
 - AMBIGUOUS: 0 (0%)
 
 ---

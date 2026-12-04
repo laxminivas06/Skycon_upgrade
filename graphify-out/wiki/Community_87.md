@@ -1,11 +1,13 @@
 # Community 87
 
-> 2 nodes · cohesion 1.00
+> 4 nodes · cohesion 0.50
 
 ## Key Concepts
 
-- [QrAlertHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx#L1) (1 connections)
-- [QrAlertHUD](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx#L49) (1 connections)
+- [CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L1) (3 connections)
+- [CanvasArtificialHorizonHUD()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L66) (1 connections)
+- [K_PITCH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L63) (1 connections)
+- [WATCHDOG_TIMEOUT_MS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L64) (1 connections)
 
 ## Relationships
 
@@ -13,11 +15,11 @@
 
 ## Source Files
 
-- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\components\common\QrAlertHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/QrAlertHUD.tsx)
+- [frontend\src\components\GroundStation\CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

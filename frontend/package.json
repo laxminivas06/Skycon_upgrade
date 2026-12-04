@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build && (node ../scripts/sync-dist.js || true)",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --no-warnings --import ./tests/ts-loader.mjs --test --test-force-exit ./tests/cloudRelayMission.test.ts"
   },
   "dependencies": {
     "@capacitor/android": "^6.1.2",

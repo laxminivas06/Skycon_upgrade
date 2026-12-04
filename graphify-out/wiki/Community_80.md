@@ -1,13 +1,14 @@
 # Community 80
 
-> 4 nodes · cohesion 0.50
+> 5 nodes · cohesion 0.40
 
 ## Key Concepts
 
-- [CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L1) (3 connections)
-- [CanvasArtificialHorizonHUD()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L66) (1 connections)
-- [K_PITCH](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L63) (1 connections)
-- [WATCHDOG_TIMEOUT_MS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx#L64) (1 connections)
+- [HomePointSetter.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L1) (4 connections)
+- [canSetHome](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L21) (1 connections)
+- [fixLabel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L20) (1 connections)
+- [fixType](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L18) (1 connections)
+- [isGpsReady](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx#L19) (1 connections)
 
 ## Relationships
 
@@ -15,11 +16,11 @@
 
 ## Source Files
 
-- [frontend\src\components\GroundStation\CanvasArtificialHorizonHUD.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/CanvasArtificialHorizonHUD.tsx)
+- [frontend\src\components\GroundStation\HomePointSetter.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/GroundStation/HomePointSetter.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 6 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

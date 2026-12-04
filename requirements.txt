@@ -20,6 +20,7 @@ Pillow>=10.0.0
 
 # Hardware & Telemetry Serial Communication
 pyserial>=3.5
+pymavlink>=2.4.40
 
 # High-Speed Companion Async & WebSocket Support (Local Pi 4 Hub)
 fastapi>=0.110.0

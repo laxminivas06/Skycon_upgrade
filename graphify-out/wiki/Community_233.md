@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Executes autonomous takeoff:         1. Ensures vehicle is in GUIDED mode.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1417) (0 connections)
+- [Ingests the 2-digit solution from ground operative puzzle challenge,         co](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L621) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
 
 ## Audit Trail
 

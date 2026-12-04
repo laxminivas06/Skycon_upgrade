@@ -1,54 +1,57 @@
 # Community 43
 
-> 15 nodes · cohesion 0.21
+> 15 nodes · cohesion 0.23
 
 ## Key Concepts
 
-- [WebSerialTransport](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L3) (14 connections)
-- [.connect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L39) (4 connections)
-- [.isAvailable()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L35) (3 connections)
-- [.isReady()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L153) (3 connections)
-- [.notifyState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L182) (3 connections)
-- [.startReader()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L99) (3 connections)
-- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L17) (2 connections)
-- [.disconnect()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L122) (2 connections)
-- [.isConnected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L149) (2 connections)
-- [.notifyData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L178) (2 connections)
-- [.send()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L157) (2 connections)
-- [WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L1) (1 connections)
-- [.getDiagnostics()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L186) (1 connections)
-- [.subscribeData()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L168) (1 connections)
-- [.subscribeState()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts#L173) (1 connections)
+- [SpiralSearchPlanner](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L63) (8 connections)
+- [spiral_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L1) (6 connections)
+- [._finalize_plan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L233) (6 connections)
+- [meters_to_lat_lon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L104) (4 connections)
+- [.calculate_camera_footprint()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L82) (4 connections)
+- [.generate_circular_spiral()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L122) (4 connections)
+- [.generate_rectangular_spiral()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L170) (4 connections)
+- [._create_circle_boundary()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L325) (3 connections)
+- [haversine()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L95) (2 connections)
+- [SpiralPlanResult](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L44) (2 connections)
+- [lat_lon_to_meters()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L112) (1 connections)
+- [Mathematical trajectory planner generating adaptive, geometry-aware spiral route](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L64) (1 connections)
+- [Calculates ground footprint (width, height) and effective lane spacing in meters](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L83) (1 connections)
+- [SearchWaypoint](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L31) (1 connections)
+- [.__init__()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py#L67) (1 connections)
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class WebSerialTransport {
-        +WebSerialTransport.ts()
-        +.constructor()
-        +.isAvailable()
-        +.connect()
-        +.startReader()
-        +.disconnect()
-        +.isConnected()
-        +.isReady()
-        +.send()
-        +.subscribeData()
+    class SearchWaypoint {
+        +spiral_planner.py()
+    }
+    class SpiralPlanResult {
+        +spiral_planner.py()
+    }
+    class SpiralSearchPlanner {
+        +spiral_planner.py()
+        +.__init__()
+        +.calculate_camera_footprint()
+        +.generate_circular_spiral()
+        +.generate_rectangular_spiral()
+        +._finalize_plan()
+        +._create_circle_boundary()
     }
 ```
 
 ## Relationships
 
-- No strong cross-community connections detected
+- [[Community 42]] (2 shared connections)
 
 ## Source Files
 
-- [frontend\src\services\transports\WebSerialTransport.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/transports/WebSerialTransport.ts)
+- [backend\spiral_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spiral_planner.py)
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
+- EXTRACTED: 48 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

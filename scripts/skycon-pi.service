@@ -1,0 +1,37 @@
+[Unit]
+Description=SKYCON Raspberry Pi 4 Companion MAVLink & Cloud Sync Daemon
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=drone
+Group=drone
+WorkingDirectory=/home/drone/Upgrade_skycon
+
+# Serial UART & Pixhawk TELEM2 Configuration (ArduCopter 57600 baud)
+Environment=PYTHONUNBUFFERED=1
+Environment=MAVLINK20=1
+Environment=SKYCON_MAVLINK_PORT=/dev/serial0
+Environment=SKYCON_MAVLINK_BAUD=57600
+Environment=SKYCON_CLOUD_URL=https://teamskycon.pythonanywhere.com
+Environment=SKYCON_CLOUD_API_KEY=saeindia_cloud_key_2026
+Environment=SKYCON_ALLOW_ARMING=True
+Environment=SKYCON_MIN_SATS=10
+
+# Launch Pi 4 Companion Server (starts MavlinkMultiplexer + CloudSyncService 4Hz loop)
+ExecStart=/home/drone/skycon-env/bin/python -m uvicorn backend.server:app --host 0.0.0.0 --port 8443
+
+Restart=always
+RestartSec=3
+StartLimitIntervalSec=0
+
+# Ensure user has serial port dialout permission
+SupplementaryGroups=dialout tty
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=skycon-pi
+
+[Install]
+WantedBy=multi-user.target

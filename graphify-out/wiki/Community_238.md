@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Immediate air-gapped Emergency RTL (Backward compatible helper).](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py#L1501) (0 connections)
+- [Validates a search boundary (CIRCLE, RECTANGLE, POLYGON) against the active geof](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L323) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
 
 ## Audit Trail
 

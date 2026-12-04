@@ -2,7 +2,7 @@
 
 > God node · 145 connections · [docs\architecture\GRAPH_REPORT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/architecture/GRAPH_REPORT.md#L1)
 
-**Community:** [[Community 10]]
+**Community:** [[Community 9]]
 
 ## Connections by Relation
 

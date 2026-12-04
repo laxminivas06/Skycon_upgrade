@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Computes distance in meters between two coordinates.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py#L696) (0 connections)
+- [Calculates SHA-256 checksum for payload verification.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L170) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\vision_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/vision_engine.py)
+- [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
 
 ## Audit Trail
 

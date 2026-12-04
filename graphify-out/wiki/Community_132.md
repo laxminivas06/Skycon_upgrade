@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- [Returns cloud synchronization status and network diagnostics.](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py#L92) (0 connections)
+- [Tests if 2D edges of a polygon cross each other (rejecting self-intersecting fig](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L451) (0 connections)
 
 ## Relationships
 
@@ -12,7 +12,7 @@
 
 ## Source Files
 
-- [backend\cloud_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
 
 ## Audit Trail
 

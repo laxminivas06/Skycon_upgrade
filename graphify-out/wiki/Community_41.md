@@ -1,25 +1,43 @@
 # Community 41
 
-> 16 nodes · cohesion 0.12
+> 16 nodes · cohesion 0.18
 
 ## Key Concepts
 
-- [SKYCON — RASPBERRY PI 4 DEPLOYMENT GUIDE](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L1) (15 connections)
-- [1. HARDWARE SPECIFICATIONS & REQUIREMENTS](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L7) (1 connections)
-- [2.1 Recommended OS Image](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L23) (1 connections)
-- [2.2 System Packages Installation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L27) (1 connections)
-- [2. OPERATING SYSTEM & BASE ENVIRONMENT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L21) (1 connections)
-- [3.1 Edit /boot/firmware/config.txt (or /boot/config.txt)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L52) (1 connections)
-- [3.2 Disable Linux Serial Console](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L60) (1 connections)
-- [3.3 Set Dialout Permissions](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L70) (1 connections)
-- [3. SERIAL PORT & UART CONFIGURATION (PIXHAWK TELEM2)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L48) (1 connections)
-- [4. AUTOMATED INSTALLATION VIA SCRIPT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L77) (1 connections)
-- [5. SYSTEMD SERVICE MANAGEMENT](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L101) (1 connections)
-- [6. POST-INSTALLATION VERIFICATION](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L121) (1 connections)
-- [Production Setup for Companion Computer (Raspberry Pi 4 Mode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L3) (1 connections)
-- [SAE INDIA Autonomous Drone Development Challenge (ADDC 2026)](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L2) (1 connections)
-- [What configure.sh Performs:](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L93) (1 connections)
-- [What install.sh Performs:](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md#L88) (1 connections)
+- [ThemeService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L7) (11 connections)
+- [.resolveAndApply()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L41) (4 connections)
+- [ThemeController()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ThemeController.tsx#L10) (3 connections)
+- [.applyTheme()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L52) (3 connections)
+- [.init()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L17) (3 connections)
+- [.setMode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L81) (3 connections)
+- [ThemeController.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ThemeController.tsx#L1) (2 connections)
+- [themeService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L1) (2 connections)
+- [.constructor()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L13) (2 connections)
+- [.getMode()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L73) (2 connections)
+- [.getResolvedTheme()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L77) (2 connections)
+- [.notifyListeners()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L108) (2 connections)
+- [.toggleTheme()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L91) (2 connections)
+- [currentIcon()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ThemeController.tsx#L64) (1 connections)
+- [THEME_STORAGE_KEY](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L5) (1 connections)
+- [.subscribe()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts#L102) (1 connections)
+
+## Class Diagram
+
+```mermaid
+classDiagram
+    class ThemeService {
+        +themeService.ts()
+        +.constructor()
+        +.init()
+        +.resolveAndApply()
+        +.applyTheme()
+        +.getMode()
+        +.getResolvedTheme()
+        +.setMode()
+        +.toggleTheme()
+        +.subscribe()
+    }
+```
 
 ## Relationships
 
@@ -27,12 +45,13 @@
 
 ## Source Files
 
-- [docs\deployment\RASPBERRY_PI_DEPLOYMENT.md](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/docs/deployment/RASPBERRY_PI_DEPLOYMENT.md)
+- [frontend\src\components\common\ThemeController.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/ThemeController.tsx)
+- [frontend\src\services\themeService.ts](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/services/themeService.ts)
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 40 (91%)
+- INFERRED: 4 (9%)
 - AMBIGUOUS: 0 (0%)
 
 ---

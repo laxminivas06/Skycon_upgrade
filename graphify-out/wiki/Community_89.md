@@ -1,11 +1,13 @@
 # Community 89
 
-> 2 nodes · cohesion 1.00
+> 4 nodes · cohesion 0.50
 
 ## Key Concepts
 
-- [UsbPowerSagAlert.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/UsbPowerSagAlert.tsx#L1) (1 connections)
-- [UsbPowerSagAlert()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/UsbPowerSagAlert.tsx#L28) (1 connections)
+- [TelemetryPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L1) (3 connections)
+- [getHeadingCardinal()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L33) (1 connections)
+- [isTelemActive()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L617) (1 connections)
+- [TelemetryPanel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx#L45) (1 connections)
 
 ## Relationships
 
@@ -13,11 +15,11 @@
 
 ## Source Files
 
-- [frontend\src\components\common\UsbPowerSagAlert.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/components/common/UsbPowerSagAlert.tsx)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\frontend\src\features\dashboard\TelemetryPanel.tsx](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/frontend/src/features/dashboard/TelemetryPanel.tsx)
 
 ## Audit Trail
 
-- EXTRACTED: 2 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

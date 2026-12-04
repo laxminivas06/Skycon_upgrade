@@ -1,667 +1,330 @@
 # Flight Control & Georeferencing
 
-> 507 nodes · cohesion 0.02
+> 599 nodes · cohesion 0.01
 
 ## Key Concepts
 
-- [Georeferencer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L157) (128 connections)
-- [CameraIntrinsics3D](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L48) (127 connections)
-- [CameraState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py#L64) (93 connections)
-- [GeorefHonestyLevel](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L39) (86 connections)
-- [TimeSyncStatus](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L40) (86 connections)
-- [LocalPersistenceManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py#L97) (64 connections)
-- [HeatmapEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/heatmap_engine.py#L43) (63 connections)
-- [CapturedFrame](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/v4l2_capture.py#L44) (56 connections)
-- [SmartphoneStreamPipeline](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py#L179) (53 connections)
-- [AutonomousEdgeMissionFSM](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py#L33) (52 connections)
-- [GeoreferenceResult](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py#L123) (51 connections)
-- [TelemetrySyncBuffer](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L237) (51 connections)
-- [WeChatQRDetector](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L246) (50 connections)
-- **str** (49 connections)
-- [MockAutopilot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py#L52) (48 connections)
-- [QRDetectionResult](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py#L53) (44 connections)
-- [CompanionVisionNode](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/companion_vision_node.py#L87) (43 connections)
-- [TelemetrySnapshot](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L76) (43 connections)
-- [TestPhase4VisionPerception](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase4_vision_perception.py#L95) (39 connections)
-- [V4L2CapturePipeline](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/v4l2_capture.py#L54) (39 connections)
-- [SmartphoneCameraConfig](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py#L162) (37 connections)
-- [MissionState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py#L22) (36 connections)
-- [BrakeController](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/brake_controller.py#L59) (33 connections)
-- [SpatialCell](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L65) (33 connections)
-- [SpatialGrid](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py#L206) (33 connections)
-- *... and 482 more nodes in this community*
+- [main.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/main.py#L1) (114 connections)
+- [api_response()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/main.py#L77) (99 connections)
+- [server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py#L1) (77 connections)
+- [CloudSyncService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py#L35) (69 connections)
+- **str** (64 connections)
+- [.load()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/simple_json_store.py#L128) (62 connections)
+- [.save()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/simple_json_store.py#L165) (44 connections)
+- [NetworkManager](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L65) (39 connections)
+- [HardwareVerificationService](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L48) (37 connections)
+- [MissionEngine](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L121) (36 connections)
+- [.get_status()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L269) (35 connections)
+- [SimpleJsonStore](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/simple_json_store.py#L50) (33 connections)
+- [.log_event()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/simple_json_store.py#L269) (29 connections)
+- [SubsystemHealth](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py#L40) (28 connections)
+- [queue_cloud_command()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/main.py#L200) (22 connections)
+- [.validate_plan()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py#L565) (22 connections)
+- [TestPhase5MissionNavigation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase5_mission_navigation.py#L57) (21 connections)
+- [._execute_cloud_commands()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py#L179) (19 connections)
+- [.transition_to()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L228) (19 connections)
+- [.to_dict()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/telemetry_sync.py#L61) (19 connections)
+- [.get_state()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L348) (17 connections)
+- [.handle_qr_detected()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py#L629) (15 connections)
+- [.probe_network()](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py#L347) (15 connections)
+- [HealthState](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/system_health.py#L19) (15 connections)
+- [TestPhase2Foundation](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/test_phase2_foundation.py#L33) (15 connections)
+- *... and 574 more nodes in this community*
 
 ## Class Diagram
 
 ```mermaid
 classDiagram
-    class AdversarialGeoreferencingTests {
-        +adversarial_georef_test.py()
-        +.setUp()
-        +._assert_no_nan_or_inf()
-        +.test_extreme_attitudes_and_altitudes_grid()
-        +.test_heading_wraparound_and_negative_yaw()
-        +.test_extreme_perimeter_pixel_corners()
-        +.test_global_seed_coordinates_and_guards()
-        +.test_mathematical_linear_scaling_and_symmetry()
-        +.test_optical_distortion_undistortion_stability()
-    }
-    class MockAutopilot {
-        +autopilot.py()
+    class CloudSyncService {
+        +cloud_sync.py()
         +.__init__()
-        +.connect()
-        +.command_yaw()
-        +.hold_position()
-        +.fly_to_position()
-        +.command_rtl()
-        +.get_telemetry()
-        +.disconnect()
-    }
-    class BrakeController {
-        +brake_controller.py()
-        +.__init__()
-        +.set_connection()
-        +.trigger_instant_brake()
-        +.trigger_zero_velocity_hold()
-        +.trigger_rtl()
-    }
-    class BrakeEvent {
-        +brake_controller.py()
-    }
-    class BrakingKinematics {
-        +brake_controller.py()
-    }
-    class _MockMavlinkConsts {
-        +brake_controller.py()
-    }
-    class _MockMavutil {
-        +brake_controller.py()
-    }
-    class CompanionVisionNode {
-        +companion_vision_node.py()
-        +.__init__()
-        +.start()
-        +._init_mavlink()
-        +._request_message_interval()
-        +._telemetry_reader_loop()
-        +._start_mock_telemetry()
-        +.set_recon_stage()
-        +.set_auto_brake()
-        +.get_diagnostics()
-    }
-    class _MockMavlinkConsts {
-        +companion_vision_node.py()
-    }
-    class _MockMavutil {
-        +companion_vision_node.py()
-    }
-    class CameraIntrinsics {
-        +config.py()
-        +.__post_init__()
-    }
-    class CoveragePlanResult {
-        +coverage_planner.py()
-        +.to_dict()
-    }
-    class CoverageTracker {
-        +coverage_tracker.py()
-        +.__init__()
-        +.initialize_grid()
-        +.update_coverage()
-        +.get_status()
-        +.reset()
-    }
-    class CameraIntrinsics {
-        +drone_config.py()
-        +.__post_init__()
-    }
-    class EdgeMissionConfig {
-        +drone_config.py()
-        +.get_compiled_regex()
-    }
-    class AutonomousEdgeMissionFSM {
-        +fsm.py()
-        +.__init__()
-        +.subscribe()
-        +._notify()
-        +.get_progress()
-        +.transition_to()
         +.start()
         +.stop()
-        +.tick()
-        +._step_searching()
+        +.get_status()
+        +._sync_loop()
+        +.trigger_sync_now()
+        +._perform_sync_cycle()
+        +._execute_cloud_commands()
+        +._build_sync_payload()
     }
-    class MissionState {
-        +fsm.py()
-    }
-    class CameraIntrinsics3D {
-        +georeferencing.py()
-        +.__post_init__()
-        +.to_dict()
-    }
-    class Georeferencer {
-        +georeferencing.py()
+    class HardwareVerificationService {
+        +hardware_verification.py()
         +.__init__()
-        +._compute_camera_to_body_matrix()
-        +.update_calibration()
-        +.resolve_target()
+        +.audit_power_and_thermals()
+        +.audit_platform()
+        +.audit_pixhawk_connection()
+        +.audit_multilink_rc()
+        +.audit_camera_pipeline()
+        +.audit_cellular_and_network()
+        +.generate_full_audit()
+        +.export_report_to_disk()
     }
-    class GeoreferenceResult {
-        +georeferencing.py()
-        +.to_dict()
+    class SubsystemHealth {
+        +hardware_verification.py()
     }
-    class GeorefHonestyLevel {
-        +georeferencing.py()
-    }
-    class HeatmapEngine {
-        +heatmap_engine.py()
+    class MissionEngine {
+        +mission_engine.py()
         +.__init__()
-        +.initialize_circle_boundary()
-        +.initialize_polygon_boundary()
-        +.update_camera_footprint()
-        +.register_qr_observation()
-        +.get_layer_a_coverage()
-        +.get_layer_b_obstacles()
-        +.get_layer_c_targets()
-        +.get_summary()
+        +._load_persisted_state()
+        +._init_spatial_grid()
+        +.transition_to()
+        +.reset_mission()
+        +.get_elapsed_seconds()
+        +.get_remaining_seconds()
+        +.get_status()
+        +.get_state()
     }
-    class ObservationManager {
-        +observation_manager.py()
+    class NetworkManager {
+        +network_manager.py()
         +.__init__()
-        +.configure_mission()
-        +.start_stage_a()
-        +.process_flight_telemetry()
-        +.process_visual_observation()
-        +.complete_stage_a_and_prepare_stage_b()
-        +.start_stage_b()
-        +.get_recon_status_summary()
-        +._is_within_approved_boundary()
-    }
-    class ReconStage {
-        +observation_manager.py()
-    }
-    class BoundingBoxRecord {
-        +persistence.py()
-    }
-    class CameraIntrinsicsRecord {
-        +persistence.py()
-    }
-    class DroneStateRecord {
-        +persistence.py()
-    }
-    class GeoreferencedDetectionRecord {
-        +persistence.py()
-    }
-    class LocalPersistenceManager {
-        +persistence.py()
-        +.__init__()
-        +._ensure_directories()
-        +._init_sqlite()
-        +.save_payload()
-        +.save_georeferenced_detection()
-        +._atomic_append_json()
-        +.log_mission_event()
-        +.load_latest_payload()
-    }
-    class TargetLocationRecord {
-        +persistence.py()
-    }
-    class QRCandidateTracker {
-        +qr_detector.py()
-        +.__init__()
-        +.update()
-        +.reset()
-    }
-    class QRDetectionResult {
-        +qr_detector.py()
-    }
-    class WeChatQRDetector {
-        +qr_detector.py()
-        +.__init__()
-        +.detect_and_decode()
-        +._estimate_quality()
-        +._decode_variant()
-        +._search_and_rectify_quad()
-        +._refine_corners_and_centroid()
-        +.extract_two_digit_code()
-        +.process_frame_with_tracking()
-    }
-    class CoverageStatus {
-        +spatial_grid.py()
-    }
-    class LayerACoverageStatus {
-        +spatial_grid.py()
-    }
-    class LayerBObstacleStatus {
-        +spatial_grid.py()
-    }
-    class LayerCTargetStatus {
-        +spatial_grid.py()
-    }
-    class SpatialCell {
-        +spatial_grid.py()
-        +.__init__()
-        +.mark_observed()
-        +.mark_explored()
-        +.update_target_observation()
-        +.to_dict()
-    }
-    class SpatialGrid {
-        +spatial_grid.py()
-        +.__init__()
-        +.initialize_circular_boundary()
-        +.initialize_polygonal_boundary()
-        +.get_cell_at_coords()
-        +.get_layer_a_metrics()
-    }
-    class TargetStatus {
-        +spatial_grid.py()
-    }
-    class CameraState {
-        +stream_capture.py()
-    }
-    class CapturedFrame {
-        +stream_capture.py()
-    }
-    class FrameQualityMetrics {
-        +stream_capture.py()
-        +.to_dict()
-    }
-    class SmartphoneCameraConfig {
-        +stream_capture.py()
-    }
-    class SmartphoneStreamPipeline {
-        +stream_capture.py()
-        +.__init__()
+        +._load_profiles()
+        +._save_profiles()
+        +._save_secret()
+        +._get_secret()
+        +.get_active_profile()
         +.start()
-        +._resolve_source_type()
-        +._connect_stream()
-        +._worker_loop()
-        +._handle_new_frame()
-        +.push_frame()
-        +.push_frame_bytes()
-        +._apply_rotation()
+        +.stop()
+        +.get_status()
     }
-    class StreamSourceType {
-        +stream_capture.py()
+    class CandidateRecord {
+        +qr_detector.py()
+    }
+    class RouteValidationResult {
+        +route_validator.py()
+        +.to_dict()
+    }
+    class FileLock {
+        +simple_json_store.py()
+        +.__init__()
+        +.__enter__()
+        +.__exit__()
+    }
+    class SimpleJsonStore {
+        +simple_json_store.py()
+        +.__init__()
+        +._get_lock()
+        +._get_file_lock()
+        +._initialize_defaults()
+        +.load()
+        +.save()
+        +.append_bounded()
+        +.get_detections()
+        +.get_active_mission()
     }
     class HealthState {
         +system_health.py()
     }
-    class TargetManager {
-        +target_manager.py()
+    class SystemHealthService {
+        +system_health.py()
         +.__init__()
-        +.register_observation()
-        +.get_ranked_candidates()
-        +.generate_inspection_order()
-        +._find_nearest_target()
+        +.get_backend_health()
+        +.get_storage_health()
+        +.get_pixhawk_health()
+        +.get_companion_health()
+        +.get_camera_health()
+        +.get_overall_health()
     }
-    class TargetRecord {
-        +target_manager.py()
-        +.mark_candidate()
-        +.mark_verified()
-        +.mark_qr_confirmed()
-        +.to_dict()
-    }
-    class SyncedTimestampResult {
-        +telemetry_sync.py()
-        +.to_dict()
-    }
-    class TelemetrySnapshot {
-        +telemetry_sync.py()
-    }
-    class TelemetrySyncBuffer {
-        +telemetry_sync.py()
-        +.__init__()
-        +.update_attitude()
-        +.update_global_position()
-        +.update_heartbeat()
-        +.push_snapshot()
-        +._push_snapshot_locked()
-        +.get_latest()
-        +.interpolate()
-        +.interpolate_for_frame()
-    }
-    class TimeSynchronizationService {
-        +telemetry_sync.py()
-        +.__init__()
-        +.update_pixhawk_clock()
-        +.record_network_latency_sample()
-        +.correlate_frame()
-        +.get_diagnostics()
-    }
-    class TimeSyncStatus {
-        +telemetry_sync.py()
-    }
-    class TestCameraPipelineValidation {
-        +test_camera_pipeline.py()
+    class TestCloudRecoveryValidation {
+        +test_cloud_recovery.py()
         +.setUp()
-        +.test_01_camera_state_reporting()
-        +.test_02_frame_push_endpoint()
-        +.test_03_camera_freshness_latency_guard()
+        +.test_01_offline_spooling_on_network_loss()
+        +.test_02_exponential_backoff_rate_limiting()
+        +.test_03_air_gapped_flight_safety_verification()
     }
-    class TestMilestone2EdgeVisionAndGeoreferencing {
-        +test_drone_core_m2.py()
+    class TestMissionUploadValidation {
+        +test_mission_upload.py()
+        +.setUp()
+        +.test_01_mission_item_int_upload_protocol()
+        +.test_02_null_island_waypoint_rejection()
+        +.test_03_empty_mission_upload_rejection()
+        +.test_04_mission_clear_all_protocol()
+        +.test_05_seq0_and_zero_coord_rtl_land_allowed()
+        +.test_06_pythonanywhere_cloud_upload_and_commands_relay()
+    }
+    class TestPhase2Foundation {
+        +test_phase2_foundation.py()
         +.setUp()
         +.tearDown()
-        +.test_vector1_center_nadir_alignment()
-        +.test_vector2_offset_target_with_heading()
-        +.test_vector3_pitch_compensated_forward_cruise()
-        +.test_telemetry_sync_ring_buffer()
-        +.test_atomic_persistence_and_checksum()
-        +.test_companion_vision_node_pipeline_execution()
+        +.test_01_application_startup()
+        +.test_02_configuration_loading()
+        +.test_03_canonical_api_routes_registered()
+        +.test_04_authentication_workflow()
+        +.test_05_storage_operations_and_bounding()
+        +.test_06_schema_versioning_and_checksum()
+        +.test_07_error_handling_and_envelope()
     }
-    class TestPhase4VisionPerception {
-        +test_phase4_vision_perception.py()
+    class TestPhase5MissionNavigation {
+        +test_phase5_mission_navigation.py()
         +.setUp()
-        +.test_01_camera_lifecycle_and_freshest_frame_buffer()
-        +.test_02_frame_quality_evaluation()
-        +.test_03_invalid_and_corrupted_frame_rejection()
-        +.test_04_strict_two_digit_regex_validation()
-        +.test_05_candidate_verification_state_machine()
-        +.test_06_candidate_timeout_and_expiration()
-        +.test_07_time_synchronization_correlation()
-        +.test_08_attitude_compensated_georeferencing()
+        +.test_01_sensor_footprint_and_lane_spacing()
+        +.test_02_boustrophedon_circular_boundary()
+        +.test_03_boustrophedon_polygon_boundary()
+        +.test_04_route_validator_boundary_enclosure()
+        +.test_05_route_validator_budget_and_feasibility()
+        +.test_06_mavlink_mission_transfer_protocol()
+        +.test_07_mavlink_active_waypoint_tracking()
+        +.test_08_addc_12_stage_fsm_lifecycle()
     }
-    class CapturedFrame {
-        +v4l2_capture.py()
+    class TestPhase6CloudSynchronization {
+        +test_phase6_system_integration.py()
+        +.setUp()
+        +.test_07_cloud_sync_status()
+        +.test_08_payload_generation()
+        +.test_09_offline_spooling_and_deduplication()
+        +.test_10_airgap_flight_safety_invariant()
     }
-    class V4L2CapturePipeline {
-        +v4l2_capture.py()
-        +.__init__()
-        +.start()
-        +._init_capture()
-        +._apply_v4l2_ctl_parameters()
-        +._capture_worker_loop()
-        +.get_latest_frame()
-        +.read_latest()
-        +._generate_synthetic_frame()
-        +.inject_synthetic_qr()
+    class TestPhase6EndToEndMissionFlow {
+        +test_phase6_system_integration.py()
+        +.setUp()
+        +.test_16_complete_12_stage_addc_workflow()
     }
-    class V4L2Config {
-        +v4l2_capture.py()
+    class TestPhase6HardwareVerification {
+        +test_phase6_system_integration.py()
+        +.setUp()
+        +.test_01_platform_audit()
+        +.test_02_vcgencmd_bitmask_parsing()
+        +.test_03_pixhawk_connection_audit()
+        +.test_04_multilink_rc_audit()
+        +.test_05_camera_pipeline_audit()
+        +.test_06_diagnostic_export_to_disk()
     }
-    AdversarialGeoreferencingTests --> CameraIntrinsics3D
-    AdversarialGeoreferencingTests --> GeoreferenceResult
-    AdversarialGeoreferencingTests --> Georeferencer
-    MockAutopilot --> TestPhase4VisionPerception
-    BrakeController --> _MockMavlinkConsts
-    BrakeController --> _MockMavutil
-    BrakeController --> CompanionVisionNode
-    BrakeController --> TestMilestone2EdgeVisionAndGeoreferencing
-    BrakingKinematics --> TestMilestone2EdgeVisionAndGeoreferencing
-    CompanionVisionNode --> BrakeController
-    CompanionVisionNode --> CameraIntrinsics
-    CompanionVisionNode --> V4L2CapturePipeline
-    CompanionVisionNode --> V4L2Config
-    CompanionVisionNode --> CapturedFrame
-    CompanionVisionNode --> SmartphoneStreamPipeline
-    CompanionVisionNode --> SmartphoneCameraConfig
-    CompanionVisionNode --> WeChatQRDetector
-    CompanionVisionNode --> QRDetectionResult
-    CompanionVisionNode --> Georeferencer
-    CompanionVisionNode --> CameraIntrinsics3D
-    CompanionVisionNode --> GeoreferenceResult
-    CompanionVisionNode --> TelemetrySyncBuffer
-    CompanionVisionNode --> TelemetrySnapshot
-    CompanionVisionNode --> LocalPersistenceManager
-    CompanionVisionNode --> GeoreferencedDetectionRecord
-    CompanionVisionNode --> HeatmapEngine
-    CompanionVisionNode --> TestMilestone2EdgeVisionAndGeoreferencing
-    _MockMavlinkConsts --> BrakeController
-    _MockMavlinkConsts --> CameraIntrinsics
-    _MockMavlinkConsts --> V4L2CapturePipeline
-    _MockMavlinkConsts --> V4L2Config
-    _MockMavlinkConsts --> CapturedFrame
-    _MockMavlinkConsts --> SmartphoneStreamPipeline
-    _MockMavlinkConsts --> SmartphoneCameraConfig
-    _MockMavlinkConsts --> WeChatQRDetector
-    _MockMavlinkConsts --> QRDetectionResult
-    _MockMavlinkConsts --> Georeferencer
-    _MockMavlinkConsts --> CameraIntrinsics3D
-    _MockMavlinkConsts --> GeoreferenceResult
-    _MockMavlinkConsts --> TelemetrySyncBuffer
-    _MockMavlinkConsts --> TelemetrySnapshot
-    _MockMavlinkConsts --> LocalPersistenceManager
-    _MockMavlinkConsts --> GeoreferencedDetectionRecord
-    _MockMavlinkConsts --> HeatmapEngine
-    _MockMavutil --> BrakeController
-    _MockMavutil --> CameraIntrinsics
-    _MockMavutil --> V4L2CapturePipeline
-    _MockMavutil --> V4L2Config
-    _MockMavutil --> CapturedFrame
-    _MockMavutil --> SmartphoneStreamPipeline
-    _MockMavutil --> SmartphoneCameraConfig
-    _MockMavutil --> WeChatQRDetector
-    _MockMavutil --> QRDetectionResult
-    _MockMavutil --> Georeferencer
-    _MockMavutil --> CameraIntrinsics3D
-    _MockMavutil --> GeoreferenceResult
-    _MockMavutil --> TelemetrySyncBuffer
-    _MockMavutil --> TelemetrySnapshot
-    _MockMavutil --> LocalPersistenceManager
-    _MockMavutil --> GeoreferencedDetectionRecord
-    _MockMavutil --> HeatmapEngine
-    CameraIntrinsics --> _MockMavlinkConsts
-    CameraIntrinsics --> _MockMavutil
-    CameraIntrinsics --> CompanionVisionNode
-    CoveragePlanResult --> ReconStage
-    CoveragePlanResult --> ObservationManager
-    CoverageTracker --> ReconStage
-    CoverageTracker --> ObservationManager
-    AutonomousEdgeMissionFSM --> LocalPersistenceManager
-    AutonomousEdgeMissionFSM --> TestPhase4VisionPerception
-    MissionState --> LocalPersistenceManager
-    MissionState --> TestPhase4VisionPerception
-    CameraIntrinsics3D --> _MockMavlinkConsts
-    CameraIntrinsics3D --> _MockMavutil
-    CameraIntrinsics3D --> CompanionVisionNode
-    CameraIntrinsics3D --> AdversarialGeoreferencingTests
-    CameraIntrinsics3D --> TestMilestone2EdgeVisionAndGeoreferencing
-    CameraIntrinsics3D --> TestPhase4VisionPerception
-    Georeferencer --> _MockMavlinkConsts
-    Georeferencer --> _MockMavutil
-    Georeferencer --> CompanionVisionNode
-    Georeferencer --> AdversarialGeoreferencingTests
-    Georeferencer --> TestMilestone2EdgeVisionAndGeoreferencing
-    Georeferencer --> TestPhase4VisionPerception
-    GeoreferenceResult --> _MockMavlinkConsts
-    GeoreferenceResult --> _MockMavutil
-    GeoreferenceResult --> CompanionVisionNode
-    GeoreferenceResult --> AdversarialGeoreferencingTests
-    GeoreferenceResult --> TestMilestone2EdgeVisionAndGeoreferencing
-    GeoreferenceResult --> TestPhase4VisionPerception
-    GeorefHonestyLevel --> TestPhase4VisionPerception
-    HeatmapEngine --> _MockMavlinkConsts
-    HeatmapEngine --> _MockMavutil
-    HeatmapEngine --> CompanionVisionNode
-    HeatmapEngine --> SpatialGrid
-    HeatmapEngine --> SpatialCell
-    HeatmapEngine --> LayerACoverageStatus
-    HeatmapEngine --> LayerBObstacleStatus
-    HeatmapEngine --> LayerCTargetStatus
-    HeatmapEngine --> CoverageStatus
-    HeatmapEngine --> TargetStatus
-    HeatmapEngine --> TargetManager
-    HeatmapEngine --> TargetRecord
-    HeatmapEngine --> ReconStage
-    HeatmapEngine --> ObservationManager
-    HeatmapEngine --> TestPhase4VisionPerception
-    ObservationManager --> CoveragePlanResult
-    ObservationManager --> CoverageTracker
-    ObservationManager --> HeatmapEngine
-    ObservationManager --> TargetRecord
-    ReconStage --> CoveragePlanResult
-    ReconStage --> CoverageTracker
-    ReconStage --> HeatmapEngine
-    ReconStage --> TargetRecord
-    GeoreferencedDetectionRecord --> _MockMavlinkConsts
-    GeoreferencedDetectionRecord --> _MockMavutil
-    GeoreferencedDetectionRecord --> CompanionVisionNode
-    GeoreferencedDetectionRecord --> TestMilestone2EdgeVisionAndGeoreferencing
-    LocalPersistenceManager --> _MockMavlinkConsts
-    LocalPersistenceManager --> _MockMavutil
-    LocalPersistenceManager --> CompanionVisionNode
-    LocalPersistenceManager --> MissionState
-    LocalPersistenceManager --> AutonomousEdgeMissionFSM
-    LocalPersistenceManager --> TestMilestone2EdgeVisionAndGeoreferencing
-    QRCandidateTracker --> TestPhase4VisionPerception
-    QRDetectionResult --> _MockMavlinkConsts
-    QRDetectionResult --> _MockMavutil
-    QRDetectionResult --> CompanionVisionNode
-    QRDetectionResult --> TestMilestone2EdgeVisionAndGeoreferencing
-    QRDetectionResult --> TestPhase4VisionPerception
-    WeChatQRDetector --> _MockMavlinkConsts
-    WeChatQRDetector --> _MockMavutil
-    WeChatQRDetector --> CompanionVisionNode
-    WeChatQRDetector --> TestMilestone2EdgeVisionAndGeoreferencing
-    WeChatQRDetector --> TestPhase4VisionPerception
-    CoverageStatus --> HeatmapEngine
-    LayerACoverageStatus --> HeatmapEngine
-    LayerACoverageStatus --> TestPhase4VisionPerception
-    LayerBObstacleStatus --> HeatmapEngine
-    LayerBObstacleStatus --> TestPhase4VisionPerception
-    LayerCTargetStatus --> HeatmapEngine
-    LayerCTargetStatus --> TestPhase4VisionPerception
-    SpatialCell --> HeatmapEngine
-    SpatialCell --> TestPhase4VisionPerception
-    SpatialGrid --> HeatmapEngine
-    SpatialGrid --> TestPhase4VisionPerception
-    TargetStatus --> HeatmapEngine
-    CameraState --> CapturedFrame
-    CameraState --> TestPhase4VisionPerception
-    CameraState --> TestCameraPipelineValidation
-    CapturedFrame --> CapturedFrame
-    FrameQualityMetrics --> CapturedFrame
-    FrameQualityMetrics --> TestPhase4VisionPerception
-    SmartphoneCameraConfig --> _MockMavlinkConsts
-    SmartphoneCameraConfig --> _MockMavutil
-    SmartphoneCameraConfig --> CompanionVisionNode
-    SmartphoneCameraConfig --> CapturedFrame
-    SmartphoneCameraConfig --> TestPhase4VisionPerception
-    SmartphoneStreamPipeline --> _MockMavlinkConsts
-    SmartphoneStreamPipeline --> _MockMavutil
-    SmartphoneStreamPipeline --> CompanionVisionNode
-    SmartphoneStreamPipeline --> CapturedFrame
-    SmartphoneStreamPipeline --> TestPhase4VisionPerception
-    StreamSourceType --> CapturedFrame
-    StreamSourceType --> TestPhase4VisionPerception
-    TargetManager --> HeatmapEngine
-    TargetRecord --> HeatmapEngine
-    TargetRecord --> ReconStage
-    TargetRecord --> ObservationManager
-    TelemetrySnapshot --> _MockMavlinkConsts
-    TelemetrySnapshot --> _MockMavutil
-    TelemetrySnapshot --> CompanionVisionNode
-    TelemetrySnapshot --> TestMilestone2EdgeVisionAndGeoreferencing
-    TelemetrySnapshot --> TestPhase4VisionPerception
-    TelemetrySyncBuffer --> _MockMavlinkConsts
-    TelemetrySyncBuffer --> _MockMavutil
-    TelemetrySyncBuffer --> CompanionVisionNode
-    TelemetrySyncBuffer --> TestMilestone2EdgeVisionAndGeoreferencing
-    TelemetrySyncBuffer --> TestPhase4VisionPerception
-    TimeSynchronizationService --> TestPhase4VisionPerception
-    TimeSyncStatus --> TestPhase4VisionPerception
-    TestCameraPipelineValidation --> CameraState
-    TestMilestone2EdgeVisionAndGeoreferencing --> BrakingKinematics
-    TestMilestone2EdgeVisionAndGeoreferencing --> BrakeController
-    TestMilestone2EdgeVisionAndGeoreferencing --> CompanionVisionNode
-    TestMilestone2EdgeVisionAndGeoreferencing --> CameraIntrinsics3D
-    TestMilestone2EdgeVisionAndGeoreferencing --> GeoreferenceResult
-    TestMilestone2EdgeVisionAndGeoreferencing --> Georeferencer
-    TestMilestone2EdgeVisionAndGeoreferencing --> GeoreferencedDetectionRecord
-    TestMilestone2EdgeVisionAndGeoreferencing --> LocalPersistenceManager
-    TestMilestone2EdgeVisionAndGeoreferencing --> QRDetectionResult
-    TestMilestone2EdgeVisionAndGeoreferencing --> WeChatQRDetector
-    TestMilestone2EdgeVisionAndGeoreferencing --> TelemetrySnapshot
-    TestMilestone2EdgeVisionAndGeoreferencing --> TelemetrySyncBuffer
-    TestMilestone2EdgeVisionAndGeoreferencing --> V4L2Config
-    TestMilestone2EdgeVisionAndGeoreferencing --> CapturedFrame
-    TestMilestone2EdgeVisionAndGeoreferencing --> V4L2CapturePipeline
-    TestPhase4VisionPerception --> MockAutopilot
-    TestPhase4VisionPerception --> MissionState
-    TestPhase4VisionPerception --> AutonomousEdgeMissionFSM
-    TestPhase4VisionPerception --> GeorefHonestyLevel
-    TestPhase4VisionPerception --> CameraIntrinsics3D
-    TestPhase4VisionPerception --> GeoreferenceResult
-    TestPhase4VisionPerception --> Georeferencer
-    TestPhase4VisionPerception --> HeatmapEngine
-    TestPhase4VisionPerception --> QRDetectionResult
-    TestPhase4VisionPerception --> QRCandidateTracker
-    TestPhase4VisionPerception --> WeChatQRDetector
-    TestPhase4VisionPerception --> LayerACoverageStatus
-    TestPhase4VisionPerception --> LayerBObstacleStatus
-    TestPhase4VisionPerception --> LayerCTargetStatus
-    TestPhase4VisionPerception --> SpatialCell
-    TestPhase4VisionPerception --> SpatialGrid
-    TestPhase4VisionPerception --> CameraState
-    TestPhase4VisionPerception --> StreamSourceType
-    TestPhase4VisionPerception --> FrameQualityMetrics
-    TestPhase4VisionPerception --> SmartphoneCameraConfig
-    TestPhase4VisionPerception --> SmartphoneStreamPipeline
-    TestPhase4VisionPerception --> TimeSyncStatus
-    TestPhase4VisionPerception --> TelemetrySnapshot
-    TestPhase4VisionPerception --> TimeSynchronizationService
-    TestPhase4VisionPerception --> TelemetrySyncBuffer
-    CapturedFrame --> _MockMavlinkConsts
-    CapturedFrame --> _MockMavutil
-    CapturedFrame --> CompanionVisionNode
-    CapturedFrame --> CapturedFrame
-    CapturedFrame --> CameraState
-    CapturedFrame --> StreamSourceType
-    CapturedFrame --> FrameQualityMetrics
-    CapturedFrame --> SmartphoneCameraConfig
-    CapturedFrame --> SmartphoneStreamPipeline
-    CapturedFrame --> TestMilestone2EdgeVisionAndGeoreferencing
-    V4L2CapturePipeline --> _MockMavlinkConsts
-    V4L2CapturePipeline --> _MockMavutil
-    V4L2CapturePipeline --> CompanionVisionNode
-    V4L2CapturePipeline --> TestMilestone2EdgeVisionAndGeoreferencing
-    V4L2Config --> _MockMavlinkConsts
-    V4L2Config --> _MockMavutil
-    V4L2Config --> CompanionVisionNode
-    V4L2Config --> TestMilestone2EdgeVisionAndGeoreferencing
+    class TestPhase6RestEndpoints {
+        +test_phase6_system_integration.py()
+        +.setUp()
+        +.test_11_fastapi_diagnostics_hardware()
+        +.test_12_fastapi_diagnostics_export()
+        +.test_13_fastapi_cloud_sync_status()
+        +.test_14_fastapi_cloud_receiver_endpoints()
+        +.test_15_flask_diagnostics_endpoints()
+    }
+    class TestQRWorkflowValidation {
+        +test_qr_workflow.py()
+        +.setUp()
+        +.test_01_strict_two_digit_regex_enforcement()
+        +.test_02_four_digit_puzzle_workflow_integration()
+        +.test_03_invalid_ground_puzzle_rejection()
+    }
+    class TestMissionEngine {
+        +test_skycon_master_suite.py()
+        +.setUp()
+        +.test_state_transitions()
+        +.test_5_minute_competition_timeline()
+        +.test_circular_scan_planner()
+        +.test_geofence_breach_detection()
+    }
+    class TestSimpleJsonStore {
+        +test_skycon_master_suite.py()
+        +.setUp()
+        +.tearDown()
+        +.test_atomic_save_and_load()
+        +.test_sha256_checksum()
+        +.test_auto_healing_from_backup()
+        +.test_bounded_mission_history()
+    }
+    class TestSystemRecoveryValidation {
+        +test_system_recovery.py()
+        +.setUp()
+        +.test_01_complete_21_step_e2e_simulation()
+    }
+    class TestMobileHotspotAndReconnection {
+        +test_wifi_hotspot_reconnect.py()
+        +.setUp()
+        +.tearDown()
+        +.test_01_and_02_pi_connects_to_hotspot_and_obtains_internet()
+        +.test_03_and_04_cloud_heartbeat_and_gcs_online_status()
+        +.test_05_and_06_hotspot_off_and_gcs_disconnection_display()
+        +.test_07_pi_continues_local_services_during_outage()
+        +.test_08_and_09_hotspot_on_and_automatic_reconnection()
+        +.test_10_and_11_cloud_heartbeat_resumes_and_spool_drains()
+        +.test_12_laptop_accesses_gcs_from_different_network()
+    }
+    CloudSyncService --> TestMissionUploadValidation
+    CloudSyncService --> TestPhase6HardwareVerification
+    CloudSyncService --> TestPhase6CloudSynchronization
+    CloudSyncService --> TestPhase6RestEndpoints
+    CloudSyncService --> TestPhase6EndToEndMissionFlow
+    CloudSyncService --> TestMobileHotspotAndReconnection
+    CloudSyncService --> TestCloudRecoveryValidation
+    HardwareVerificationService --> TestPhase6HardwareVerification
+    HardwareVerificationService --> TestPhase6CloudSynchronization
+    HardwareVerificationService --> TestPhase6RestEndpoints
+    HardwareVerificationService --> TestPhase6EndToEndMissionFlow
+    SubsystemHealth --> TestPhase6HardwareVerification
+    SubsystemHealth --> TestPhase6CloudSynchronization
+    SubsystemHealth --> TestPhase6RestEndpoints
+    SubsystemHealth --> TestPhase6EndToEndMissionFlow
+    MissionEngine --> TestPhase5MissionNavigation
+    MissionEngine --> TestSimpleJsonStore
+    MissionEngine --> TestMissionEngine
+    NetworkManager --> TestMobileHotspotAndReconnection
+    RouteValidationResult --> TestPhase5MissionNavigation
+    SimpleJsonStore --> TestPhase2Foundation
+    SimpleJsonStore --> TestSimpleJsonStore
+    SimpleJsonStore --> TestMissionEngine
+    HealthState --> TestPhase2Foundation
+    TestCloudRecoveryValidation --> CloudSyncService
+    TestMissionUploadValidation --> CloudSyncService
+    TestPhase2Foundation --> SimpleJsonStore
+    TestPhase2Foundation --> HealthState
+    TestPhase5MissionNavigation --> MissionEngine
+    TestPhase5MissionNavigation --> RouteValidationResult
+    TestPhase6CloudSynchronization --> CloudSyncService
+    TestPhase6CloudSynchronization --> SubsystemHealth
+    TestPhase6CloudSynchronization --> HardwareVerificationService
+    TestPhase6EndToEndMissionFlow --> CloudSyncService
+    TestPhase6EndToEndMissionFlow --> SubsystemHealth
+    TestPhase6EndToEndMissionFlow --> HardwareVerificationService
+    TestPhase6HardwareVerification --> CloudSyncService
+    TestPhase6HardwareVerification --> SubsystemHealth
+    TestPhase6HardwareVerification --> HardwareVerificationService
+    TestPhase6RestEndpoints --> CloudSyncService
+    TestPhase6RestEndpoints --> SubsystemHealth
+    TestPhase6RestEndpoints --> HardwareVerificationService
+    TestMissionEngine --> MissionEngine
+    TestMissionEngine --> SimpleJsonStore
+    TestSimpleJsonStore --> MissionEngine
+    TestSimpleJsonStore --> SimpleJsonStore
+    TestMobileHotspotAndReconnection --> CloudSyncService
+    TestMobileHotspotAndReconnection --> NetworkManager
 ```
 
 ## Relationships
 
-- [[Community 3]] (1174 shared connections)
-- [[Community 2]] (79 shared connections)
-- [[Community 6]] (71 shared connections)
-- [[Community 4]] (48 shared connections)
-- [[Community 7]] (12 shared connections)
-- [[Community 1]] (11 shared connections)
-- [[Community 11]] (3 shared connections)
-- [[Community 10]] (1 shared connections)
-- [[Community 55]] (1 shared connections)
+- [[Community 1]] (247 shared connections)
+- [[Community 3]] (42 shared connections)
+- [[Community 4]] (35 shared connections)
+- [[Community 6]] (15 shared connections)
+- [[unknown]] (1 shared connections)
+- [[Community 22]] (1 shared connections)
+- [[Community 11]] (1 shared connections)
 
 ## Source Files
 
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\cloud_db.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_db.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\cloud_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py)
 - [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\main.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/main.py)
-- [backend\autopilot.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/autopilot.py)
-- [backend\brake_controller.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/brake_controller.py)
-- [backend\companion_vision_node.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/companion_vision_node.py)
-- [backend\config.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/config.py)
-- [backend\coverage_planner.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_planner.py)
-- [backend\coverage_tracker.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/coverage_tracker.py)
-- [backend\drone_config.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/drone_config.py)
-- [backend\fsm.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/fsm.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\route_validator.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/route_validator.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\backend\server.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/server.py)
+- [C:\Antigravityyyyy\pydrone\Skycon_upgrade\tests\validation\test_mission_upload.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/tests/validation/test_mission_upload.py)
+- [backend\cloud_sync.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/cloud_sync.py)
 - [backend\georeferencing.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/georeferencing.py)
-- [backend\heatmap_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/heatmap_engine.py)
-- [backend\localization.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/localization.py)
-- [backend\main.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/main.py)
-- [backend\observation_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/observation_manager.py)
-- [backend\persistence.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/persistence.py)
+- [backend\hardware_verification.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/hardware_verification.py)
+- [backend\mavlink_multiplexer.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mavlink_multiplexer.py)
+- [backend\mission_engine.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/mission_engine.py)
+- [backend\network_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/network_manager.py)
+- [backend\object_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/object_manager.py)
 - [backend\qr_detector.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/qr_detector.py)
+- [backend\simple_json_store.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/simple_json_store.py)
 - [backend\spatial_grid.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/spatial_grid.py)
-- [backend\stream_capture.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/stream_capture.py)
 - [backend\system_health.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/system_health.py)
-- [backend\target_manager.py](file:///C:/Antigravityyyyy/pydrone/Skycon_upgrade/backend/target_manager.py)
 
 ## Audit Trail
 
-- EXTRACTED: 1213 (27%)
-- INFERRED: 3279 (73%)
+- EXTRACTED: 1787 (58%)
+- INFERRED: 1289 (42%)
 - AMBIGUOUS: 0 (0%)
 
 ---
