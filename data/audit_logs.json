@@ -1,8 +1,8 @@
 {
   "_schema_version": "2.0",
   "_collection": "audit_logs",
-  "_updated_at": "2026-11-24T03:33:03.419785+00:00",
-  "_checksum_sha256": "4b30d024d944fc438dbed55cbe9e5bd4d6820d4aea799c3adf56384378b7d975",
+  "_updated_at": "2026-12-11T14:43:11.934195+00:00",
+  "_checksum_sha256": "b30edb133d87548513ace16a4b42bd40c1c4d3b98983acb9f5f543f14fa5a8e3",
   "_data": [
     {
       "timestamp": 1795213548517,
@@ -24074,6 +24074,2605 @@
         "elapsed": 0
       },
       "details": "LANDING -> COMPLETED"
+    },
+    {
+      "timestamp": "2026-12-11T14:38:36.724465+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999916714_94646c",
+        "cmd_id": "CMD_1796999916714_1cbec5",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:36.894332+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999916879_b752e2",
+        "upload_id": "UPL_1796999916714_94646c"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:38.144398+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999918136_68c18f",
+        "cmd_id": "CMD_1796999918136_fb6add",
+        "mission_type": "rectangle",
+        "count": 7
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:38.316489+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999918310_fa679a",
+        "upload_id": "UPL_1796999918136_68c18f"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:38.944329+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999918937_88c098",
+        "cmd_id": "CMD_1796999918937_192e05",
+        "mission_type": "waypoints",
+        "count": 6
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:39.101238+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999919091_1d1ade",
+        "upload_id": "UPL_1796999918937_88c098"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:40.101722+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999920089_c58ad3",
+        "cmd_id": "CMD_1796999920089_c99695",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:40.275810+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999920269_fe2ad7",
+        "cmd_id": "CMD_1796999920269_b99c4e",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:45.824318+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999925816_f52c17",
+        "cmd_id": "CMD_1796999925816_814e8b",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:46.044360+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999926037_5c2cd0",
+        "upload_id": "UPL_1796999925816_f52c17"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:46.885053+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999926874_ea12c1",
+        "cmd_id": "CMD_1796999926874_d6e48f",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:47.016881+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999927009_9edcfa",
+        "upload_id": "UPL_1796999926874_ea12c1"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:47.384373+00:00",
+      "event_type": "RTL_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999927378_ee128f"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:48.268422+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999928261_fe11d8",
+        "cmd_id": "CMD_1796999928261_c100bf",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:48.410863+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999928405_00e8d7",
+        "upload_id": "UPL_1796999928261_fe11d8"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:53.220368+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "TEST_CIRCLE_01",
+        "reason": "Mission configured and validated",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:38:53.285417+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "TEST_CIRCLE_01",
+        "reason": "Mission started by operator",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:38:53.334142+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "TEST_CIRCLE_01",
+        "reason": "Climbing to 10.0m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:38:56.675923+00:00",
+      "event_type": "COORDINATE_PACKAGE_SAVED",
+      "source": "COORDINATE_PACKAGE_MANAGER",
+      "details": {
+        "package_id": "PKG_TEST_01",
+        "version": 1,
+        "created_at_utc": "2026-12-11T14:38:56Z",
+        "source": "LOCAL_VISION",
+        "execution_strategy": "INSPECT_CANDIDATE",
+        "coordinates": [
+          {
+            "lat": 13.0827,
+            "lon": 80.2707,
+            "altitude_m": 10.0,
+            "alt_reference": "AGL",
+            "source_image_id": null,
+            "image_timestamp": null,
+            "vehicle_pose_timestamp": null,
+            "gps_fix_quality": 3,
+            "gps_hdop": 1.0,
+            "ekf_healthy": true,
+            "horizontal_uncertainty_m": 1.0,
+            "vertical_uncertainty_m": 1.0,
+            "camera_calibrated": false,
+            "georef_method": "3D_ATTITUDE_PINHOLE",
+            "confidence_score": 0.85,
+            "consecutive_frames_verified": 3,
+            "quality_state": "APPROXIMATE",
+            "validation_status": "APPROVED",
+            "validation_reasons": [
+              "Altitude 10.0m compliant with envelope [5.0m - 25.0m]",
+              "Autopilot estimator healthy: Fix 3, HDOP 1.00, EKF Nominal",
+              "Multi-frame visual lock confirmed (3 consecutive frames)"
+            ],
+            "rejection_errors": [],
+            "target_label": "TARGET_CANDIDATE",
+            "created_at_utc": "2026-12-11T14:38:56Z"
+          },
+          {
+            "lat": 13.0828,
+            "lon": 80.2708,
+            "altitude_m": 12.0,
+            "alt_reference": "AGL",
+            "source_image_id": null,
+            "image_timestamp": null,
+            "vehicle_pose_timestamp": null,
+            "gps_fix_quality": 3,
+            "gps_hdop": 1.0,
+            "ekf_healthy": true,
+            "horizontal_uncertainty_m": 1.0,
+            "vertical_uncertainty_m": 1.0,
+            "camera_calibrated": false,
+            "georef_method": "3D_ATTITUDE_PINHOLE",
+            "confidence_score": 0.85,
+            "consecutive_frames_verified": 3,
+            "quality_state": "APPROXIMATE",
+            "validation_status": "APPROVED",
+            "validation_reasons": [
+              "Altitude 12.0m compliant with envelope [5.0m - 25.0m]",
+              "Autopilot estimator healthy: Fix 3, HDOP 1.00, EKF Nominal",
+              "Multi-frame visual lock confirmed (3 consecutive frames)"
+            ],
+            "rejection_errors": [],
+            "target_label": "TARGET_CANDIDATE",
+            "created_at_utc": "2026-12-11T14:38:56Z"
+          }
+        ],
+        "checksum_sha256": "c47eee80414175595c57e18cc1ef84d98dde25f8a372ff424a2d9a9577fb3930",
+        "is_validated_by_companion": true,
+        "validation_passed": true,
+        "validation_notes": [],
+        "rejection_reasons": []
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:56.742444+00:00",
+      "event_type": "COORDINATE_PACKAGE_SAVED",
+      "source": "COORDINATE_PACKAGE_MANAGER",
+      "details": {
+        "package_id": "PKG_MAV_01",
+        "version": 2,
+        "created_at_utc": "2026-12-11T14:38:56Z",
+        "source": "LOCAL_VISION",
+        "execution_strategy": "INSPECT_CANDIDATE",
+        "coordinates": [
+          {
+            "lat": 13.0827,
+            "lon": 80.2707,
+            "altitude_m": 10.0,
+            "alt_reference": "AGL",
+            "source_image_id": null,
+            "image_timestamp": null,
+            "vehicle_pose_timestamp": null,
+            "gps_fix_quality": 3,
+            "gps_hdop": 1.0,
+            "ekf_healthy": true,
+            "horizontal_uncertainty_m": 1.0,
+            "vertical_uncertainty_m": 1.0,
+            "camera_calibrated": false,
+            "georef_method": "3D_ATTITUDE_PINHOLE",
+            "confidence_score": 0.85,
+            "consecutive_frames_verified": 3,
+            "quality_state": "APPROXIMATE",
+            "validation_status": "APPROVED",
+            "validation_reasons": [
+              "Altitude 10.0m compliant with envelope [5.0m - 25.0m]",
+              "Autopilot estimator healthy: Fix 3, HDOP 1.00, EKF Nominal",
+              "Multi-frame visual lock confirmed (3 consecutive frames)"
+            ],
+            "rejection_errors": [],
+            "target_label": "TARGET_A",
+            "created_at_utc": "2026-12-11T14:38:56Z"
+          }
+        ],
+        "checksum_sha256": "9b10679cd08c64b6fb2aa5956ab2fc4c2184021e74a85a1ae31150d4f0396d45",
+        "is_validated_by_companion": true,
+        "validation_passed": true,
+        "validation_notes": [],
+        "rejection_reasons": []
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.031955+00:00",
+      "event_type": "AUTH_FAILED",
+      "source": "AUTH",
+      "details": {
+        "username": "admin"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.139939+00:00",
+      "event_type": "AUTH_SUCCESS",
+      "source": "AUTH",
+      "details": {
+        "username": "admin",
+        "role": "OPERATOR"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.497523+00:00",
+      "event_type": "MOTOR_ARM_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "armed": true,
+        "force": false,
+        "cmd_id": "CMD_1796999937489_e7ec72"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.705604+00:00",
+      "event_type": "MOTOR_ARM_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "armed": true,
+        "force": false,
+        "cmd_id": "CMD_1796999937702_a5f9be"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.776710+00:00",
+      "event_type": "TAKEOFF_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "target_altitude_m": 10.0,
+        "cmd_id": "CMD_1796999937770_956861"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.831700+00:00",
+      "event_type": "FLIGHT_MODE_SWITCH_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "mode": "GUIDED",
+        "cmd_id": "CMD_1796999937826_dfc9c3"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.884247+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: TEST_FAILSAFE",
+        "elapsed": 0
+      },
+      "details": "IDLE -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:38:57.949276+00:00",
+      "event_type": "EMERGENCY_RTL_RELAY",
+      "source": "SAFETY",
+      "details": {
+        "reason": "TEST_FAILSAFE",
+        "cmd_id": "CMD_1796999937942_7dc556"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:20.695134+00:00",
+      "event_type": "QR_DETECTED",
+      "source": "VISION",
+      "details": {
+        "code": "42",
+        "lat": 13.0827,
+        "lon": 80.2707
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:20.793423+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": null,
+        "marshalId": "CHIEF_MARSHAL_01",
+        "signature": "SIGNATURE_OK"
+      },
+      "details": "Marshal 'CHIEF_MARSHAL_01' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:20.853644+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Checks started",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:20.911625+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "All pre-arm checks pass",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:20.967737+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Armed",
+        "elapsed": 0
+      },
+      "details": "READY -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.028241+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Climbing",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.086051+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target reached",
+        "elapsed": 0
+      },
+      "details": "TAKING_OFF -> CLIMBING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.146597+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Executing boustrophedon sweep",
+        "elapsed": 0
+      },
+      "details": "CLIMBING -> SCANNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.209200+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Cuboid box identified",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> TARGET_INSPECTION"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.262139+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '42'",
+        "elapsed": 0
+      },
+      "details": "TARGET_INSPECTION -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.330015+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '42' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.406002+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.470537+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '07'",
+        "elapsed": 0
+      },
+      "details": "IDLE -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.539602+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '07' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.613367+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.673753+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Mission started by operator",
+        "elapsed": 0
+      },
+      "details": "IDLE -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.731434+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Climbing to 10.0m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.791350+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Mission timeout reached. Safe recovery RTL.",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.852731+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: Geofence breach: Geofence breached! Distance outside: 761.7m",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:21.944796+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": null,
+        "marshalId": "MARSHAL_42",
+        "signature": "OFFICIAL_AUTH"
+      },
+      "details": "Marshal 'MARSHAL_42' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.008438+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: TEST_ABORT",
+        "elapsed": 0
+      },
+      "details": "FAILSAFE -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.081613+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": null,
+        "marshalId": "OFFICIAL_MARSHAL_01",
+        "signature": "SIG_VALID_2026"
+      },
+      "details": "Marshal 'OFFICIAL_MARSHAL_01' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.146569+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Preflight checks initiated",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.207565+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Preflight checks passed",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.270607+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Pilot commands arm",
+        "elapsed": 0
+      },
+      "details": "READY -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.335201+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Autonomous takeoff commanded",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.404216+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Ascending to cruise altitude",
+        "elapsed": 0
+      },
+      "details": "TAKING_OFF -> CLIMBING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.470538+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Commencing boustrophedon sweep",
+        "elapsed": 0
+      },
+      "details": "CLIMBING -> SCANNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.538185+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target cuboid detected in FOV",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> TARGET_INSPECTION"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.607201+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '42'",
+        "elapsed": 0
+      },
+      "details": "TARGET_INSPECTION -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.675099+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '42' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.741255+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.800519+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Touchdown descent",
+        "elapsed": 0
+      },
+      "details": "RETURNING -> LANDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:22.865950+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Sortie complete, disarmed",
+        "elapsed": 0
+      },
+      "details": "LANDING -> COMPLETED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:23.103906+00:00",
+      "event_type": "MISSION_STAGE_ADVANCE",
+      "source": "CLOUD_INGEST",
+      "details": {
+        "stage": "SEARCHING"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:23.264359+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: API_EMERGENCY_RTL",
+        "elapsed": 0
+      },
+      "details": "COMPLETED -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:23.375709+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Mission started by operator",
+        "elapsed": 0
+      },
+      "details": "IDLE -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:23.436046+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Climbing to 10.0m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:23.505039+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Operator started checks",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:23.562627+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "All checks passed",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:23.621563+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Safety abort",
+        "elapsed": 0
+      },
+      "details": "READY -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.060917+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999964054_2b500f",
+        "cmd_id": "CMD_1796999964054_0e2363",
+        "mission_type": "circle",
+        "count": 27
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.136252+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999964129_c39ac4",
+        "cmd_id": "CMD_1796999964129_0c3f46",
+        "mission_type": "rectangle",
+        "count": 7
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.215839+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999964206_24325a",
+        "cmd_id": "CMD_1796999964206_d5dd5a",
+        "mission_type": "custom",
+        "count": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.374717+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999964369_ec233e",
+        "cmd_id": "CMD_1796999964369_fb200f",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.494425+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999964489_27c1d5",
+        "cmd_id": "CMD_1796999964489_8bf7fe",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.601475+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999964595_014814",
+        "upload_id": "UPL_1796999964489_27c1d5"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.810179+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999964804_a0ff2c",
+        "cmd_id": "CMD_1796999964804_a7ea5b",
+        "mission_type": "waypoints",
+        "count": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.877446+00:00",
+      "event_type": "RTL_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999964867_fa45b9"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:24.951935+00:00",
+      "event_type": "LAND_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999964944_c3f183"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:25.019689+00:00",
+      "event_type": "MOTOR_DISARM_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999965013_f7b4e2"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:25.087776+00:00",
+      "event_type": "FLIGHT_MODE_SWITCH_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "mode": "LOITER",
+        "cmd_id": "CMD_1796999965081_0df397"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:27.172382+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999967163_ade906",
+        "cmd_id": "CMD_1796999967163_9e924c",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:27.245506+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999967238_932582",
+        "cmd_id": "CMD_1796999967238_7a5d55",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:27.363416+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999967360_cd3679",
+        "cmd_id": "CMD_1796999967360_b9632f",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:27.429134+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999967425_814811",
+        "cmd_id": "CMD_1796999967425_c30e17",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:27.498819+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999967494_3b5fc8",
+        "cmd_id": "CMD_1796999967494_da30ee",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:27.609713+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999967604_7655a4",
+        "cmd_id": "CMD_1796999967604_ddc69b",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:27.714528+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999967712_86ecf2",
+        "cmd_id": "CMD_1796999967712_b593b3",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:28.186000+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999968177_c2aea8",
+        "cmd_id": "CMD_1796999968177_aa94e4",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:28.260833+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999968254_042d5a",
+        "cmd_id": "CMD_1796999968254_a928f1",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:28.341672+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999968326_73746a",
+        "cmd_id": "CMD_1796999968326_ded0dd",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:28.465493+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999968455_d8da46",
+        "cmd_id": "CMD_1796999968455_dad3d8",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:28.532902+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999968528_d21590",
+        "cmd_id": "CMD_1796999968528_adaded",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:28.594545+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999968588_5b669b",
+        "cmd_id": "CMD_1796999968588_f70d5b",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:29.534161+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Offline start",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:29.607663+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:29.673324+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Service restart recovery",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:29.880658+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "up_test_pa_01",
+        "cmd_id": "CMD_1796999969875_cbf954",
+        "mission_type": "custom",
+        "count": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:36.535257+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999976526_598879",
+        "cmd_id": "CMD_1796999976526_e95e1c",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:36.663087+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999976654_07b692",
+        "upload_id": "UPL_1796999976526_598879"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:37.137599+00:00",
+      "event_type": "RTL_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999977129_0a7ec5"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:37.753245+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '56'",
+        "elapsed": 0
+      },
+      "details": "IDLE -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:37.822499+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '56' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:37.902169+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:37.955376+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Mission configured and validated",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.021021+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "marshalId": "CHIEF_MARSHAL_2026",
+        "signature": "AUTH_SIG_OK"
+      },
+      "details": "Marshal 'CHIEF_MARSHAL_2026' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.072905+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Pre-arm pass",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.132451+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Armed by pilot",
+        "elapsed": 0
+      },
+      "details": "READY -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.200578+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Climbing to 10m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.261576+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Altitude reached",
+        "elapsed": 0
+      },
+      "details": "TAKING_OFF -> CLIMBING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.318471+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Boustrophedon sweep active",
+        "elapsed": 0
+      },
+      "details": "CLIMBING -> SCANNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.378161+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Target cuboid in FOV",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> TARGET_INSPECTION"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.433498+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Target verified with 2-digit aerial code: '73'",
+        "elapsed": 0
+      },
+      "details": "TARGET_INSPECTION -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.507003+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Aerial QR '73' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.586916+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.650060+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Touchdown descent",
+        "elapsed": 0
+      },
+      "details": "RETURNING -> LANDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:38.714181+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Disarmed on ground",
+        "elapsed": 0
+      },
+      "details": "LANDING -> COMPLETED"
+    },
+    {
+      "timestamp": "2026-12-11T14:39:59.131557+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1796999999124_a42581",
+        "cmd_id": "CMD_1796999999124_02476e",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:39:59.305613+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1796999999294_e98b99",
+        "upload_id": "UPL_1796999999124_a42581"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:00.528305+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000000526_c14d39",
+        "cmd_id": "CMD_1797000000526_dc0a0f",
+        "mission_type": "rectangle",
+        "count": 7
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:00.659359+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000000654_b9e1ee",
+        "upload_id": "UPL_1797000000526_c14d39"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:01.419422+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000001409_53e749",
+        "cmd_id": "CMD_1797000001409_399622",
+        "mission_type": "waypoints",
+        "count": 6
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:01.584466+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000001581_e734af",
+        "upload_id": "UPL_1797000001409_53e749"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:02.575090+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000002568_25f5cd",
+        "cmd_id": "CMD_1797000002568_d7e3fd",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:02.752207+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000002744_d2b5e4",
+        "cmd_id": "CMD_1797000002744_6c107e",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:08.276626+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000008264_0b40b3",
+        "cmd_id": "CMD_1797000008264_5458db",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:08.435678+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000008428_6df6df",
+        "upload_id": "UPL_1797000008264_0b40b3"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:09.294227+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000009284_e03e10",
+        "cmd_id": "CMD_1797000009284_ede7c3",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:09.500632+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000009491_f4e52f",
+        "upload_id": "UPL_1797000009284_e03e10"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:09.948903+00:00",
+      "event_type": "RTL_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000009942_2ba1c0"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:10.842157+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000010834_6e35d2",
+        "cmd_id": "CMD_1797000010834_3e3242",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:10.984403+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000010976_2ac4ca",
+        "upload_id": "UPL_1797000010834_6e35d2"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:15.877290+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "TEST_CIRCLE_01",
+        "reason": "Mission configured and validated",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:15.939918+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "TEST_CIRCLE_01",
+        "reason": "Mission started by operator",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:15.997755+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "TEST_CIRCLE_01",
+        "reason": "Climbing to 10.0m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:18.683003+00:00",
+      "event_type": "COORDINATE_PACKAGE_SAVED",
+      "source": "COORDINATE_PACKAGE_MANAGER",
+      "details": {
+        "package_id": "PKG_TEST_01",
+        "version": 1,
+        "created_at_utc": "2026-12-11T14:40:18Z",
+        "source": "LOCAL_VISION",
+        "execution_strategy": "INSPECT_CANDIDATE",
+        "coordinates": [
+          {
+            "lat": 13.0827,
+            "lon": 80.2707,
+            "altitude_m": 10.0,
+            "alt_reference": "AGL",
+            "source_image_id": null,
+            "image_timestamp": null,
+            "vehicle_pose_timestamp": null,
+            "gps_fix_quality": 3,
+            "gps_hdop": 1.0,
+            "ekf_healthy": true,
+            "horizontal_uncertainty_m": 1.0,
+            "vertical_uncertainty_m": 1.0,
+            "camera_calibrated": false,
+            "georef_method": "3D_ATTITUDE_PINHOLE",
+            "confidence_score": 0.85,
+            "consecutive_frames_verified": 3,
+            "quality_state": "APPROXIMATE",
+            "validation_status": "APPROVED",
+            "validation_reasons": [
+              "Altitude 10.0m compliant with envelope [5.0m - 25.0m]",
+              "Autopilot estimator healthy: Fix 3, HDOP 1.00, EKF Nominal",
+              "Multi-frame visual lock confirmed (3 consecutive frames)"
+            ],
+            "rejection_errors": [],
+            "target_label": "TARGET_CANDIDATE",
+            "created_at_utc": "2026-12-11T14:40:18Z"
+          },
+          {
+            "lat": 13.0828,
+            "lon": 80.2708,
+            "altitude_m": 12.0,
+            "alt_reference": "AGL",
+            "source_image_id": null,
+            "image_timestamp": null,
+            "vehicle_pose_timestamp": null,
+            "gps_fix_quality": 3,
+            "gps_hdop": 1.0,
+            "ekf_healthy": true,
+            "horizontal_uncertainty_m": 1.0,
+            "vertical_uncertainty_m": 1.0,
+            "camera_calibrated": false,
+            "georef_method": "3D_ATTITUDE_PINHOLE",
+            "confidence_score": 0.85,
+            "consecutive_frames_verified": 3,
+            "quality_state": "APPROXIMATE",
+            "validation_status": "APPROVED",
+            "validation_reasons": [
+              "Altitude 12.0m compliant with envelope [5.0m - 25.0m]",
+              "Autopilot estimator healthy: Fix 3, HDOP 1.00, EKF Nominal",
+              "Multi-frame visual lock confirmed (3 consecutive frames)"
+            ],
+            "rejection_errors": [],
+            "target_label": "TARGET_CANDIDATE",
+            "created_at_utc": "2026-12-11T14:40:18Z"
+          }
+        ],
+        "checksum_sha256": "d47775df9b74aca7c8a113bf632ba885b8a688de867fad11577a85b5d6edf4ec",
+        "is_validated_by_companion": true,
+        "validation_passed": true,
+        "validation_notes": [],
+        "rejection_reasons": []
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:18.747647+00:00",
+      "event_type": "COORDINATE_PACKAGE_SAVED",
+      "source": "COORDINATE_PACKAGE_MANAGER",
+      "details": {
+        "package_id": "PKG_MAV_01",
+        "version": 2,
+        "created_at_utc": "2026-12-11T14:40:18Z",
+        "source": "LOCAL_VISION",
+        "execution_strategy": "INSPECT_CANDIDATE",
+        "coordinates": [
+          {
+            "lat": 13.0827,
+            "lon": 80.2707,
+            "altitude_m": 10.0,
+            "alt_reference": "AGL",
+            "source_image_id": null,
+            "image_timestamp": null,
+            "vehicle_pose_timestamp": null,
+            "gps_fix_quality": 3,
+            "gps_hdop": 1.0,
+            "ekf_healthy": true,
+            "horizontal_uncertainty_m": 1.0,
+            "vertical_uncertainty_m": 1.0,
+            "camera_calibrated": false,
+            "georef_method": "3D_ATTITUDE_PINHOLE",
+            "confidence_score": 0.85,
+            "consecutive_frames_verified": 3,
+            "quality_state": "APPROXIMATE",
+            "validation_status": "APPROVED",
+            "validation_reasons": [
+              "Altitude 10.0m compliant with envelope [5.0m - 25.0m]",
+              "Autopilot estimator healthy: Fix 3, HDOP 1.00, EKF Nominal",
+              "Multi-frame visual lock confirmed (3 consecutive frames)"
+            ],
+            "rejection_errors": [],
+            "target_label": "TARGET_A",
+            "created_at_utc": "2026-12-11T14:40:18Z"
+          }
+        ],
+        "checksum_sha256": "b930a8a1205bcc0a12cc48409641707aa933999cae10e718e133c14a028a4d41",
+        "is_validated_by_companion": true,
+        "validation_passed": true,
+        "validation_notes": [],
+        "rejection_reasons": []
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.019870+00:00",
+      "event_type": "AUTH_FAILED",
+      "source": "AUTH",
+      "details": {
+        "username": "admin"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.122586+00:00",
+      "event_type": "AUTH_SUCCESS",
+      "source": "AUTH",
+      "details": {
+        "username": "admin",
+        "role": "OPERATOR"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.477474+00:00",
+      "event_type": "MOTOR_ARM_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "armed": true,
+        "force": false,
+        "cmd_id": "CMD_1797000019470_297a66"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.694263+00:00",
+      "event_type": "MOTOR_ARM_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "armed": true,
+        "force": false,
+        "cmd_id": "CMD_1797000019687_3f9da3"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.754867+00:00",
+      "event_type": "TAKEOFF_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "target_altitude_m": 10.0,
+        "cmd_id": "CMD_1797000019748_f1ce4d"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.816660+00:00",
+      "event_type": "FLIGHT_MODE_SWITCH_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "mode": "GUIDED",
+        "cmd_id": "CMD_1797000019810_96134a"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.871144+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: TEST_FAILSAFE",
+        "elapsed": 0
+      },
+      "details": "IDLE -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:19.926171+00:00",
+      "event_type": "EMERGENCY_RTL_RELAY",
+      "source": "SAFETY",
+      "details": {
+        "reason": "TEST_FAILSAFE",
+        "cmd_id": "CMD_1797000019920_060c67"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.481629+00:00",
+      "event_type": "QR_DETECTED",
+      "source": "VISION",
+      "details": {
+        "code": "42",
+        "lat": 13.0827,
+        "lon": 80.2707
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.574388+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": null,
+        "marshalId": "CHIEF_MARSHAL_01",
+        "signature": "SIGNATURE_OK"
+      },
+      "details": "Marshal 'CHIEF_MARSHAL_01' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.634424+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Checks started",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.702050+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "All pre-arm checks pass",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.768891+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Armed",
+        "elapsed": 0
+      },
+      "details": "READY -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.832519+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Climbing",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.895910+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target reached",
+        "elapsed": 0
+      },
+      "details": "TAKING_OFF -> CLIMBING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:42.955362+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Executing boustrophedon sweep",
+        "elapsed": 0
+      },
+      "details": "CLIMBING -> SCANNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.014628+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Cuboid box identified",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> TARGET_INSPECTION"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.078747+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '42'",
+        "elapsed": 0
+      },
+      "details": "TARGET_INSPECTION -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.143556+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '42' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.216828+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.285670+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '07'",
+        "elapsed": 0
+      },
+      "details": "IDLE -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.348851+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '07' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.419701+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.484806+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Mission started by operator",
+        "elapsed": 0
+      },
+      "details": "IDLE -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.546663+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Climbing to 10.0m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.613064+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Mission timeout reached. Safe recovery RTL.",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.672194+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: Geofence breach: Geofence breached! Distance outside: 761.7m",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.768669+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": null,
+        "marshalId": "MARSHAL_42",
+        "signature": "OFFICIAL_AUTH"
+      },
+      "details": "Marshal 'MARSHAL_42' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.839753+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: TEST_ABORT",
+        "elapsed": 0
+      },
+      "details": "FAILSAFE -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.916046+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": null,
+        "marshalId": "OFFICIAL_MARSHAL_01",
+        "signature": "SIG_VALID_2026"
+      },
+      "details": "Marshal 'OFFICIAL_MARSHAL_01' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:43.982140+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Preflight checks initiated",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.040232+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Preflight checks passed",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.107078+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Pilot commands arm",
+        "elapsed": 0
+      },
+      "details": "READY -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.174910+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Autonomous takeoff commanded",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.234916+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Ascending to cruise altitude",
+        "elapsed": 0
+      },
+      "details": "TAKING_OFF -> CLIMBING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.299721+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Commencing boustrophedon sweep",
+        "elapsed": 0
+      },
+      "details": "CLIMBING -> SCANNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.366496+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target cuboid detected in FOV",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> TARGET_INSPECTION"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.426473+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '42'",
+        "elapsed": 0
+      },
+      "details": "TARGET_INSPECTION -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.498234+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '42' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.573763+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.641663+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Touchdown descent",
+        "elapsed": 0
+      },
+      "details": "RETURNING -> LANDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.709347+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Sortie complete, disarmed",
+        "elapsed": 0
+      },
+      "details": "LANDING -> COMPLETED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:44.938835+00:00",
+      "event_type": "MISSION_STAGE_ADVANCE",
+      "source": "CLOUD_INGEST",
+      "details": {
+        "stage": "SEARCHING"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:45.127783+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Emergency RTL triggered: API_EMERGENCY_RTL",
+        "elapsed": 0
+      },
+      "details": "COMPLETED -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:45.249236+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Mission started by operator",
+        "elapsed": 0
+      },
+      "details": "IDLE -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:45.316875+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Climbing to 10.0m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:45.394577+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Operator started checks",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:45.452236+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "All checks passed",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:45.521284+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Safety abort",
+        "elapsed": 0
+      },
+      "details": "READY -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.008910+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000046006_e7e0d4",
+        "cmd_id": "CMD_1797000046006_a373ca",
+        "mission_type": "circle",
+        "count": 27
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.103301+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000046089_846985",
+        "cmd_id": "CMD_1797000046089_b9a3f1",
+        "mission_type": "rectangle",
+        "count": 7
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.179780+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000046174_90c070",
+        "cmd_id": "CMD_1797000046174_3fac13",
+        "mission_type": "custom",
+        "count": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.353852+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000046341_8859ac",
+        "cmd_id": "CMD_1797000046341_03f892",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.480927+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000046474_c3334d",
+        "cmd_id": "CMD_1797000046474_3cd2fd",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.584469+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000046579_4c75ec",
+        "upload_id": "UPL_1797000046474_c3334d"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.794528+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000046789_c4bd11",
+        "cmd_id": "CMD_1797000046789_5741f1",
+        "mission_type": "waypoints",
+        "count": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.865455+00:00",
+      "event_type": "RTL_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000046860_8802e4"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:46.941397+00:00",
+      "event_type": "LAND_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000046934_36bab2"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:47.016285+00:00",
+      "event_type": "MOTOR_DISARM_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000047010_52c21f"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:47.092261+00:00",
+      "event_type": "FLIGHT_MODE_SWITCH_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "mode": "LOITER",
+        "cmd_id": "CMD_1797000047084_ad7a95"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.065179+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049059_248070",
+        "cmd_id": "CMD_1797000049059_b6cb67",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.135280+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049128_9033b2",
+        "cmd_id": "CMD_1797000049128_0bfc55",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.115336+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049108_6245a8",
+        "cmd_id": "CMD_1797000049108_0cb42a",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.281501+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049278_435c61",
+        "cmd_id": "CMD_1797000049278_c71a31",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.106587+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049099_f3445f",
+        "cmd_id": "CMD_1797000049099_52bbb3",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.589719+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049578_2bb80c",
+        "cmd_id": "CMD_1797000049578_878793",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.710907+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049703_35461a",
+        "cmd_id": "CMD_1797000049703_422f20",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.879570+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049874_5b494c",
+        "cmd_id": "CMD_1797000049874_6bc525",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.829934+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049809_be4074",
+        "cmd_id": "CMD_1797000049809_77c448",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.068045+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050044_fd0e15",
+        "cmd_id": "CMD_1797000050044_89b746",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.137584+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050132_42eb8f",
+        "cmd_id": "CMD_1797000050132_674654",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.224165+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050207_300148",
+        "cmd_id": "CMD_1797000050207_a2e145",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.284982+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050278_79ce69",
+        "cmd_id": "CMD_1797000050278_32630c",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:49.779488+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000049771_7af158",
+        "cmd_id": "CMD_1797000049771_a71c2b",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.415212+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050408_93db4f",
+        "cmd_id": "CMD_1797000050408_76a611",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.533296+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050528_e25265",
+        "cmd_id": "CMD_1797000050528_73ecad",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.598497+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050589_c632b3",
+        "cmd_id": "CMD_1797000050589_797ec9",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:50.666066+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000050660_59d7e0",
+        "cmd_id": "CMD_1797000050660_eeb156",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:51.436667+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Offline start",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:51.509685+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:51.577093+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Service restart recovery",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> FAILSAFE"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:51.787509+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "up_test_pa_01",
+        "cmd_id": "CMD_1797000051784_c74519",
+        "mission_type": "custom",
+        "count": 4
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:58.451793+00:00",
+      "event_type": "MISSION_UPLOAD_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "upload_id": "UPL_1797000058444_4467c3",
+        "cmd_id": "CMD_1797000058444_8385ad",
+        "mission_type": "circle",
+        "count": 15
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:58.580653+00:00",
+      "event_type": "MISSION_EXECUTE_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000058574_4a85cc",
+        "upload_id": "UPL_1797000058444_4467c3"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:59.002612+00:00",
+      "event_type": "RTL_RELAY",
+      "source": "OPERATOR",
+      "details": {
+        "cmd_id": "CMD_1797000058996_54f3e3"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:40:59.664147+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Target verified with 2-digit aerial code: '56'",
+        "elapsed": 0
+      },
+      "details": "IDLE -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:59.733885+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Aerial QR '56' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:59.812488+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": null,
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:59.878907+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Mission configured and validated",
+        "elapsed": 0
+      },
+      "details": "IDLE -> PREFLIGHT"
+    },
+    {
+      "timestamp": "2026-12-11T14:40:59.943281+00:00",
+      "event_type": "MARSHAL_AUTH",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "marshalId": "CHIEF_MARSHAL_2026",
+        "signature": "AUTH_SIG_OK"
+      },
+      "details": "Marshal 'CHIEF_MARSHAL_2026' authorized"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.002644+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Pre-arm pass",
+        "elapsed": 0
+      },
+      "details": "PREFLIGHT -> READY"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.083635+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Armed by pilot",
+        "elapsed": 0
+      },
+      "details": "READY -> ARMED"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.152640+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Climbing to 10m",
+        "elapsed": 0
+      },
+      "details": "ARMED -> TAKING_OFF"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.214714+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Altitude reached",
+        "elapsed": 0
+      },
+      "details": "TAKING_OFF -> CLIMBING"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.278840+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Boustrophedon sweep active",
+        "elapsed": 0
+      },
+      "details": "CLIMBING -> SCANNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.345039+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Target cuboid in FOV",
+        "elapsed": 0
+      },
+      "details": "SCANNING -> TARGET_INSPECTION"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.417663+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Target verified with 2-digit aerial code: '73'",
+        "elapsed": 0
+      },
+      "details": "TARGET_INSPECTION -> QR_DETECTED"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.486481+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Aerial QR '73' confirmed. Awaiting ground operative 2-digit puzzle completion.",
+        "elapsed": 0
+      },
+      "details": "QR_DETECTED -> TASK_PENDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.566420+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Package retrieved. Executing autonomous RTL to finish zone.",
+        "elapsed": 0
+      },
+      "details": "TASK_PENDING -> RETURNING"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.633807+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Touchdown descent",
+        "elapsed": 0
+      },
+      "details": "RETURNING -> LANDING"
+    },
+    {
+      "timestamp": "2026-12-11T14:41:00.709207+00:00",
+      "event_type": "STATE_TRANSITION",
+      "source": {
+        "missionId": "ADDC_E2E_21STEP",
+        "reason": "Disarmed on ground",
+        "elapsed": 0
+      },
+      "details": "LANDING -> COMPLETED"
+    },
+    {
+      "timestamp": "2026-12-11T14:42:58.648261+00:00",
+      "event_type": "MOTOR_ARM_REFUSED",
+      "source": "SAFETY",
+      "details": {
+        "reason": "ALLOW_PHYSICAL_ARMING_FALSE"
+      }
+    },
+    {
+      "timestamp": "2026-12-11T14:43:11.925138+00:00",
+      "event_type": "MOTOR_ARM_REFUSED",
+      "source": "SAFETY",
+      "details": {
+        "reason": "ALLOW_PHYSICAL_ARMING_FALSE"
+      }
     }
   ]
 }

@@ -229,12 +229,15 @@ def drone_arm():
             "detail": {"status": "QUEUED_FOR_COMPANION", "cmd_id": cmd_id, "armed": arm},
         }, code=200)
 
-    # Check bench safety lock unless force=True
-    if arm and not settings.ALLOW_PHYSICAL_ARMING and not force:
-        logger.info("[MAVLinkMultiplexer] Motors ARMED (force=False / Safety bench override active)")
-        mavlink_mux.arm_motors_verified(True, force=True)
-        json_store.log_event("MOTOR_ARMED", {"bench_mode": True}, source="OPERATOR")
-        return api_response(data={"armed": True, "note": "Armed in bench simulation mode", "status_detail": "BENCH_SIMULATION"}, code=200)
+    # Refuse physical arming when bench safety lock is active (never force-arm)
+    if arm and not settings.ALLOW_PHYSICAL_ARMING:
+        logger.warning("[Safety] Arming refused: ALLOW_PHYSICAL_ARMING is False (bench safety lock)")
+        json_store.log_event("MOTOR_ARM_REFUSED", {"reason": "ALLOW_PHYSICAL_ARMING_FALSE"}, source="SAFETY")
+        return api_response(
+            data={"armed": False, "detail": "ARMING_DISABLED_ON_BENCH"},
+            error="Arming disabled by bench safety lock (ALLOW_PHYSICAL_ARMING=False)",
+            code=403,
+        )
 
     res = mavlink_mux.arm_motors_verified(arm, force=force)
     success = res.get("confirmed", False) or res["status"] in ("STATE_CONFIRMED", "COMMAND_ACKNOWLEDGED")

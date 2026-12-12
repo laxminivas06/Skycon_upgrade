@@ -1,0 +1,28 @@
+# SKYCON ADDC 2026 — Competition Arena & Mission Configuration
+# Every unconfirmed organizer/hardware value is marked with: # CONFIRM WITH ORGANIZERS
+
+arena_mode: outdoor_gps        # outdoor_gps | indoor_flow
+launch_point: assigned_at_event
+
+recon_area:
+  shape: rectangle             # rectangle
+  width_m: 30.0                # CONFIRM WITH ORGANIZERS ([ARENA_W])
+  length_m: 20.0               # CONFIRM WITH ORGANIZERS ([ARENA_L])
+
+max_alt_m: 15.0                # CONFIRM WITH ORGANIZERS ([MAX_ALT])
+search_alt_m: 3.0
+decode_alt_m: 2.0
+
+qr_side_m: 0.25                # CONFIRM WITH ORGANIZERS ([QR_SIZE])
+qr_payload_format: auto        # auto = accept any text, extract two digits
+digit_order: uav_first         # uav_first | uav_last (operator can swap in the UI)
+
+mission_hard_rtl_s: 260        # force return at T+4:20
+prep_time_s: 120
+landing_zone_radius_m: 3.0     # CONFIRM WITH ORGANIZERS ([LZ_R])
+
+camera:
+  fov_h_deg: 68.0              # CONFIRM WITH ORGANIZERS ([FOV])
+  fov_v_deg: 54.0              # CONFIRM WITH ORGANIZERS
+  width: 1280
+  height: 720

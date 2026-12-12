@@ -35,6 +35,11 @@ from pymavlink.dialects.v20 import ardupilotmega as apm
 
 from backend.settings import settings
 
+try:
+    from .telemetry_sync import TelemetrySyncBuffer
+except (ImportError, ValueError):
+    from backend.telemetry_sync import TelemetrySyncBuffer  # type: ignore
+
 logger = logging.getLogger("MAVLinkMultiplexer")
 
 
@@ -150,12 +155,22 @@ class MavlinkMultiplexer:
         baud: Optional[int] = None,
         master_factory: Optional[Callable[[str, int], Any]] = None,
     ):
+        env_sim = os.environ.get("SKYCON_SIM", "False").lower() in ("true", "1", "yes")
+        env_sitl = os.environ.get("SKYCON_SITL_URL", "udp:127.0.0.1:14550").strip()
         env_port = os.environ.get("SKYCON_MAVLINK_PORT", "").strip()
         env_baud = os.environ.get("SKYCON_MAVLINK_BAUD", "").strip()
-        self.port: str = port if port is not None else (env_port or "/dev/serial0")
+        self.sim_mode: bool = env_sim
+        if port is not None:
+            self.port: str = port
+        elif env_sim and not env_port:
+            self.port = env_sitl
+        else:
+            self.port = env_port or "/dev/serial0"
         self.baud: int = int(baud if baud is not None else (int(env_baud) if env_baud else 57600))
         self.candidate_bauds: List[int] = [921600, 115200, 57600]
         self._master_factory = master_factory
+        self.link_loss_timeout_s: float = float(os.environ.get("SKYCON_LINK_LOSS_TIMEOUT_S", "3.0"))
+        self._connected_at: float = 0.0
 
         self.system_id: int = 255     # GCS system ID
         self.component_id: int = 190  # Companion / GCS component ID
@@ -175,6 +190,11 @@ class MavlinkMultiplexer:
 
         # Active verified Pixhawk EEPROM mission state
         self.active_mission: Optional[Dict[str, Any]] = None
+
+        # Monotonic-timestamped telemetry interpolation buffer & message rate stats
+        self.sync_buffer = TelemetrySyncBuffer(capacity=100)
+        self._msg_rx_times: Dict[str, collections.deque] = {}
+        self._blackbox: Optional[Any] = None
 
         # Statustext rolling deque (last 50 entries)
         self._statustext_deque: collections.deque = collections.deque(maxlen=50)
@@ -438,8 +458,37 @@ class MavlinkMultiplexer:
             state["packets_sent_total"] = self.packets_sent_total
             state["crc_errors_total"] = self.crc_errors_total
             state["reconnect_count"] = self.reconnect_count
+            state["sim_mode"] = self.sim_mode
+            state["msg_rates_hz"] = self.get_message_rate_stats()
             state["active_mission"] = dict(self.active_mission) if self.active_mission else None
             return state
+
+    def enable_sim(self, sitl_url: str = "udp:127.0.0.1:14550") -> None:
+        """Configures multiplexer to connect to ArduPilot SITL instead of serial UART."""
+        self.sim_mode = True
+        self.port = sitl_url
+
+    def attach_blackbox(self, blackbox: Optional[Any]) -> None:
+        """Attaches or detaches a BlackboxLogger for automatic .tlog + 10 Hz CSV capture."""
+        self._blackbox = blackbox
+
+    def interpolate_telemetry(self, monotonic_ts: Optional[float] = None) -> Dict[str, Any]:
+        """Interpolates vehicle attitude & position to a camera frame monotonic timestamp."""
+        ts = time.monotonic() if monotonic_ts is None else float(monotonic_ts)
+        return self.sync_buffer.interpolate(ts)
+
+    def get_message_rate_stats(self, window_s: float = 3.0) -> Dict[str, float]:
+        """Returns per-message RX rates (Hz) over the trailing time window."""
+        now_mono = time.monotonic()
+        cutoff = now_mono - max(0.5, float(window_s))
+        rates: Dict[str, float] = {}
+        with self._state_lock:
+            for mtype, dq in self._msg_rx_times.items():
+                while dq and dq[0] < cutoff:
+                    dq.popleft()
+                if dq:
+                    rates[mtype] = round(len(dq) / max(0.5, float(window_s)), 2)
+        return rates
 
     def get_telemetry_history(self, limit: int = 100) -> List[Dict[str, Any]]:
         with self._state_lock:
@@ -563,6 +612,15 @@ class MavlinkMultiplexer:
                         break
 
             if connected_master is None:
+                if _is_network_port(self.port) or self.sim_mode:
+                    with self._state_lock:
+                        self.is_connected = False
+                        self.is_simulation = False
+                        self.connection_state = ConnectionState.RECONNECTING if self.reconnect_count > 0 else ConnectionState.DISCONNECTED
+                        self.telemetry["connected"] = False
+                        self.telemetry["connection_state"] = self.connection_state.value
+                    time.sleep(0.5)
+                    continue
                 if is_pi or os.environ.get("DISABLE_SIMULATION", "False").lower() in ("true", "1"):
                     logger.warning(
                         "No physical Pixhawk detected on companion Pi. Retrying scan in 3.0s (Simulation disabled)..."
@@ -588,8 +646,10 @@ class MavlinkMultiplexer:
                 self.is_connected = True
                 self.is_simulation = False
                 now = time.time()
+                self._connected_at = now
                 self.last_heartbeat_time = now
                 self.last_telemetry_time = now
+                self.last_packet_time = now
                 self.connection_state = ConnectionState.CONNECTED
                 self.telemetry["connected"] = True
                 self.telemetry["pixhawkConnected"] = True
@@ -606,7 +666,7 @@ class MavlinkMultiplexer:
             if self._running:
                 self.reconnect_count += 1
                 self.telemetry["reconnect_count"] = self.reconnect_count
-                time.sleep(1.0)
+                time.sleep(0.25)
 
     def _rx_loop(self, send_periodic_heartbeat: bool = False) -> None:
         """
@@ -645,20 +705,50 @@ class MavlinkMultiplexer:
                 break
 
             if msg is None:
+                now_silence = time.time()
+                if (
+                    self.link_loss_timeout_s > 0
+                    and self.last_packet_time > 0
+                    and (now_silence - self.last_packet_time) > self.link_loss_timeout_s
+                ):
+                    logger.warning(
+                        f"PyMAVLink silence > {self.link_loss_timeout_s:.1f}s on {self.port}; closing for reconnect."
+                    )
+                    with self._state_lock:
+                        self.connection_state = ConnectionState.RECONNECTING
+                        self.is_connected = False
+                        self.telemetry["connected"] = False
+                        self.telemetry["connection_state"] = ConnectionState.RECONNECTING.value
+                    try:
+                        master.close()
+                    except Exception:
+                        pass
+                    self._master = None
+                    break
                 continue
 
-            # Forward raw MAVLink bytes to any raw subscribers
-            if self._raw_subscribers:
+            raw_bytes = None
+            if self._raw_subscribers or self._blackbox is not None:
                 try:
-                    raw_bytes = msg.get_msgbuf()
-                    if raw_bytes:
-                        for sub in list(self._raw_subscribers):
-                            try:
-                                sub(bytes(raw_bytes))
-                            except Exception:
-                                pass
+                    buf = msg.get_msgbuf()
+                    if buf:
+                        raw_bytes = bytes(buf)
+                except Exception:
+                    raw_bytes = None
+
+            if raw_bytes and self._blackbox is not None:
+                try:
+                    self._blackbox.log_tlog(raw_bytes)
                 except Exception:
                     pass
+
+            # Forward raw MAVLink bytes to any raw subscribers
+            if raw_bytes and self._raw_subscribers:
+                for sub in list(self._raw_subscribers):
+                    try:
+                        sub(raw_bytes)
+                    except Exception:
+                        pass
 
             if msg.get_type() == "BAD_DATA":
                 self.crc_errors_total += 1
@@ -671,6 +761,7 @@ class MavlinkMultiplexer:
         """Processes a single decoded pymavlink message from the dedicated RX thread."""
         mtype = msg.get_type()
         now = time.time()
+        mono_now = time.monotonic()
         self.last_packet_time = now
         self.packets_received_total += 1
 
@@ -678,6 +769,11 @@ class MavlinkMultiplexer:
         override_payload: Optional[Dict[str, Any]] = None
 
         with self._state_lock:
+            dq = self._msg_rx_times.get(mtype)
+            if dq is None:
+                dq = collections.deque(maxlen=60)
+                self._msg_rx_times[mtype] = dq
+            dq.append(mono_now)
             self.telemetry["packets_received_total"] = self.packets_received_total
 
             if mtype == "HEARTBEAT":
@@ -704,6 +800,7 @@ class MavlinkMultiplexer:
                             if self.last_telemetry_time > 0
                             else ConnectionState.HEARTBEAT_RECEIVED
                         )
+                    self.sync_buffer.update_heartbeat(custom_mode, self.telemetry["armed"])
                     notify_telemetry = True
 
             elif mtype == "GLOBAL_POSITION_INT":
@@ -734,6 +831,18 @@ class MavlinkMultiplexer:
                 self.telemetry["is_landed"] = rel_alt <= 0.3
                 if hdg != 65535:
                     self.telemetry["heading"] = round(float(hdg) / 100.0, 2)
+                t_boot_ms = int(getattr(msg, "time_boot_ms", 0))
+                self.sync_buffer.update_global_position(
+                    lat_deg=lat,
+                    lon_deg=lon,
+                    alt_agl_m=rel_alt,
+                    alt_msl_m=alt_amsl,
+                    vx_mps=vx,
+                    vy_mps=vy,
+                    vz_mps=vz,
+                    hdg_deg=float(self.telemetry.get("heading", 0.0)),
+                    time_boot_ms=t_boot_ms,
+                )
                 self.last_telemetry_time = now
                 if not self.is_simulation:
                     self.connection_state = ConnectionState.TELEMETRY_ACTIVE
@@ -778,10 +887,19 @@ class MavlinkMultiplexer:
                 notify_telemetry = True
 
             elif mtype == "ATTITUDE":
-                self.telemetry["roll"] = round(math.degrees(float(msg.roll)), 2)
-                self.telemetry["pitch"] = round(math.degrees(float(msg.pitch)), 2)
-                yaw_deg = round(math.degrees(float(msg.yaw)) % 360.0, 2)
-                self.telemetry["yaw"] = yaw_deg
+                roll_rad = float(msg.roll)
+                pitch_rad = float(msg.pitch)
+                yaw_rad = float(msg.yaw)
+                self.telemetry["roll"] = round(math.degrees(roll_rad), 2)
+                self.telemetry["pitch"] = round(math.degrees(pitch_rad), 2)
+                self.telemetry["yaw"] = round(math.degrees(yaw_rad) % 360.0, 2)
+                t_boot_ms = int(getattr(msg, "time_boot_ms", 0))
+                self.sync_buffer.update_attitude(
+                    roll_rad=roll_rad,
+                    pitch_rad=pitch_rad,
+                    yaw_rad=yaw_rad,
+                    time_boot_ms=t_boot_ms,
+                )
                 self.last_telemetry_time = now
                 notify_telemetry = True
 
@@ -908,6 +1026,11 @@ class MavlinkMultiplexer:
         if notify_telemetry:
             snapshot = self.get_telemetry()
             self._record_telemetry_history(snapshot)
+            if self._blackbox is not None:
+                try:
+                    self._blackbox.log_telemetry(snapshot)
+                except Exception:
+                    pass
             for sub in list(self._subscribers):
                 try:
                     sub(snapshot)
@@ -2340,6 +2463,57 @@ class MavlinkMultiplexer:
             0.0,
             0.0,
             0.0,
+        )
+
+    def send_body_velocity(
+        self,
+        vx_fwd: float,
+        vy_right: float,
+        vz_down: float = 0.0,
+        yaw_rate_rad: float = 0.0,
+    ) -> bool:
+        """
+        Commands body-frame velocity in GUIDED via SET_POSITION_TARGET_LOCAL_NED (MSG 84)
+        with MAV_FRAME_BODY_OFFSET_NED (8), velocity-only type_mask=0b0000111111000111 (0x0FC7).
+        """
+        if self.is_simulation or self._master is None:
+            return True
+        master = self._master
+        time_boot_ms = int(time.monotonic() * 1000) & 0xFFFFFFFF
+        return self._send_mav(
+            master.mav.set_position_target_local_ned_send,
+            time_boot_ms,
+            self.target_system,
+            self.target_component,
+            8,       # MAV_FRAME_BODY_OFFSET_NED
+            0x0FC7,  # Velocity only (vx, vy, vz)
+            0.0,
+            0.0,
+            0.0,
+            float(vx_fwd),
+            float(vy_right),
+            float(vz_down),
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            float(yaw_rate_rad),
+        )
+
+    def send_statustext(self, text: str, severity: int = 6) -> bool:
+        """Broadcasts a MAVLink STATUSTEXT message (e.g., decoded QR digits) to GCS."""
+        msg_text = str(text or "")[:50]
+        if not msg_text:
+            return False
+        if self.is_simulation or self._master is None:
+            with self._state_lock:
+                self._statustext_deque.append({"ts": time.time(), "severity": int(severity), "text": msg_text})
+            return True
+        master = self._master
+        return self._send_mav(
+            master.mav.statustext_send,
+            int(severity),
+            msg_text.encode("ascii", errors="ignore")[:50],
         )
 
     def send_orbit(

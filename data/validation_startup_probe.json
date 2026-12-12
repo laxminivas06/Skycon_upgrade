@@ -1,11 +1,11 @@
 {
   "_schema_version": "2.0",
   "_collection": "validation_startup_probe",
-  "_updated_at": "2026-11-24T03:33:03.487983+00:00",
-  "_checksum_sha256": "ea5c0cccaa8842e0a82ff854955cb2a3ebd35582eafeec666f57744d4285f0b2",
+  "_updated_at": "2026-12-11T14:41:00.786853+00:00",
+  "_checksum_sha256": "d089d60cd92c7737ad038a2824ff7bb882a4d3b274f7b80170a45ed0c6d24940",
   "_data": {
     "subsystem": "STARTUP_CHECK",
-    "timestamp": 1795491183.4879751,
+    "timestamp": 1797000060.7868536,
     "status": "NOMINAL"
   }
 }

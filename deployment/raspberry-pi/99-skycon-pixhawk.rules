@@ -1,0 +1,10 @@
+# Stable symlink for Pixhawk 2.4.8 USB CDC or Raspberry Pi hardware UART
+# Install to /etc/udev/rules.d/99-skycon-pixhawk.rules and run:
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Pixhawk / ArduPilot USB CDC ACM (Pixhawk 2.4.8 FMUv2/v3 vendor/product IDs)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="26ac", SYMLINK+="skycon_pixhawk", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="5741", SYMLINK+="skycon_pixhawk", MODE="0660", GROUP="dialout"
+
+# Raspberry Pi primary PL011 UART mapped to GPIO 14/15
+KERNEL=="ttyAMA0", SYMLINK+="skycon_pixhawk", MODE="0660", GROUP="dialout"

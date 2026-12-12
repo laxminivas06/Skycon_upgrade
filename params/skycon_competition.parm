@@ -1,0 +1,52 @@
+# SKYCON ADDC 2026 — Competition Pixhawk 2.4.8 Parameter Profile
+# Target Firmware: ArduCopter 4.7.x (verify parameter names/units against ArduCopter docs)
+# Paired with: config/arena.yaml (outdoor_gps, max_alt_m=15.0, recon_area=30x20m)
+
+# --- 1. Companion Link (TELEM2 @ 921600 baud, MAVLink 2) ---
+SERIAL2_PROTOCOL,2
+SERIAL2_BAUD,921
+SERIAL2_OPTIONS,0
+BRD_SER2_RTSCTS,0
+SR2_POSITION,10
+SR2_EXTRA1,10
+SR2_EXTRA2,5
+SR2_EXTRA3,2
+SR2_EXT_STAT,2
+SR2_RC_CHAN,5
+
+# --- 2. Navigation, Speed & Landing (tuned to avoid QR motion blur) ---
+WPNAV_SPEED,180
+WPNAV_ACCEL,100
+WPNAV_SPEED_UP,150
+WPNAV_SPEED_DN,100
+WPNAV_RADIUS,150
+WP_YAW_BEHAVIOR,0
+LAND_SPEED,40
+LAND_SPEED_HIGH,100
+
+# --- 3. Geofence (derived from arena.yaml with 2m safety margin; action=1 RTL) ---
+FENCE_ENABLE,1
+FENCE_TYPE,7
+FENCE_ACTION,1
+FENCE_ALT_MAX,13.0
+FENCE_ALT_MIN,0.0
+FENCE_RADIUS,20.0
+FENCE_MARGIN,2.0
+
+# --- 4. Failsafes & RTL (RTL_ALT=6.0m strictly < FENCE_ALT_MAX=13.0m) ---
+FS_THR_ENABLE,1
+FS_GCS_ENABLE,2
+FS_BATT_ENABLE,2
+BATT_MONITOR,4
+# VERIFY 3S (10.5V/10.0V) vs 4S (14.0V/13.2V) against flight LiPo pack:
+BATT_LOW_VOLT,10.5
+BATT_CRT_VOLT,10.0
+FS_EKF_ACTION,1
+FS_EKF_THRESH,0.8
+RTL_ALT,600
+RTL_ALT_FINAL,0
+RTL_CLIMB_MIN,0
+
+# --- 5. Arming Checks (KEEP ENABLED — never bypass) ---
+ARMING_CHECK,1
+DISARM_DELAY,10

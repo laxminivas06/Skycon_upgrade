@@ -168,9 +168,41 @@ async def startup_event():
     main_event_loop = asyncio.get_running_loop()
     raw_packet_queue = asyncio.Queue(maxsize=500)
 
+    # Load arena config & attach per-run blackbox logger
+    try:
+        from backend.arena_config import load_arena_config
+        app.state.arena_config = load_arena_config()
+    except Exception as cfg_err:
+        logger.warning(f"Arena config load warning: {cfg_err}")
+        app.state.arena_config = None
+
+    try:
+        from backend.blackbox import create_run_logger
+        app.state.blackbox = create_run_logger()
+        mavlink_mux.attach_blackbox(app.state.blackbox)
+    except Exception as bb_err:
+        logger.warning(f"Blackbox init warning: {bb_err}")
+        app.state.blackbox = None
+
+    if os.environ.get("SKYCON_SIM", "False").lower() in ("true", "1", "yes"):
+        mavlink_mux.enable_sim(os.environ.get("SKYCON_SITL_URL", "udp:127.0.0.1:14550"))
+
     # Start MAVLink multiplexer & subscribe to raw MAVLink frames
     mavlink_mux.subscribe_raw(_on_raw_mavlink_received)
     mavlink_mux.start()
+
+    # Initialize and start single authoritative MissionSupervisor
+    try:
+        from backend.supervisor import MissionSupervisor
+        app.state.supervisor = MissionSupervisor(
+            mux=mavlink_mux,
+            arena_config=app.state.arena_config,
+            blackbox=app.state.blackbox,
+        )
+        app.state.supervisor.start_background()
+    except Exception as sup_err:
+        logger.warning(f"Supervisor init warning: {sup_err}")
+        app.state.supervisor = None
 
     # Start Network Manager auto-reconnect watchdog
     network_manager.start()
@@ -184,9 +216,16 @@ async def startup_event():
 
 @app.on_event("shutdown")
 def shutdown_event():
+    sup = getattr(app.state, "supervisor", None)
+    if sup is not None:
+        sup.stop()
     network_manager.stop()
     cloud_sync_service.stop()
     mavlink_mux.stop()
+    bb = getattr(app.state, "blackbox", None)
+    if bb is not None:
+        mavlink_mux.attach_blackbox(None)
+        bb.close()
     logger.info("SKYCON Companion Services Stopped.")
 
 
@@ -760,34 +799,102 @@ async def marshal_authorization(req: Request):
     return res
 
 
+_local_uploads: Dict[str, Dict[str, Any]] = {}
+_local_commands: Dict[str, Dict[str, Any]] = {}
+
+
 @app.post("/api/mission/upload")
 @app.post("/api/mission/upload-to-pixhawk")
 async def upload_mission_pixhawk(req: Request):
-    """Validates and uploads mission items/shapes to Pixhawk with EEPROM read-back verification."""
+    """Validates and uploads mission items/shapes to Pixhawk locally with EEPROM read-back."""
+    import uuid
+
     body = await req.json() if await req.body() else {}
-    res = mavlink_mux.upload_mission_verified(body)
+    upload_id = body.get("upload_id") or f"UPL_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
+    cmd_id = f"CMD_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
+    body["upload_id"] = upload_id
+
+    res = await asyncio.to_thread(mavlink_mux.upload_mission_verified, body)
+    expected_count = int(res.get("expected_count", 0))
+    verified_count = int(res.get("verified_count", 0))
+    is_verified = bool(res.get("ok")) and verified_count == expected_count and expected_count >= 3
+    status_str = "VERIFIED" if is_verified else "FAILED"
+
+    record = {
+        "upload_id": upload_id,
+        "cmd_id": cmd_id,
+        "status": status_str,
+        "expected_count": expected_count,
+        "verified_count": verified_count,
+        "verified": is_verified,
+        "error_message": res.get("error_message"),
+        "updated_at": time.time(),
+    }
+    _local_uploads[upload_id] = record
     if res.get("ok"):
         mission_engine.waypoints = mavlink_mux.get_uploaded_waypoints()
     return {
         **res,
+        **record,
         "success": bool(res.get("ok")),
-        "waypointCount": res.get("verified_count", 0),
+        "waypointCount": verified_count,
     }
+
+
+@app.get("/api/mission/upload-status/{upload_id}")
+async def get_local_upload_status(upload_id: str):
+    """Returns local EEPROM upload & read-back verification status (zero cloud dependency)."""
+    rec = _local_uploads.get(upload_id)
+    if rec is not None:
+        return rec
+    active = mavlink_mux.active_mission
+    if active and active.get("upload_id") == upload_id:
+        exp_c = int(active.get("expected_count", 0))
+        ver_c = int(active.get("verified_count", 0))
+        return {
+            "upload_id": upload_id,
+            "status": "VERIFIED" if (exp_c == ver_c and exp_c >= 3) else "FAILED",
+            "expected_count": exp_c,
+            "verified_count": ver_c,
+            "verified": (exp_c == ver_c and exp_c >= 3),
+            "error_message": None,
+            "updated_at": float(active.get("verified_at", time.time())),
+        }
+    return JSONResponse(status_code=404, content={"error": f"Upload {upload_id} not found"})
 
 
 @app.post("/api/mission/execute")
 async def execute_verified_mission_local(req: Request):
-    """Executes verified Pixhawk mission locally over UART (GUIDED -> ARM -> TAKEOFF -> AUTO)."""
+    """Executes locally verified Pixhawk mission over UART (no cloud 409 dependency)."""
+    import uuid
+
     body = await req.json() if await req.body() else {}
+    cmd_id = f"CMD_{int(time.time() * 1000)}_{uuid.uuid4().hex[:6]}"
     local_mission_abort_event.clear()
     res = await asyncio.to_thread(
         mavlink_mux.execute_verified_mission,
         body,
         local_mission_abort_event,
     )
+    _local_commands[cmd_id] = {
+        "cmd_id": cmd_id,
+        "status": "COMPLETED" if res.get("ok") else "FAILED",
+        "result": res.get("result") or res,
+        "error_message": res.get("error_message"),
+        "completed_at": time.time(),
+    }
     if not res.get("ok"):
-        return JSONResponse(status_code=400, content={**res, "success": False})
-    return {**res, "success": True}
+        return JSONResponse(status_code=400, content={**res, "cmd_id": cmd_id, "success": False})
+    return {**res, "cmd_id": cmd_id, "upload_id": body.get("upload_id"), "status": "COMPLETED", "success": True}
+
+
+@app.get("/api/command/status/{cmd_id}")
+async def get_local_command_status(cmd_id: str):
+    """Returns local command execution status."""
+    rec = _local_commands.get(cmd_id)
+    if rec is None:
+        return JSONResponse(status_code=404, content={"error": f"Command {cmd_id} not found"})
+    return rec
 
 
 @app.post("/api/mission/ground-puzzle")
@@ -1269,6 +1376,124 @@ def reset_coverage_tracker():
 # Static File Serving (React Frontend Single-Page App)
 # -----------------------------------------------------------------------------
 
+@app.get("/api/supervisor/status")
+async def supervisor_status():
+    sup = getattr(app.state, "supervisor", None)
+    if sup is None:
+        return {"ok": False, "error": "Supervisor not initialized"}
+    return {"ok": True, "readiness": sup.get_readiness(), "status": sup.get_status()}
+
+
+@app.post("/api/supervisor/start")
+async def supervisor_start(body: Optional[Dict[str, Any]] = None):
+    sup = getattr(app.state, "supervisor", None)
+    if sup is None:
+        return {"ok": False, "error": "Supervisor not initialized"}
+    return sup.start_mission(search_mission_payload=body)
+
+
+@app.post("/api/supervisor/abort")
+async def supervisor_abort(body: Optional[Dict[str, Any]] = None):
+    sup = getattr(app.state, "supervisor", None)
+    if sup is None:
+        return {"ok": False, "error": "Supervisor not initialized"}
+    reason = (body or {}).get("reason", "Operator ABORT")
+    sup.trigger_safety_rtl(reason)
+    return {"ok": True, "status": sup.get_status()}
+
+
+@app.get("/api/supervisor/diagram")
+async def supervisor_diagram():
+    from backend.supervisor import generate_mermaid_state_diagram
+    return {"ok": True, "mermaid": generate_mermaid_state_diagram()}
+
+
+@app.get("/api/vision/pipeline-stats")
+async def vision_pipeline_stats():
+    from backend.vision_pipeline import VisionPipeline
+    vp = getattr(app.state, "vision_pipeline", None)
+    if vp is None:
+        vp = VisionPipeline()
+        app.state.vision_pipeline = vp
+    return {"ok": True, "stats": vp.get_performance_stats()}
+
+
+@app.get("/api/runs")
+async def list_logged_runs():
+    from backend.run_report import list_runs
+    return {"ok": True, "runs": list_runs()}
+
+
+@app.get("/api/runs/{run_id}")
+async def get_logged_run(run_id: str):
+    from backend.run_report import load_run
+    try:
+        return {"ok": True, **load_run(run_id)}
+    except FileNotFoundError as exc:
+        return JSONResponse(status_code=404, content={"ok": False, "error": str(exc)})
+
+
+@app.get("/api/runs/{run_id}/evidence/{filename}")
+async def get_run_evidence_image(run_id: str, filename: str):
+    from backend.run_report import _runs_root
+    safe_name = os.path.basename(filename)
+    img_path = (_runs_root() / run_id / "evidence" / safe_name).resolve()
+    if not img_path.exists():
+        return JSONResponse(status_code=404, content={"error": "Evidence frame not found"})
+    return FileResponse(str(img_path))
+
+
+@app.get("/api/reports/after-action/{run_id}")
+async def get_after_action_report(run_id: str):
+    from fastapi.responses import HTMLResponse
+    from backend.run_report import render_after_action_html
+    try:
+        return HTMLResponse(content=render_after_action_html(run_id))
+    except FileNotFoundError as exc:
+        return JSONResponse(status_code=404, content={"ok": False, "error": str(exc)})
+
+
+@app.post("/api/navigation/coverage-preview")
+async def navigation_coverage_preview(body: Optional[Dict[str, Any]] = None):
+    from backend.arena_config import load_arena_config
+    from backend.coverage_planner import CoveragePlanner
+
+    req = body or {}
+    cfg = getattr(app.state, "arena_config", None) or load_arena_config()
+    telem = mavlink_mux.get_telemetry()
+    center_lat = float(req.get("center_lat", telem.get("lat", 17.3850)))
+    center_lon = float(req.get("center_lon", telem.get("lon", 78.4867)))
+    planner = CoveragePlanner(
+        camera_hfov_deg=float(req.get("fov_h_deg", cfg.camera.fov_h_deg)),
+        camera_vfov_deg=float(req.get("fov_v_deg", cfg.camera.fov_v_deg)),
+    )
+    return planner.plan_arena_rectangle(
+        center_lat=center_lat,
+        center_lon=center_lon,
+        width_m=float(req.get("width_m", cfg.recon_area.width_m)),
+        length_m=float(req.get("length_m", cfg.recon_area.length_m)),
+        heading_deg=float(req.get("heading_deg", 0.0)),
+        altitude_m=float(req.get("altitude_m", cfg.search_alt_m)),
+        speed_mps=float(req.get("speed_mps", 1.8)),
+        overlap_ratio=float(req.get("overlap_ratio", 0.25)),
+        qr_side_m=float(req.get("qr_side_m", cfg.qr_side_m)),
+        camera_width_px=int(req.get("camera_width_px", cfg.camera.width)),
+        launch_lat=req.get("launch_lat"),
+        launch_lon=req.get("launch_lon"),
+    )
+
+
+@app.post("/api/navigation/coverage-download")
+async def navigation_coverage_download(body: Optional[Dict[str, Any]] = None):
+    from fastapi.responses import PlainTextResponse
+    plan = await navigation_coverage_preview(body)
+    return PlainTextResponse(
+        content=plan["qgc_waypoints"],
+        media_type="text/plain",
+        headers={"Content-Disposition": 'attachment; filename="skycon_coverage.waypoints"'},
+    )
+
+
 DIST_DIRS = [
     os.path.join(PROJECT_ROOT, "frontend", "dist"),
     os.path.join(PROJECT_ROOT, "dist"),
@@ -1291,7 +1516,19 @@ if STATIC_DIST:
 
 
 if __name__ == "__main__":
+    import argparse
     import uvicorn
-    port = int(os.environ.get("PORT", 8443))
-    logger.info(f"Starting SKYCON Master Companion Server on port {port}...")
-    uvicorn.run("backend.server:app", host="0.0.0.0", port=port, reload=False)
+
+    parser = argparse.ArgumentParser(description="SKYCON Companion Server")
+    parser.add_argument("--sim", action="store_true", help="Connect to ArduPilot SITL instead of serial UART")
+    parser.add_argument("--sitl-url", default="udp:127.0.0.1:14550", help="SITL MAVLink URL (default: udp:127.0.0.1:14550)")
+    parser.add_argument("--host", default="0.0.0.0", help="Bind host")
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", 8443)), help="Bind port")
+    args = parser.parse_args()
+
+    if args.sim:
+        os.environ["SKYCON_SIM"] = "1"
+        os.environ["SKYCON_SITL_URL"] = args.sitl_url
+
+    logger.info(f"Starting SKYCON Master Companion Server on port {args.port} (sim={args.sim})...")
+    uvicorn.run("backend.server:app", host=args.host, port=args.port, reload=False)

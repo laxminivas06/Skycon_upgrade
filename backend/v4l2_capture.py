@@ -137,11 +137,15 @@ class V4L2CapturePipeline:
         cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.config.height)
         cap.set(cv2.CAP_PROP_FPS, self.config.fps)
 
-        # Shutter speed / exposure clamp via OpenCV properties
+        # Shutter speed / exposure & white-balance lock via OpenCV properties
+        # Focus Note: For 2.0-3.0m decode altitude, pre-focus lens at ~2.5m (or hyperfocal)
+        # and disable autofocus (CAP_PROP_AUTOFOCUS=0) so vibration never blurs QR edges.
         if not self.config.auto_exposure:
             try:
                 cap.set(cv2.CAP_PROP_AUTO_EXPOSURE, 1.0)  # 1 = Manual mode in OpenCV V4L2
                 cap.set(cv2.CAP_PROP_EXPOSURE, float(self.config.exposure_absolute))
+                cap.set(cv2.CAP_PROP_AUTO_WB, 0.0)
+                cap.set(cv2.CAP_PROP_AUTOFOCUS, 0.0)
             except Exception:
                 pass
 
@@ -149,16 +153,16 @@ class V4L2CapturePipeline:
         return True
 
     def _apply_v4l2_ctl_parameters(self, device_path: str):
-        """Applies direct V4L2 exposure controls via v4l2-ctl utility if installed."""
+        """Applies direct V4L2 manual shutter, locked WB, and disabled autofocus via v4l2-ctl."""
         try:
-            # Clamp exposure to manual <= 1/500s (1.9ms = 19 units)
             cmd = [
                 "v4l2-ctl", "-d", device_path,
                 "-c", "exposure_auto=1",
-                "-c", f"exposure_absolute={self.config.exposure_absolute}"
+                "-c", f"exposure_absolute={self.config.exposure_absolute}",
+                "-c", "white_balance_temperature_auto=0",
             ]
             subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=1.0)
-            logger.info("Applied v4l2-ctl shutter clamp: exposure_absolute=%d", self.config.exposure_absolute)
+            logger.info("Applied v4l2-ctl shutter/WB lock: exposure_absolute=%d", self.config.exposure_absolute)
         except Exception as e:
             logger.debug("v4l2-ctl command skipped: %s", e)
 

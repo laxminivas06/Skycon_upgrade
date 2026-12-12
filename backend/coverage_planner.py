@@ -487,3 +487,264 @@ class CoveragePlanner:
         dl = math.radians(lon2 - lon1)
         a = math.sin(dp / 2.0)**2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2.0)**2
         return r * 2.0 * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))
+
+    def compute_qr_gsd_check(
+        self,
+        altitude_m: float,
+        camera_width_px: int = 1280,
+        qr_side_m: float = 0.25,
+        qr_modules: int = 25,
+        min_px_per_module: float = 4.0,
+    ) -> Dict[str, Any]:
+        """
+        Checks pixels-per-QR-module at `altitude_m`. If below `min_px_per_module`,
+        lowers effective altitude so QR decoding remains reliable.
+        """
+        tan_half_h = math.tan(self.hfov_rad / 2.0)
+        gw = 2.0 * altitude_m * tan_half_h
+        gsd = gw / max(1, int(camera_width_px))
+        module_m = float(qr_side_m) / max(1, int(qr_modules))
+        px_per_mod = module_m / max(1e-9, gsd)
+
+        max_safe_gw = (module_m / min_px_per_module) * max(1, int(camera_width_px))
+        max_safe_alt = max_safe_gw / max(1e-9, 2.0 * tan_half_h)
+
+        adjusted = False
+        effective_alt = float(altitude_m)
+        warning: Optional[str] = None
+        if px_per_mod < min_px_per_module:
+            adjusted = True
+            effective_alt = round(max(1.5, max_safe_alt), 2)
+            new_gw = 2.0 * effective_alt * tan_half_h
+            new_gsd = new_gw / max(1, int(camera_width_px))
+            px_per_mod = module_m / max(1e-9, new_gsd)
+            warning = (
+                f"QR GSD check: at {altitude_m:.2f}m, {qr_side_m:.2f}m QR has < {min_px_per_module:.1f} px/module. "
+                f"Lowered search altitude to {effective_alt:.2f}m ({px_per_mod:.2f} px/module)."
+            )
+
+        return {
+            "requested_alt_m": round(float(altitude_m), 2),
+            "effective_alt_m": round(effective_alt, 2),
+            "max_safe_alt_m": round(max_safe_alt, 2),
+            "px_per_module": round(px_per_mod, 2),
+            "adjusted": adjusted,
+            "warning": warning,
+        }
+
+    @staticmethod
+    def export_qgc_waypoints(mavlink_items: List[Dict[str, Any]]) -> str:
+        """Formats ArduPilot mission items as Mission Planner QGC WPL 110 text."""
+        lines = ["QGC WPL 110"]
+        for item in mavlink_items:
+            seq = int(item.get("seq", 0))
+            current = int(item.get("current", 1 if seq == 0 else 0))
+            frame = int(item.get("frame", 6))
+            cmd = int(item.get("command", 16))
+            p1 = float(item.get("param1", 0.0))
+            p2 = float(item.get("param2", 0.0))
+            p3 = float(item.get("param3", 0.0))
+            p4 = float(item.get("param4", 0.0))
+            lat = float(item.get("lat", 0.0))
+            lon = float(item.get("lon", 0.0))
+            alt = float(item.get("alt", item.get("z", 0.0)))
+            auto = int(item.get("autocontinue", 1))
+            lines.append(
+                f"{seq}\t{current}\t{frame}\t{cmd}\t{p1:.6g}\t{p2:.6g}\t{p3:.6g}\t{p4:.6g}\t"
+                f"{lat:.7f}\t{lon:.7f}\t{alt:.2f}\t{auto}"
+            )
+        return "\n".join(lines) + "\n"
+
+    def plan_arena_rectangle(
+        self,
+        center_lat: float,
+        center_lon: float,
+        width_m: float,
+        length_m: float,
+        heading_deg: float = 0.0,
+        altitude_m: float = 3.0,
+        speed_mps: float = 1.8,
+        overlap_ratio: float = 0.25,
+        qr_side_m: float = 0.25,
+        camera_width_px: int = 1280,
+        boundary_margin_m: Optional[float] = None,
+        launch_lat: Optional[float] = None,
+        launch_lon: Optional[float] = None,
+        search_budget_s: float = 150.0,
+    ) -> Dict[str, Any]:
+        """
+        Generates a rotated ADDC 2026 boustrophedon coverage plan strictly inside
+        a rectangular arena, with 20-30% overlap, >= 4 px/module QR check, time-budget
+        warnings, and QGC WPL 110 export.
+        """
+        overlap = max(0.20, min(0.30, float(overlap_ratio)))
+        margin = float(self.safety_margin_m if boundary_margin_m is None else boundary_margin_m)
+        margin = max(0.5, min(margin, min(width_m, length_m) * 0.25))
+
+        gsd_info = self.compute_qr_gsd_check(
+            altitude_m=altitude_m,
+            camera_width_px=camera_width_px,
+            qr_side_m=qr_side_m,
+        )
+        eff_alt = float(gsd_info["effective_alt_m"])
+        gw, gh, lane_spacing = self.compute_sensor_footprint(eff_alt, overlap)
+        lane_spacing = max(1.0, gw * (1.0 - overlap))
+
+        usable_w = max(1.0, float(width_m) - 2.0 * margin)
+        usable_l = max(1.0, float(length_m) - 2.0 * margin)
+        num_lanes = max(1, math.ceil(usable_w / lane_spacing))
+        actual_spacing = usable_w / max(1, num_lanes - 1) if num_lanes > 1 else 0.0
+
+        # Build local (x_across, y_along) points in centered arena frame
+        x_min = -usable_w / 2.0
+        y_min, y_max = -usable_l / 2.0, usable_l / 2.0
+        local_lanes: List[List[Tuple[float, float]]] = []
+        for idx in range(num_lanes):
+            x = 0.0 if num_lanes == 1 else (x_min + idx * actual_spacing)
+            p_start = (x, y_min) if (idx % 2 == 0) else (x, y_max)
+            p_end = (x, y_max) if (idx % 2 == 0) else (x, y_min)
+            local_lanes.append([p_start, p_end])
+
+        # Rotate local coordinates by heading_deg (0 = North along +y, East along +x)
+        rad = math.radians(heading_deg)
+        cos_h, sin_h = math.cos(rad), math.sin(rad)
+
+        def _to_geo(lx: float, ly: float) -> Tuple[float, float]:
+            d_north = ly * cos_h - lx * sin_h
+            d_east = ly * sin_h + lx * cos_h
+            return self._offset_to_lat_lon(center_lat, center_lon, d_north, d_east)
+
+        # Arena outer corners for boundary visualization & strict verification
+        hw, hl = float(width_m) / 2.0, float(length_m) / 2.0
+        boundary_corners = [
+            _to_geo(-hw, -hl),
+            _to_geo(hw, -hl),
+            _to_geo(hw, hl),
+            _to_geo(-hw, hl),
+        ]
+
+        # Order lane traversal from corner closest to launch_point
+        home_lat = center_lat if launch_lat is None else float(launch_lat)
+        home_lon = center_lon if launch_lon is None else float(launch_lon)
+        first_geo = _to_geo(*local_lanes[0][0])
+        last_geo = _to_geo(*local_lanes[-1][-1])
+        if self._haversine(home_lat, home_lon, last_geo[0], last_geo[1]) < self._haversine(
+            home_lat, home_lon, first_geo[0], first_geo[1]
+        ):
+            local_lanes.reverse()
+            for lane in local_lanes:
+                lane.reverse()
+
+        scan_pts: List[Tuple[float, float, float, float]] = []
+        for lane in local_lanes:
+            for lx, ly in lane:
+                lat, lon = _to_geo(lx, ly)
+                scan_pts.append((lat, lon, lx, ly))
+
+        # Build standard ArduPilot mission items: Seq 0 Home, Seq 1 Takeoff, Seq 2..N-1 Scan, Seq N RTL
+        mav_items: List[Dict[str, Any]] = [
+            {
+                "seq": 0,
+                "command": 16,
+                "frame": 0,
+                "current": 1,
+                "autocontinue": 1,
+                "param1": 0.0,
+                "param2": 0.0,
+                "param3": 0.0,
+                "param4": 0.0,
+                "lat": home_lat,
+                "lon": home_lon,
+                "alt": 0.0,
+            },
+            {
+                "seq": 1,
+                "command": 22,
+                "frame": 6,
+                "current": 0,
+                "autocontinue": 1,
+                "param1": 0.0,
+                "param2": 0.0,
+                "param3": 0.0,
+                "param4": 0.0,
+                "lat": home_lat,
+                "lon": home_lon,
+                "alt": eff_alt,
+            },
+        ]
+
+        total_dist_m = 0.0
+        prev_lat, prev_lon = home_lat, home_lon
+        for idx, (lat, lon, _, _) in enumerate(scan_pts, start=2):
+            total_dist_m += self._haversine(prev_lat, prev_lon, lat, lon)
+            prev_lat, prev_lon = lat, lon
+            mav_items.append(
+                {
+                    "seq": idx,
+                    "command": 16,
+                    "frame": 6,
+                    "current": 0,
+                    "autocontinue": 1,
+                    "param1": 0.0,
+                    "param2": 1.2,
+                    "param3": 0.0,
+                    "param4": 0.0,
+                    "lat": lat,
+                    "lon": lon,
+                    "alt": eff_alt,
+                }
+            )
+
+        total_dist_m += self._haversine(prev_lat, prev_lon, home_lat, home_lon)
+        mav_items.append(
+            {
+                "seq": len(mav_items),
+                "command": 20,
+                "frame": 6,
+                "current": 0,
+                "autocontinue": 1,
+                "param1": 0.0,
+                "param2": 0.0,
+                "param3": 0.0,
+                "param4": 0.0,
+                "lat": 0.0,
+                "lon": 0.0,
+                "alt": 0.0,
+            }
+        )
+
+        num_turns = max(0, len(scan_pts) - 1)
+        est_search_time_s = (total_dist_m / max(0.5, float(speed_mps))) + (num_turns * 1.5) + 20.0
+        warnings: List[str] = []
+        if gsd_info["warning"]:
+            warnings.append(gsd_info["warning"])
+        if est_search_time_s > search_budget_s:
+            warnings.append(
+                f"Estimated search+approach+decode time {est_search_time_s:.1f}s exceeds target budget {search_budget_s:.0f}s."
+            )
+
+        return {
+            "ok": True,
+            "plan_type": "BOUSTROPHEDON_RECTANGLE",
+            "effective_alt_m": eff_alt,
+            "overlap_ratio": overlap,
+            "lane_spacing_m": round(lane_spacing, 2),
+            "lane_count": num_lanes,
+            "footprint_w_m": round(gw, 2),
+            "footprint_h_m": round(gh, 2),
+            "qr_gsd": gsd_info,
+            "total_distance_m": round(total_dist_m, 2),
+            "estimated_time_s": round(est_search_time_s, 1),
+            "within_budget": est_search_time_s <= search_budget_s,
+            "warnings": warnings,
+            "boundary_corners": [{"lat": c[0], "lon": c[1]} for c in boundary_corners],
+            "scan_waypoints": [{"lat": p[0], "lon": p[1], "local_x_m": round(p[2], 2), "local_y_m": round(p[3], 2)} for p in scan_pts],
+            "upload_payload": {
+                "mission_type": "waypoints",
+                "takeoff_alt": eff_alt,
+                "first_wp_seq": 2,
+                "expected_count": len(mav_items),
+                "items": mav_items,
+            },
+            "qgc_waypoints": self.export_qgc_waypoints(mav_items),
+        }

@@ -17,7 +17,7 @@ let directCloudUntil = 0;
 export function getConfiguredApiBase(): string {
   try {
     const metaEnv = (import.meta as any)?.env;
-    const raw = metaEnv?.VITE_API_BASE_URL;
+    const raw = metaEnv?.VITE_API_BASE_URL || metaEnv?.VITE_CLOUD_API_BASE;
     if (typeof raw === 'string' && raw.trim()) {
       return raw.trim().replace(/\/+$/, '');
     }
@@ -34,6 +34,14 @@ export function buildApiUrl(endpoint: string, baseOverride?: string): string {
 }
 
 function isRemoteProxyFallbackEligible(): boolean {
+  try {
+    const metaEnv = (import.meta as any)?.env;
+    if (String(metaEnv?.VITE_CLOUD_FALLBACK || '').toLowerCase() !== 'true') {
+      return false;
+    }
+  } catch {
+    return false;
+  }
   if (getConfiguredApiBase()) return false;
   if (typeof window === 'undefined') return false;
   const host = window.location.hostname || '';
@@ -93,14 +101,12 @@ export async function fetchWithFallback(endpoint: string, options: RequestInit =
 }
 
 let isWokenUp = false;
+// Local-first Pi GCS: do not auto-ping external cloud on startup.
 export function wakeUpBackend(): void {
   if (typeof window === 'undefined' || isWokenUp) return;
+  if (!isRemoteProxyFallbackEligible()) return;
   isWokenUp = true;
-  // Fire-and-forget background ping to PythonAnywhere /health
   try {
     fetch(`${CLOUD_PROD_API_BASE}/health`, { mode: 'cors' }).catch(() => {});
   } catch {}
 }
-
-// Automatically wake up backend once when client module loads
-wakeUpBackend();

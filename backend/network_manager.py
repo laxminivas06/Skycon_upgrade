@@ -85,6 +85,7 @@ class NetworkManager:
         self.max_backoff_s = max_backoff_s
         self.initial_backoff_s = initial_backoff_s
         self.stability_period_s = stability_period_s
+        self.airgap_mode: bool = os.environ.get("SKYCON_AIRGAP", "true").lower() in ("true", "1", "yes")
 
         self._running = False
         self._thread: Optional[threading.Thread] = None
@@ -347,13 +348,23 @@ class NetworkManager:
     def probe_network(self) -> NetworkState:
         """
         Executes a diagnostic probe:
-        1. Inspects local Wi-Fi interface (wlan0).
-        2. Probes internet DNS socket.
-        3. Coordinates with CloudSyncService for cloud backend status.
-        4. Triggers multi-hotspot sequential failover if link is severed.
-        5. Checks hysteresis to determine if recovery to primary is permitted.
+        In airgap_mode (default for ADDC 2026 Pi hotspot), skips 8.8.8.8 DNS probes
+        and multi-hotspot failover so the local GCS AP link is never torn down.
         """
         wifi_ok, ssid, rssi, ip_addr = self._check_wifi_interface()
+        if self.airgap_mode:
+            with self._lock:
+                self.last_probe_time = time.time()
+                self.wifi_connected = wifi_ok
+                self.current_ssid = ssid or "SKYCON-LOCAL-AP"
+                self.rssi_dbm = rssi
+                self.signal_strength_pct = self._dbm_to_pct(rssi) if wifi_ok else 100
+                self.ip_address = ip_addr or "10.42.0.1"
+                self.internet_accessible = False
+                self.cloud_accessible = False
+                self.state = NetworkState.ONLINE
+                return self.state
+
         internet_ok = self._check_internet_socket() if wifi_ok else False
         cloud_ok = self._check_cloud_reachability() if internet_ok else False
 

@@ -38,6 +38,7 @@ import { ManualMissionControlCard } from './ManualMissionControlCard';
 import { AutonomousMissionControlCard } from './AutonomousMissionControlCard';
 import { PreflightValidationModal } from './PreflightValidationModal';
 import { AIChatPanel } from './AIChatPanel';
+import { ADDCCompetitionPanel } from './ADDCCompetitionPanel';
 import { MapPanel } from './MapPanel';
 import { QrVisionTelemetryCard } from './QrVisionTelemetryCard';
 import { GeofencePanel } from './GeofencePanel';
@@ -208,6 +209,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   const [isComprehensiveDiagOpen, setIsComprehensiveDiagOpen] = useState<boolean>(false);
   const [isFlightControlModalOpen, setIsFlightControlModalOpen] = useState<boolean>(false);
   const [isAIChatModalOpen, setIsAIChatModalOpen] = useState<boolean>(false);
+  const [isAddcConsoleOpen, setIsAddcConsoleOpen] = useState<boolean>(false);
 
   // Live Optical Recon Detections Count
   const [confirmedQRs, setConfirmedQRs] = useState<number>(0);
@@ -998,6 +1000,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <span className="px-2 py-0.5 rounded bg-[#161B22] border border-slate-800 text-emerald-400">
                 ALT: {(telemetry.altitudeMeters || 0).toFixed(1)}m
               </span>
+              <button
+                type="button"
+                onClick={() => setIsAddcConsoleOpen(true)}
+                className="px-2.5 py-0.5 rounded bg-sky-600/80 hover:bg-sky-500 text-white font-bold cursor-pointer"
+              >
+                ADDC 2026
+              </button>
             </div>
           </div>
 
@@ -1446,6 +1455,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       <UnifiedCameraIntelligenceModal
         isOpen={showPhoneMissionModal}
         onClose={() => setShowPhoneMissionModal(false)}
+      />
+
+      {/* ADDC 2026 Local-First Competition Console */}
+      <ADDCCompetitionPanel
+        isOpen={isAddcConsoleOpen}
+        onClose={() => setIsAddcConsoleOpen(false)}
       />
     </div>
   );

@@ -32,6 +32,15 @@ if [ -f "$CONFIG_FILE" ]; then
   fi
 fi
 
+# Install stable udev symlink /dev/skycon_pixhawk
+UDEV_SRC="$PROJECT_DIR/deployment/raspberry-pi/99-skycon-pixhawk.rules"
+if [ -f "$UDEV_SRC" ]; then
+  sudo cp "$UDEV_SRC" /etc/udev/rules.d/99-skycon-pixhawk.rules
+  sudo udevadm control --reload-rules || true
+  sudo udevadm trigger || true
+  echo "Installed udev rule /etc/udev/rules.d/99-skycon-pixhawk.rules"
+fi
+
 # 3. Configure systemd service
 echo "[2/4] Installing systemd service (skycon.service)..."
 SERVICE_SRC="$PROJECT_DIR/systemd/skycon.service"
